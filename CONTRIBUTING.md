@@ -165,7 +165,7 @@ Antes de abrir seu PR (pull request) certique-se que:
 - As mensagens de seus commits são claras e descrevem bem o trabalho. Para
   maiores dicas sobre como escrever mensagens de commit adequadas, veja
   [este guia](https://chris.beams.io/posts/git-commit/);
-- A análise estática passa sem erros (veja abaixo).
+- A análise estática e os testes de arquitetura passam sem erros (veja abaixo).
 
 #### Análise estática
 
@@ -191,6 +191,34 @@ acrescentar erros a esse arquivo:
 Para ajustar a análise só na sua máquina (por exemplo, mais memória ou um nível
 maior para testar), crie um `phpstan.neon` que inclua o `phpstan.neon.dist`. Ele
 fica fora do Git.
+
+#### Testes de arquitetura
+
+Os testes em `tests/Arch` (suíte `Arch`) verificam regras de organização do
+código de `app/` e `src/`. Eles rodam em poucos segundos, sem banco:
+
+```bash
+composer test:arch
+```
+
+As regras para todo código novo:
+
+- não usar classes do legado de `ieducar/` (`clsBanco`, `CoreExt_*`,
+  `Portabilis_*`, `App_Model_*`...);
+- começar todo arquivo com `declare(strict_types=1);`;
+- não consultar o banco (`DB`) direto nos controllers;
+- não ler `env()` fora de `config/`;
+- não deixar funções de depuração (`dd`, `dump`, `var_dump`...) nem `die`/`exit`;
+- Actions em `src/Modules/<Contexto>/Actions` e DTOs em
+  `src/Modules/<Contexto>/Data` são classes `final` e `readonly`.
+
+O código que já existia está registrado como exceção: em
+`tests/Arch/baseline/` (dependências do legado e arquivos sem `strict_types`) e
+nas listas no início de `tests/Arch/ConventionsTest.php`. Essas exceções só
+diminuem. Se você remover o uso do legado de um arquivo, ou acrescentar
+`strict_types` a um arquivo antigo, o teste avisa: rode
+`composer test:arch:baseline` (ou tire a classe da lista correspondente) e
+inclua a mudança no PR.
 
 Caso seu PR não atenda a uma destas demandas ele poderá ser fechado. Isto inclui
 PRs que tentam resolver problemas reais mas que contém código cheio de erros ou
