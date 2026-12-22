@@ -50,6 +50,7 @@
         "symfony/mailgun-mailer": "^6.0"
     },
     "require-dev": {
+        "driftingly/rector-laravel": "^2.7",
         "fakerphp/faker": "^1.23",
         "larastan/larastan": "^3.16",
         "laravel/pail": "^1.2.2",
@@ -59,7 +60,8 @@
         "mockery/mockery": "^1.6",
         "pestphp/pest": "^5.0",
         "pestphp/pest-plugin-browser": "^5.0",
-        "phpunit/phpcov": "^13.1"
+        "phpunit/phpcov": "^13.1",
+        "rector/rector": "^2.9"
     },
     "autoload": {
         "classmap": [
@@ -111,6 +113,13 @@
         "test:browser:parallel": "ASSETS_SECURE=false LARAVEL_PARALLEL_TESTING_WITHOUT_DATABASES=1 vendor/bin/pest --parallel --processes=4 tests/Browser",
         "test:browser:coverage": "ASSETS_SECURE=false XDEBUG_MODE=coverage vendor/bin/pest tests/Browser --coverage-html coverage",
         "metrics": "@php .github/scripts/indicadores-modernizacao.php",
+        "rector": "vendor/bin/rector process --dry-run",
+        "rector:fix": [
+            "@putenv RECTOR_BASELINE=off",
+            "vendor/bin/rector process"
+        ],
+        "rector:baseline": "@php .github/scripts/rector-baseline.php",
+        "rector:check": "@php .github/scripts/rector-baseline.php --check",
         "test:arch": "vendor/bin/pest --testsuite=Arch",
         "test:arch:baseline": [
             "@putenv ARCH_BASELINE=update",

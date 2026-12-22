@@ -10,5 +10,8 @@
         "public",
         "storage",
         "vendor"
+    ],
+    "notPath": [
+        "rector-baseline.php"
     ]
 }
