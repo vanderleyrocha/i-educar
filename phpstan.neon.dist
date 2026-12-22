@@ -1,0 +1,36 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+    - phpstan-baseline.neon
+
+parameters:
+    # Fase 0 do plano de modernização (docs/modernizacao/plano-de-modernizacao.md):
+    # começa no nível 5 e sobe um nível por trimestre. Os erros que já existiam
+    # estão em phpstan-baseline.neon; código novo não pode acrescentar erros lá.
+    level: 5
+
+    # O legado em ieducar/ fica fora da análise, mas as classes dele continuam
+    # visíveis pelo autoload do Composer (classmap), para resolver o que app/ e
+    # src/ usam.
+    paths:
+        - app
+        - src
+
+    tmpDir: storage/framework/cache/phpstan
+
+    # Avisa quando um erro do baseline deixa de acontecer, para que ele seja
+    # removido e não volte sem ninguém perceber.
+    reportUnmatchedIgnoredErrors: true
+
+    ignoreErrors:
+        # Este arquivo usa Portabilis_Model_Report_TipoBoletim, que vem do pacote
+        # de relatórios em packages/. O CI instala sem os pacotes e acusa a classe
+        # como ausente; com os pacotes instalados (composer plug-and-play), os
+        # erros são outros. A exceção vale nos dois casos sem reclamar do que
+        # não acontecer.
+        -
+            identifiers:
+                - class.notFound
+                - method.nonObject
+                - staticMethod.void
+            path: src/Reports/DefaultReportCardTypes.php
+            reportUnmatched: false

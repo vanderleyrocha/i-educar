@@ -1,0 +1,4699 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 3
+			path: app/Console/Commands/DatabaseRestoreCommand.php
+
+		-
+			message: '#^Method App\\Console\\Commands\\DisableEmployeeLogin\:\:handle\(\) should return int but empty return statement found\.$#'
+			identifier: return.empty
+			count: 2
+			path: app/Console/Commands/DisableEmployeeLogin.php
+
+		-
+			message: '#^Method App\\Console\\Commands\\DisableEmployeeLogin\:\:handle\(\) should return int but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: app/Console/Commands/DisableEmployeeLogin.php
+
+		-
+			message: '#^Method App\\Console\\Commands\\EnableEmployeeLogin\:\:handle\(\) should return int but empty return statement found\.$#'
+			identifier: return.empty
+			count: 2
+			path: app/Console/Commands/EnableEmployeeLogin.php
+
+		-
+			message: '#^Method App\\Console\\Commands\\EnableEmployeeLogin\:\:handle\(\) should return int but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: app/Console/Commands/EnableEmployeeLogin.php
+
+		-
+			message: '#^Parameter \#1 \$school of class App\\Imports\\SchoolGradeImport constructor expects int, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Console/Commands/ImportSchoolGradeCommand.php
+
+		-
+			message: '#^Parameter \#1 \$school of class App\\Imports\\SchoolGradeDisciplineImport constructor expects int, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Console/Commands/ImportSchoolGradeDisciplineCommand.php
+
+		-
+			message: '#^Method App\\Console\\Commands\\LegacyCreateTestsCommand\:\:handle\(\) should return int but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: app/Console/Commands/LegacyCreateTestsCommand.php
+
+		-
+			message: '#^Method App\\Console\\Commands\\LegacyCreateTestsCommand\:\:processClassName\(\) never returns array\<string\> so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: app/Console/Commands/LegacyCreateTestsCommand.php
+
+		-
+			message: '#^Variable \$data in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: app/Console/Commands/QueryAllCommand.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\|Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Console/Commands/ResetPasswordCommand.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$course\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Console/Commands/UpdateSchoolClassGrade.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$enrollments\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Console/Commands/UpdateSchoolClassGrade.php
+
+		-
+			message: '#^Property App\\Console\\Commands\\UpdateSchoolClassGrade\:\:\$grade \(App\\Models\\LegacyGrade\) does not accept Illuminate\\Database\\Eloquent\\Model\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Console/Commands/UpdateSchoolClassGrade.php
+
+		-
+			message: '#^Property App\\Console\\Commands\\UpdateSchoolClassGrade\:\:\$schoolClass \(App\\Models\\LegacySchoolClass\) does not accept Illuminate\\Database\\Eloquent\\Model\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Console/Commands/UpdateSchoolClassGrade.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$hora_final\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Console/Commands/UpdateSchoolClassPeriod.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$hora_inicial\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Console/Commands/UpdateSchoolClassPeriod.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$turma_turno_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Console/Commands/UpdateSchoolClassPeriod.php
+
+		-
+			message: '#^Parameter \#1 \$string of function md5 expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Events/NotificationEvent.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyRegistration\:\:\$data_matricula\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Exceptions/Enrollment/PreviousEnrollCancellationDateException.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyEnrollment\:\:\$date_departed\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Exceptions/Enrollment/PreviousEnrollDateException.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyRegistration\:\:\$data_matricula\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Exceptions/Enrollment/PreviousEnrollRegistrationDateException.php
+
+		-
+			message: '#^PHPDoc type array of property App\\Exceptions\\Handler\:\:\$dontFlash is not covariant with PHPDoc type array\<int, string\> of overridden property Illuminate\\Foundation\\Exceptions\\Handler\:\:\$dontFlash\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Exceptions/Handler.php
+
+		-
+			message: '#^PHPDoc type array of property App\\Exceptions\\Handler\:\:\$dontReport is not covariant with PHPDoc type array\<int, class\-string\<Throwable\>\> of overridden property Illuminate\\Foundation\\Exceptions\\Handler\:\:\$dontReport\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Exceptions/Handler.php
+
+		-
+			message: '#^Variable \$message might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: app/Exceptions/Unification/InactiveMainUnification.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Contracts\\Auth\\Authenticatable\:\:\$employee\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Extensions/LegacyUserProvider.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Contracts\\Auth\\Authenticatable\:\:\$login\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Extensions/LegacyUserProvider.php
+
+		-
+			message: '#^Method App\\Extensions\\LegacyUserProvider\:\:retrieveByToken\(\) should return Illuminate\\Contracts\\Auth\\Authenticatable\|null but empty return statement found\.$#'
+			identifier: return.empty
+			count: 1
+			path: app/Extensions/LegacyUserProvider.php
+
+		-
+			message: '#^Parameter \#1 \$user of method App\\Extensions\\LegacyUserProvider\:\:rehashPassword\(\) expects App\\User, Illuminate\\Contracts\\Auth\\Authenticatable given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Extensions/LegacyUserProvider.php
+
+		-
+			message: '#^Parameter \#1 \$user of method App\\Extensions\\LegacyUserProvider\:\:validateLegacyCredentials\(\) expects App\\User, Illuminate\\Contracts\\Auth\\Authenticatable given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Extensions/LegacyUserProvider.php
+
+		-
+			message: '#^Invalid array key type null\.$#'
+			identifier: array.invalidKey
+			count: 1
+			path: app/Http/Controllers/AcademicYearBatchController.php
+
+		-
+			message: '#^Match expression does not handle remaining value\: mixed$#'
+			identifier: match.unhandled
+			count: 1
+			path: app/Http/Controllers/AcademicYearBatchController.php
+
+		-
+			message: '#^Match expression does not handle remaining value\: string$#'
+			identifier: match.unhandled
+			count: 1
+			path: app/Http/Controllers/AcademicYearBatchController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<\(int\|string\),Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\|string\)\: Illuminate\\Support\\Collection\<string, mixed\>, Closure\(App\\Menu\)\: Illuminate\\Support\\Collection\<string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/AccessLevelController.php
+
+		-
+			message: '#^Parameter \#2 \$messageableId of method App\\Services\\MessageService\:\:get\(\) expects int, \(array\|string\|null\) given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Api/MessageController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$course\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Api/PeriodController.php
+
+		-
+			message: '#^Parameter \#1 \$keys of method Illuminate\\Support\\Collection\<\(int\|string\),mixed\>\:\:except\(\) expects array\<\(int\|string\)\>\|Illuminate\\Support\\Enumerable\<\(int\|string\), \(int\|string\)\>\|string, 4 given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Api/PeriodController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\:\:orderByName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/Api/RegistrationController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:isEja\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/Api/SchoolClassController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\:\:orderByName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/Api/SchoolController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\|Illuminate\\Database\\Eloquent\\Model\:\:\$isStandardCalendar\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Api/StageController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$sequencial\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Http/Controllers/Api/StageController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$stageType\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Controllers/Api/StageController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:active\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Http/Controllers/Api/StageController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyStudent\:\:\$state_registration_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/Api/StudentController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyIndividualPicture\:\:\$url\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Controllers/Api/StudentRotatePictureController.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Controllers\\Auth\\ResetPasswordController\:\:\$changeUserPasswordService\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Controllers/Auth/ResetPasswordController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Http/Controllers/BatchEnrollmentController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$student\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Controllers/BatchEnrollmentController.php
+
+		-
+			message: '#^Parameter \#1 \$registration of method App\\Services\\EnrollmentService\:\:enroll\(\) expects App\\Models\\LegacyRegistration, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/BatchEnrollmentController.php
+
+		-
+			message: '#^Parameter \#1 \$registrationIds of method App\\Services\\RegistrationService\:\:reorderSchoolClassesForRegistrations\(\) expects array\<int, int\>, array\<string\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/BatchEnrollmentController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\BatchExemptionController\:\:index\(\) should return Illuminate\\View\\View but returns Illuminate\\Http\\RedirectResponse\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/BatchExemptionController.php
+
+		-
+			message: '#^Property App\\Services\\Exemption\\ExemptionService\:\:\$isBatch \(false\) does not accept true\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Http/Controllers/BatchExemptionController.php
+
+		-
+			message: '#^Property App\\Services\\Exemption\\ExemptionService\:\:\$keepAbsences \(false\) does not accept bool\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Http/Controllers/BatchExemptionController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\ComponentBatchOperation\:\:\$view_is_stale\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/ComponentBatchManagerController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\ComponentBatchOperation\:\:\$view_status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/ComponentBatchManagerController.php
+
+		-
+			message: '#^Variable \$courseIds in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: app/Http/Controllers/ComponentBatchManagerController.php
+
+		-
+			message: '#^Variable \$gradeIds in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: app/Http/Controllers/ComponentBatchManagerController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\Controller\:\:getPageTitle\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: app/Http/Controllers/Controller.php
+
+		-
+			message: '#^Parameter \#1 \$school of method App\\Repositories\\EducacensoRepository\:\:getBuilderForRecord40\(\) expects int, \(array\|string\) given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/EducacensoController.php
+
+		-
+			message: '#^Parameter \#1 \$value of static method ComponenteCurricular_Model_CodigoEducacenso\:\:getDescription\(\) expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/EducacensoController.php
+
+		-
+			message: '#^Parameter \#1 \$year of method App\\Repositories\\EducacensoRepository\:\:getBuilderForRecord20\(\) expects int, \(array\|string\) given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/EducacensoController.php
+
+		-
+			message: '#^Parameter \#1 \$year of method App\\Repositories\\EducacensoRepository\:\:getBuilderForRecord50\(\) expects int, \(array\|string\) given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/EducacensoController.php
+
+		-
+			message: '#^Parameter \#1 \$year of method App\\Repositories\\EducacensoRepository\:\:getBuilderForRecord60\(\) expects int, \(array\|string\) given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/EducacensoController.php
+
+		-
+			message: '#^Parameter \#2 \$school of method App\\Repositories\\EducacensoRepository\:\:getBuilderForRecord20\(\) expects int, \(array\|string\) given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/EducacensoController.php
+
+		-
+			message: '#^Parameter \#2 \$school of method App\\Repositories\\EducacensoRepository\:\:getBuilderForRecord50\(\) expects int, \(array\|string\) given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/EducacensoController.php
+
+		-
+			message: '#^Parameter \#2 \$school of method App\\Repositories\\EducacensoRepository\:\:getBuilderForRecord60\(\) expects int, \(array\|string\) given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/EducacensoController.php
+
+		-
+			message: '#^Variable \$paginate might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: app/Http/Controllers/EducacensoController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\EnrollmentController\:\:viewEnroll\(\) should return Illuminate\\View\\View but returns Illuminate\\Http\\RedirectResponse\.$#'
+			identifier: return.type
+			count: 2
+			path: app/Http/Controllers/EnrollmentController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\EnrollmentController\:\:viewRelocate\(\) should return Illuminate\\View\\View but returns Illuminate\\Http\\RedirectResponse\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/EnrollmentController.php
+
+		-
+			message: '#^Parameter \#1 \$enrollment of method App\\Services\\EnrollmentService\:\:cancelEnrollment\(\) expects App\\Models\\LegacyEnrollment, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Http/Controllers/EnrollmentController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$ref_ref_cod_escola\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/EnrollmentHistoryController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\EnrollmentHistoryController\:\:show\(\) has invalid return type App\\Http\\Controllers\\View\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Http/Controllers/EnrollmentHistoryController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\EnrollmentHistoryController\:\:show\(\) should return App\\Http\\Controllers\\View but returns Illuminate\\View\\View\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/EnrollmentHistoryController.php
+
+		-
+			message: '#^Call to an undefined method App\\Models\\Builders\\LegacyDisciplineExemptionBuilder\:\:withoutTrashed\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/ExemptionListController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\ExportController\:\:form\(\) should return Illuminate\\View\\View but returns Illuminate\\Http\\RedirectResponse\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/ExportController.php
+
+		-
+			message: '#^Parameter \#1 \$string of function md5 expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/ExportController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\File\:\:\$url\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/FileController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$ano\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/FileExportController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Controllers/FileExportController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$nm_turma\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/FileExportController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$ref_cod_aluno\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/FileExportController.php
+
+		-
+			message: '#^Unsafe access to private property App\\Http\\Controllers\\LegacyController\:\:\$resolvers through static\:\:\.$#'
+			identifier: staticClassAccess.privateProperty
+			count: 2
+			path: app/Http/Controllers/LegacyController.php
+
+		-
+			message: '#^Call to function is_numeric\(\) with float will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Http/Controllers/NotasController.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Controllers\\PasswordController\:\:\$changeUserPasswordService\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Controllers/PasswordController.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$releasePeriod$#'
+			identifier: parameter.notFound
+			count: 1
+			path: app/Http/Controllers/ReleasePeriodController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/ResourceController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Relations\\Relation\<\*, \*, \*\>\:\:getForeignKeyName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/ResourceController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchoolClass\:\:\$originalGrade\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/SchoolClassController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchoolClass\:\:\$originalMultiGradesInfo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/SchoolClassController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\SchoolClassController\:\:prepareSchoolClassDataToStore\(\) should return App\\Models\\LegacySchoolClass but returns Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\|Illuminate\\Database\\Eloquent\\Model\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/SchoolClassController.php
+
+		-
+			message: '#^Parameter \#1 \$schoolClass of method App\\Services\\SchoolClass\\SchoolClassService\:\:deleteSchoolClass\(\) expects App\\Models\\LegacySchoolClass, Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\|Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/SchoolClassController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\SchoolingDegreeController\:\:show\(\) has invalid return type App\\Http\\Controllers\\View\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Http/Controllers/SchoolingDegreeController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\SchoolingDegreeController\:\:show\(\) should return App\\Http\\Controllers\\View but returns Illuminate\\Http\\JsonResponse\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/SchoolingDegreeController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\SettingController\:\:index\(\) should return Illuminate\\View\\View but returns Illuminate\\Http\\RedirectResponse\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/SettingController.php
+
+		-
+			message: '#^Relation ''settings'' is not found in App\\SettingCategory model\.$#'
+			identifier: larastan.relationExistence
+			count: 2
+			path: app/Http/Controllers/SettingController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyEmployee\:\:\$motivo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/SocialiteCallbackController.php
+
+		-
+			message: '#^Method App\\Http\\Controllers\\SocialiteRedirectController\:\:__invoke\(\) should return Illuminate\\Http\\RedirectResponse but returns Symfony\\Component\\HttpFoundation\\RedirectResponse\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Controllers/SocialiteRedirectController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$oldRegistration\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/TransferWebhookCallbackController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$ref_usuario_cad\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/TransferWebhookCallbackController.php
+
+		-
+			message: '#^Expression on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.expr
+			count: 1
+			path: app/Http/Controllers/TransferWebhookCallbackController.php
+
+		-
+			message: '#^Parameter \#1 \$registration of method App\\Services\\RegistrationService\:\:updateEnrollmentsDate\(\) expects App\\Models\\LegacyRegistration, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/UpdateRegistrationDateController.php
+
+		-
+			message: '#^Parameter \#1 \$registration of method App\\Services\\RegistrationService\:\:updateRegistrationDate\(\) expects App\\Models\\LegacyRegistration, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/UpdateRegistrationDateController.php
+
+		-
+			message: '#^Parameter \#1 \$registration of method App\\Services\\RegistrationService\:\:updateStatus\(\) expects App\\Models\\LegacyRegistration, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/UpdateRegistrationStatusController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyEmployee\:\:\$matricula_interna\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/WebController.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyUserType\:\:\$updated_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/WebController.php
+
+		-
+			message: '#^Access to an undefined property App\\User\:\:\$ativo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/WebController.php
+
+		-
+			message: '#^Access to an undefined property App\\User\:\:\$ref_cod_tipo_usuario\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/WebController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$email\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/WebController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/WebController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/WebController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$nome\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/WebController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$pivot\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Http/Controllers/WebController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$process\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/WebController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$slug\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/WebController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$url\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/WebController.php
+
+		-
+			message: '#^PHPDoc type array of property App\\Http\\Kernel\:\:\$middleware is not covariant with PHPDoc type array\<int, string\> of overridden property Illuminate\\Foundation\\Http\\Kernel\:\:\$middleware\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Http/Kernel.php
+
+		-
+			message: '#^PHPDoc type array of property App\\Http\\Kernel\:\:\$middlewareAliases is not covariant with PHPDoc type array\<string, string\> of overridden property Illuminate\\Foundation\\Http\\Kernel\:\:\$middlewareAliases\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Http/Kernel.php
+
+		-
+			message: '#^PHPDoc type array of property App\\Http\\Kernel\:\:\$middlewareGroups is not covariant with PHPDoc type array\<string, array\<int, string\>\> of overridden property Illuminate\\Foundation\\Http\\Kernel\:\:\$middlewareGroups\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Http/Kernel.php
+
+		-
+			message: '#^Access to an undefined property App\\User\:\:\$ref_cod_tipo_usuario\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Middleware/AnnouncementMiddleware.php
+
+		-
+			message: '#^Method App\\Http\\Middleware\\Authenticate\:\:redirectTo\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 1
+			path: app/Http/Middleware/Authenticate.php
+
+		-
+			message: '#^Method App\\Http\\Middleware\\Authorize\:\:handle\(\) should return Illuminate\\Http\\Response but returns Illuminate\\Http\\RedirectResponse\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Http/Middleware/Authorize.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Middleware\\CheckResetPassword\:\:\$forceUserChangePasswordService\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Middleware/CheckResetPassword.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyEmployee\:\:\$force_reset_password\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Middleware/CheckResetPassword.php
+
+		-
+			message: '#^Unsafe access to private property App\\Http\\Middleware\\ConnectTenantDatabase\:\:\$resolver through static\:\:\.$#'
+			identifier: staticClassAccess.privateProperty
+			count: 1
+			path: app/Http/Middleware/ConnectTenantDatabase.php
+
+		-
+			message: '#^Variable \$resolver in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: app/Http/Middleware/ConnectTenantDatabase.php
+
+		-
+			message: '#^PHPDoc type array of property App\\Http\\Middleware\\EncryptCookies\:\:\$except is not covariant with PHPDoc type array\<int, string\> of overridden property Illuminate\\Cookie\\Middleware\\EncryptCookies\:\:\$except\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Http/Middleware/EncryptCookies.php
+
+		-
+			message: '#^PHPDoc type array of property App\\Http\\Middleware\\PreventRequestsDuringMaintenance\:\:\$except is not covariant with PHPDoc type array\<int, string\> of overridden property Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance\:\:\$except\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Http/Middleware/PreventRequestsDuringMaintenance.php
+
+		-
+			message: '#^PHPDoc type array of property App\\Http\\Middleware\\TrimStrings\:\:\$except is not covariant with PHPDoc type array\<int, string\> of overridden property Illuminate\\Foundation\\Http\\Middleware\\TrimStrings\:\:\$except\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Http/Middleware/TrimStrings.php
+
+		-
+			message: '#^PHPDoc type array\|string\|null of property App\\Http\\Middleware\\TrustProxies\:\:\$proxies is not covariant with PHPDoc type array\<int, string\>\|string\|null of overridden property Illuminate\\Http\\Middleware\\TrustProxies\:\:\$proxies\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Http/Middleware/TrustProxies.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyGeneralConfiguration\:\:\$token_novo_educacao\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Middleware/ValidToken.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type App\\Models\\LegacyInstitution\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Http/Middleware/ValidToken.php
+
+		-
+			message: '#^PHPDoc type array of property App\\Http\\Middleware\\VerifyCsrfToken\:\:\$except is not covariant with PHPDoc type array\<int, string\> of overridden property Illuminate\\Foundation\\Http\\Middleware\\PreventRequestForgery\:\:\$except\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Http/Middleware/VerifyCsrfToken.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\MessageResource\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/MessageResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\MessageResource\:\:\$description\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/MessageResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\MessageResource\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/MessageResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\MessageResource\:\:\$updated_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/MessageResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\MessageResource\:\:\$user\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Http/Resources/MessageResource.php
+
+		-
+			message: '#^Access to an undefined property App\\Http\\Resources\\MessageResource\:\:\$user_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Resources/MessageResource.php
+
+		-
+			message: '#^Property App\\Jobs\\BatchExemptionJob\:\:\$importArray is unused\.$#'
+			identifier: property.unused
+			count: 1
+			path: app/Jobs/BatchExemptionJob.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: app/Jobs/Concerns/ShouldNotificate.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$job$#'
+			identifier: parameter.notFound
+			count: 1
+			path: app/Jobs/TenantsJob.php
+
+		-
+			message: '#^Variable \$transfer in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: app/Listeners/AcceptTransferRequestListener.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyGrade\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Listeners/ActiveLookingNotificationListener.php
+
+		-
+			message: '#^Match expression does not handle remaining value\: string$#'
+			identifier: match.unhandled
+			count: 1
+			path: app/Listeners/ActiveLookingNotificationListener.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Contracts\\Auth\\Authenticatable\:\:\$employee\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Listeners/AuthenticatedUser.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Contracts\\Auth\\Authenticatable\:\:\$login\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Listeners/AuthenticatedUser.php
+
+		-
+			message: '#^Call to an undefined method App\\Services\\TransferRegistrationDataService\:\:copy\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Listeners/RegistrationCopyListener.php
+
+		-
+			message: '#^PHPDoc tag @param for parameter \$event with type object is not subtype of native type App\\Events\\RegistrationCopyEvent\.$#'
+			identifier: parameter.phpDocType
+			count: 1
+			path: app/Listeners/RegistrationCopyListener.php
+
+		-
+			message: '#^Property App\\Listeners\\RegistrationCopyListener\:\:\$service \(App\\Services\\TransferRegistrationDataService\) does not accept App\\Services\\RegistrationDataService\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Listeners/RegistrationCopyListener.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyGrade\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Listeners/TransferNotificationListener.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyGeneralConfiguration\:\:\$token_novo_educacao\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Listeners/TransferWebhookListener.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyGeneralConfiguration\:\:\$url_novo_educacao\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Listeners/TransferWebhookListener.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyTransferRequest\:\:\$data_transferencia\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Listeners/TransferWebhookListener.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyTransferRequest\:\:\$ref_usuario_cad\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Listeners/TransferWebhookListener.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type App\\Models\\LegacyTransferRequest\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Listeners/TransferWebhookListener.php
+
+		-
+			message: '#^Property App\\Mail\\ErrorTrackerMail\:\:\$data is unused\.$#'
+			identifier: property.unused
+			count: 1
+			path: app/Mail/ErrorTrackerMail.php
+
+		-
+			message: '#^Property App\\Mail\\ErrorTrackerMail\:\:\$exception is unused\.$#'
+			identifier: property.unused
+			count: 1
+			path: app/Mail/ErrorTrackerMail.php
+
+		-
+			message: '#^Property App\\Mail\\NewUserMail\:\:\$exception is unused\.$#'
+			identifier: property.unused
+			count: 1
+			path: app/Mail/NewUserMail.php
+
+		-
+			message: '#^Property App\\Mail\\NewUserMail\:\:\$username \(App\\User\) does not accept string\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Mail/NewUserMail.php
+
+		-
+			message: '#^Access to an undefined property App\\User\:\:\$ref_cod_tipo_usuario\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Menu.php
+
+		-
+			message: '#^PHPDoc tag @property has invalid value \(bool              active\)\: Unexpected token "active", expected variable at offset 374 on line 11$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: app/Menu.php
+
+		-
+			message: '#^PHPDoc tag @property has invalid value \(int               id\)\: Unexpected token "id", expected variable at offset 35 on line 2$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: app/Menu.php
+
+		-
+			message: '#^PHPDoc tag @property has invalid value \(int               order\)\: Unexpected token "order", expected variable at offset 262 on line 8$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: app/Menu.php
+
+		-
+			message: '#^PHPDoc tag @property has invalid value \(int               parent_id\)\: Unexpected token "parent_id", expected variable at offset 69 on line 3$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: app/Menu.php
+
+		-
+			message: '#^PHPDoc tag @property has invalid value \(int               process\)\: Unexpected token "process", expected variable at offset 335 on line 10$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: app/Menu.php
+
+		-
+			message: '#^PHPDoc tag @property has invalid value \(int               type\)\: Unexpected token "type", expected variable at offset 299 on line 9$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: app/Menu.php
+
+		-
+			message: '#^PHPDoc tag @property has invalid value \(string            description\)\: Unexpected token "description", expected variable at offset 147 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: app/Menu.php
+
+		-
+			message: '#^PHPDoc tag @property has invalid value \(string            icon\)\: Unexpected token "icon", expected variable at offset 226 on line 7$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: app/Menu.php
+
+		-
+			message: '#^PHPDoc tag @property has invalid value \(string            link\)\: Unexpected token "link", expected variable at offset 190 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: app/Menu.php
+
+		-
+			message: '#^PHPDoc tag @property has invalid value \(string            title\)\: Unexpected token "title", expected variable at offset 110 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: app/Menu.php
+
+		-
+			message: '#^PHPDoc type array of property App\\Menu\:\:\$fillable is not covariant with PHPDoc type list\<string\> of overridden property Illuminate\\Database\\Eloquent\\Model\:\:\$fillable\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Menu.php
+
+		-
+			message: '#^Static method App\\Menu\:\:getMenusByIds\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: app/Menu.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: app/Menu.php
+
+		-
+			message: '#^Unsafe call to private method App\\Menu\:\:getMenusByUserType\(\) through static\:\:\.$#'
+			identifier: staticClassAccess.privateMethod
+			count: 1
+			path: app/Menu.php
+
+		-
+			message: '#^While loop condition is always true\.$#'
+			identifier: while.alwaysTrue
+			count: 1
+			path: app/Menu.php
+
+		-
+			message: '#^Parameter \#1 \$groupBy of method Illuminate\\Support\\Collection\<int,\*NEVER\*\>\:\:groupBy\(\) expects \(callable\(never, int\)\: \(int\|string\|Stringable\|UnitEnum\)\)\|list\<Closure\|string\>\|string, 0 given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Models/Builders/LegacyBuilder.php
+
+		-
+			message: '#^PHPDoc tag @return with type App\\Models\\Builders\\LegacySchoolGradeDisciplineBuilder is incompatible with native type App\\Models\\Builders\\LegacyDisciplineAcademicYearBuilder\.$#'
+			identifier: return.phpDocType
+			count: 1
+			path: app/Models/Builders/LegacyDisciplineAcademicYearBuilder.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:withTrashed\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Builders/LegacyEmployeeRoleBuilder.php
+
+		-
+			message: '#^Method App\\Models\\Builders\\LegacyEnrollmentBuilder\:\:activeBySituation\(\) should return App\\Models\\Builders\\LegacyEnrollmentBuilder but returns App\\Models\\Builders\\LegacyBuilder\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Builders/LegacyEnrollmentBuilder.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:withTrashed\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Models/Builders/LegacyPersonBuilder.php
+
+		-
+			message: '#^Call to an undefined method App\\Models\\Builders\\LegacyBuilder\:\:modalityRegular\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Builders/LegacyRegistrationBuilder.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:active\(\)\.$#'
+			identifier: method.notFound
+			count: 5
+			path: app/Models/Builders/LegacyRegistrationBuilder.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:situation\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Builders/LegacyRegistrationBuilder.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$year\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/Builders/LegacySchoolAcademicYearBuilder.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Models/Builders/LegacySchoolAcademicYearBuilder.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:active\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Builders/LegacySchoolClassBuilder.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:inProgress\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Models/Builders/LegacySchoolClassBuilder.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:active\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Builders/LegacyStudentBuilder.php
+
+		-
+			message: '#^Parameter \#1 \$relations of method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:with\(\) expects array\<TEagerLoad of int\|string, array\<mixed\>\|\(Closure\(relation\-of\<Illuminate\\Database\\Eloquent\\Model, TEagerLoad\>\)\: mixed\)\|string\>\|string, array\{individual\: Closure\(Illuminate\\Database\\Eloquent\\Relations\\BelongsTo\)\: void, 0\: ''person\:idpes,nome'', 1\: ''inep\:cod_aluno,cod…''\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Models/Builders/LegacyStudentBuilder.php
+
+		-
+			message: '#^Parameter \#2 \$bindings of method App\\Models\\Builders\\LegacyStudentBuilder\:\:orderByRaw\(\) expects array, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Models/Builders/LegacyStudentBuilder.php
+
+		-
+			message: '#^Parameter \#1 \$expression of static method Illuminate\\Database\\Eloquent\\Builder\<App\\Models\\LegacyDisciplineScoreAverage\>\:\:selectRaw\(\) expects literal\-string, 1 given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Models/Builders/SituationBuilder.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\City\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/City.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\State\:\:\$abbreviation\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/City.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\:\:withTrashed\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Concerns/SoftDeletes/LegacySoftDeletesScope.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\:\:withoutTrashed\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Concerns/SoftDeletes/LegacySoftDeletesScope.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:getDeletedAtColumn\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Models/Concerns/SoftDeletes/LegacySoftDeletesScope.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:getQualifiedDeletedAtColumn\(\)\.$#'
+			identifier: method.notFound
+			count: 5
+			path: app/Models/Concerns/SoftDeletes/LegacySoftDeletesScope.php
+
+		-
+			message: '#^Parameter \#1 \$builder \(Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\) of method App\\Models\\Concerns\\SoftDeletes\\LegacySoftDeletesScope\:\:apply\(\) should be compatible with parameter \$builder \(Illuminate\\Database\\Eloquent\\Builder\<covariant Illuminate\\Database\\Eloquent\\Model\>\) of method Illuminate\\Database\\Eloquent\\Scope\<Illuminate\\Database\\Eloquent\\Model\>\:\:apply\(\)$#'
+			identifier: method.childParameterType
+			count: 1
+			path: app/Models/Concerns/SoftDeletes/LegacySoftDeletesScope.php
+
+		-
+			message: '#^Parameter \#1 \$scope of method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:withoutGlobalScope\(\) expects Illuminate\\Database\\Eloquent\\Scope\|string, Illuminate\\Database\\Eloquent\\Builder given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Models/Concerns/SoftDeletes/LegacySoftDeletesScope.php
+
+		-
+			message: '#^Parameter \#1 \$scope of method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:withoutGlobalScope\(\) expects Illuminate\\Database\\Eloquent\\Scope\|string, Illuminate\\Database\\Eloquent\\Builder\<\*\> given\.$#'
+			identifier: argument.type
+			count: 3
+			path: app/Models/Concerns/SoftDeletes/LegacySoftDeletesScope.php
+
+		-
+			message: '#^Match arm comparison between string and 0 is always false\.$#'
+			identifier: match.alwaysFalse
+			count: 1
+			path: app/Models/Educacenso/Registro10.php
+
+		-
+			message: '#^Match arm comparison between string and 1 is always false\.$#'
+			identifier: match.alwaysFalse
+			count: 1
+			path: app/Models/Educacenso/Registro10.php
+
+		-
+			message: '#^Match arm comparison between string and 2 is always false\.$#'
+			identifier: match.alwaysFalse
+			count: 1
+			path: app/Models/Educacenso/Registro10.php
+
+		-
+			message: '#^Match arm comparison between string and 3 is always false\.$#'
+			identifier: match.alwaysFalse
+			count: 1
+			path: app/Models/Educacenso/Registro10.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:getDisciplines\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Educacenso/Registro20.php
+
+		-
+			message: '#^Call to function is_array\(\) with string will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: app/Models/Educacenso/Registro20.php
+
+		-
+			message: '#^Call to method map\(\) on an unknown class App\\Models\\Educacenso\\Collection\.$#'
+			identifier: class.notFound
+			count: 2
+			path: app/Models/Educacenso/Registro20.php
+
+		-
+			message: '#^Cannot call method getEnums\(\) on null\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Models/Educacenso/Registro20.php
+
+		-
+			message: '#^Method App\\Models\\Educacenso\\Registro20\:\:componentes\(\) has invalid return type App\\Models\\Educacenso\\Collection\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Models/Educacenso/Registro20.php
+
+		-
+			message: '#^Parameter \#1 \$tiposAtendimento of static method iEducar\\Modules\\Educacenso\\Model\\TipoAtendimentoTurma\:\:possuiAee\(\) expects array, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Models/Educacenso/Registro20.php
+
+		-
+			message: '#^Parameter \#1 \$tiposAtendimento of static method iEducar\\Modules\\Educacenso\\Model\\TipoAtendimentoTurma\:\:possuiAtividadeComplementar\(\) expects array, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Models/Educacenso/Registro20.php
+
+		-
+			message: '#^Parameter \#1 \$tiposAtendimento of static method iEducar\\Modules\\Educacenso\\Model\\TipoAtendimentoTurma\:\:possuiCurricular\(\) expects array, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Models/Educacenso/Registro20.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro20\:\:\$componentes \(App\\Models\\Educacenso\\Collection\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 1
+			path: app/Models/Educacenso/Registro20.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro20\:\:\$componentes has unknown class App\\Models\\Educacenso\\Collection as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Models/Educacenso/Registro20.php
+
+		-
+			message: '#^Result of static method App_Model_LocalFuncionamentoDiferenciado\:\:getInstance\(\) \(void\) is used\.$#'
+			identifier: staticMethod.void
+			count: 1
+			path: app/Models/Educacenso/Registro20.php
+
+		-
+			message: '#^Result of static method App_Model_TipoMediacaoDidaticoPedagogico\:\:getInstance\(\) \(void\) is used\.$#'
+			identifier: staticMethod.void
+			count: 1
+			path: app/Models/Educacenso/Registro20.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 14
+			path: app/Models/Educacenso/Registro20.php
+
+		-
+			message: '#^Method App\\Models\\Educacenso\\Registro30\:\:deficienciaMultipla\(\) should return int but returns null\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Educacenso/Registro30.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro50\:\:\$organizacaoCurricular \(array\) on left side of \?\? is not nullable\.$#'
+			identifier: nullCoalesce.property
+			count: 1
+			path: app/Models/Educacenso/Registro50.php
+
+		-
+			message: '#^Parameter \#1 \$tiposAtendimento of static method iEducar\\Modules\\Educacenso\\Model\\TipoAtendimentoTurma\:\:possuiCurricular\(\) expects array, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Models/Educacenso/Registro60.php
+
+		-
+			message: '#^Parameter \#2 \$haystack of function in_array expects array, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Models/Educacenso/Registro60.php
+
+		-
+			message: '#^Method App\\Models\\EmployeeWithdrawal\:\:files\(\) should return Illuminate\\Database\\Eloquent\\Relations\\BelongsToMany\<App\\Models\\File, \$this\(App\\Models\\EmployeeWithdrawal\), Illuminate\\Database\\Eloquent\\Relations\\Pivot, ''pivot''\> but returns Illuminate\\Database\\Eloquent\\Relations\\MorphToMany\<App\\Models\\File, \$this\(App\\Models\\EmployeeWithdrawal\), Illuminate\\Database\\Eloquent\\Relations\\MorphPivot, ''pivot''\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/EmployeeWithdrawal.php
+
+		-
+			message: '#^Parameter \#1 \$query of method Illuminate\\Database\\Eloquent\\Model\:\:setKeysForSaveQuery\(\) expects Illuminate\\Database\\Eloquent\\Builder\<static\(App\\Models\\EmployeeWithdrawal\)\>, App\\Models\\Builders\\LegacyBuilder given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Models/EmployeeWithdrawal.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: app/Models/EmployeeWithdrawal.php
+
+		-
+			message: '#^Method App\\Models\\Enums\\FacialRecognitionPosition\:\:getDescriptiveValues\(\) should return Illuminate\\Support\\Collection\<int, string\> but returns Illuminate\\Support\\Collection\<string, string\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Enums/FacialRecognitionPosition.php
+
+		-
+			message: '#^Call to an undefined method App\\Models\\Exporter\\Builders\\EmployeeEloquentBuilder\:\:getLegacyColumns\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Exporter/Builders/EmployeeEloquentBuilder.php
+
+		-
+			message: '#^Method App\\Models\\Exporter\\Builders\\EmployeeEloquentBuilder\:\:disabilities\(\) should return Illuminate\\Database\\Query\\Builder but returns \$this\(App\\Models\\Exporter\\Builders\\EmployeeEloquentBuilder\)\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Exporter/Builders/EmployeeEloquentBuilder.php
+
+		-
+			message: '#^Method App\\Models\\Exporter\\Builders\\EmployeeEloquentBuilder\:\:person\(\) should return Illuminate\\Database\\Query\\Builder but returns \$this\(App\\Models\\Exporter\\Builders\\EmployeeEloquentBuilder\)\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Exporter/Builders/EmployeeEloquentBuilder.php
+
+		-
+			message: '#^Method App\\Models\\Exporter\\Builders\\EmployeeEloquentBuilder\:\:phones\(\) should return Illuminate\\Database\\Query\\Builder but returns \$this\(App\\Models\\Exporter\\Builders\\EmployeeEloquentBuilder\)\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Exporter/Builders/EmployeeEloquentBuilder.php
+
+		-
+			message: '#^Method App\\Models\\Exporter\\Builders\\EmployeeEloquentBuilder\:\:place\(\) should return Illuminate\\Database\\Query\\Builder but returns \$this\(App\\Models\\Exporter\\Builders\\EmployeeEloquentBuilder\)\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Exporter/Builders/EmployeeEloquentBuilder.php
+
+		-
+			message: '#^Method App\\Models\\Exporter\\Builders\\EnrollmentEloquentBuilder\:\:benefits\(\) should return Illuminate\\Database\\Query\\Builder but returns \$this\(App\\Models\\Exporter\\Builders\\EnrollmentEloquentBuilder\)\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Exporter/Builders/EnrollmentEloquentBuilder.php
+
+		-
+			message: '#^Method App\\Models\\Exporter\\Builders\\EnrollmentEloquentBuilder\:\:disabilities\(\) should return Illuminate\\Database\\Query\\Builder but returns \$this\(App\\Models\\Exporter\\Builders\\EnrollmentEloquentBuilder\)\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Exporter/Builders/EnrollmentEloquentBuilder.php
+
+		-
+			message: '#^Method App\\Models\\Exporter\\Builders\\EnrollmentEloquentBuilder\:\:phones\(\) should return Illuminate\\Database\\Query\\Builder but returns \$this\(App\\Models\\Exporter\\Builders\\EnrollmentEloquentBuilder\)\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Exporter/Builders/EnrollmentEloquentBuilder.php
+
+		-
+			message: '#^Method App\\Models\\Exporter\\Builders\\EnrollmentEloquentBuilder\:\:transport\(\) should return Illuminate\\Database\\Query\\Builder but returns \$this\(App\\Models\\Exporter\\Builders\\EnrollmentEloquentBuilder\)\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Exporter/Builders/EnrollmentEloquentBuilder.php
+
+		-
+			message: '#^Call to an undefined method App\\Models\\Exporter\\Builders\\PersonEloquentBuilder\:\:getLegacyColumns\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Exporter/Builders/PersonEloquentBuilder.php
+
+		-
+			message: '#^Method App\\Models\\Exporter\\Builders\\PersonEloquentBuilder\:\:disabilities\(\) should return Illuminate\\Database\\Query\\Builder but returns \$this\(App\\Models\\Exporter\\Builders\\PersonEloquentBuilder\)\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Exporter/Builders/PersonEloquentBuilder.php
+
+		-
+			message: '#^Method App\\Models\\Exporter\\Builders\\PersonEloquentBuilder\:\:father\(\) should return Illuminate\\Database\\Query\\Builder but returns \$this\(App\\Models\\Exporter\\Builders\\PersonEloquentBuilder\)\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Exporter/Builders/PersonEloquentBuilder.php
+
+		-
+			message: '#^Method App\\Models\\Exporter\\Builders\\PersonEloquentBuilder\:\:guardian\(\) should return Illuminate\\Database\\Query\\Builder but returns \$this\(App\\Models\\Exporter\\Builders\\PersonEloquentBuilder\)\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Exporter/Builders/PersonEloquentBuilder.php
+
+		-
+			message: '#^Method App\\Models\\Exporter\\Builders\\PersonEloquentBuilder\:\:mother\(\) should return Illuminate\\Database\\Query\\Builder but returns \$this\(App\\Models\\Exporter\\Builders\\PersonEloquentBuilder\)\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Exporter/Builders/PersonEloquentBuilder.php
+
+		-
+			message: '#^Method App\\Models\\Exporter\\Builders\\PersonEloquentBuilder\:\:phones\(\) should return Illuminate\\Database\\Query\\Builder but returns \$this\(App\\Models\\Exporter\\Builders\\PersonEloquentBuilder\)\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Exporter/Builders/PersonEloquentBuilder.php
+
+		-
+			message: '#^Method App\\Models\\Exporter\\Builders\\PersonEloquentBuilder\:\:place\(\) should return Illuminate\\Database\\Query\\Builder but returns \$this\(App\\Models\\Exporter\\Builders\\PersonEloquentBuilder\)\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Exporter/Builders/PersonEloquentBuilder.php
+
+		-
+			message: '#^Method App\\Models\\Exporter\\Builders\\StudentEloquentBuilder\:\:benefits\(\) should return Illuminate\\Database\\Query\\Builder but returns \$this\(App\\Models\\Exporter\\Builders\\StudentEloquentBuilder\)\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Exporter/Builders/StudentEloquentBuilder.php
+
+		-
+			message: '#^Method App\\Models\\Exporter\\Builders\\StudentEloquentBuilder\:\:disabilities\(\) should return Illuminate\\Database\\Query\\Builder but returns \$this\(App\\Models\\Exporter\\Builders\\StudentEloquentBuilder\)\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Exporter/Builders/StudentEloquentBuilder.php
+
+		-
+			message: '#^Method App\\Models\\Exporter\\Builders\\StudentEloquentBuilder\:\:phones\(\) should return Illuminate\\Database\\Query\\Builder but returns \$this\(App\\Models\\Exporter\\Builders\\StudentEloquentBuilder\)\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Exporter/Builders/StudentEloquentBuilder.php
+
+		-
+			message: '#^Method App\\Models\\Exporter\\Builders\\StudentEloquentBuilder\:\:projects\(\) should return Illuminate\\Database\\Query\\Builder but returns \$this\(App\\Models\\Exporter\\Builders\\StudentEloquentBuilder\)\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Exporter/Builders/StudentEloquentBuilder.php
+
+		-
+			message: '#^Method App\\Models\\Exporter\\Builders\\StudentEloquentBuilder\:\:transport\(\) should return Illuminate\\Database\\Query\\Builder but returns \$this\(App\\Models\\Exporter\\Builders\\StudentEloquentBuilder\)\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Exporter/Builders/StudentEloquentBuilder.php
+
+		-
+			message: '#^Method App\\Models\\Exporter\\Builders\\StudentEloquentBuilder\:\:uniform_distributions\(\) should return Illuminate\\Database\\Query\\Builder but returns \$this\(App\\Models\\Exporter\\Builders\\StudentEloquentBuilder\)\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Exporter/Builders/StudentEloquentBuilder.php
+
+		-
+			message: '#^Call to an undefined method App\\Models\\Exporter\\Builders\\TeacherEloquentBuilder\:\:getLegacyColumns\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Models/Exporter/Builders/TeacherEloquentBuilder.php
+
+		-
+			message: '#^Method App\\Models\\Exporter\\Builders\\TeacherEloquentBuilder\:\:allocations\(\) should return Illuminate\\Database\\Query\\Builder but returns \$this\(App\\Models\\Exporter\\Builders\\TeacherEloquentBuilder\)\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Exporter/Builders/TeacherEloquentBuilder.php
+
+		-
+			message: '#^Method App\\Models\\Exporter\\Builders\\TeacherEloquentBuilder\:\:disabilities\(\) should return Illuminate\\Database\\Query\\Builder but returns \$this\(App\\Models\\Exporter\\Builders\\TeacherEloquentBuilder\)\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Exporter/Builders/TeacherEloquentBuilder.php
+
+		-
+			message: '#^Method App\\Models\\Exporter\\Builders\\TeacherEloquentBuilder\:\:disciplines\(\) should return Illuminate\\Database\\Query\\Builder but returns \$this\(App\\Models\\Exporter\\Builders\\TeacherEloquentBuilder\)\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Exporter/Builders/TeacherEloquentBuilder.php
+
+		-
+			message: '#^Method App\\Models\\Exporter\\Builders\\TeacherEloquentBuilder\:\:person\(\) should return Illuminate\\Database\\Query\\Builder but returns \$this\(App\\Models\\Exporter\\Builders\\TeacherEloquentBuilder\)\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Exporter/Builders/TeacherEloquentBuilder.php
+
+		-
+			message: '#^Method App\\Models\\Exporter\\Builders\\TeacherEloquentBuilder\:\:phones\(\) should return Illuminate\\Database\\Query\\Builder but returns \$this\(App\\Models\\Exporter\\Builders\\TeacherEloquentBuilder\)\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Exporter/Builders/TeacherEloquentBuilder.php
+
+		-
+			message: '#^Method App\\Models\\Exporter\\Builders\\TeacherEloquentBuilder\:\:place\(\) should return Illuminate\\Database\\Query\\Builder but returns \$this\(App\\Models\\Exporter\\Builders\\TeacherEloquentBuilder\)\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Exporter/Builders/TeacherEloquentBuilder.php
+
+		-
+			message: '#^Method App\\Models\\LegacyAbsenceDelay\:\:files\(\) should return Illuminate\\Database\\Eloquent\\Relations\\BelongsToMany\<App\\Models\\File, \$this\(App\\Models\\LegacyAbsenceDelay\), Illuminate\\Database\\Eloquent\\Relations\\Pivot, ''pivot''\> but returns Illuminate\\Database\\Eloquent\\Relations\\MorphToMany\<App\\Models\\File, \$this\(App\\Models\\LegacyAbsenceDelay\), Illuminate\\Database\\Eloquent\\Relations\\MorphPivot, ''pivot''\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/LegacyAbsenceDelay.php
+
+		-
+			message: '#^Parameter \#1 \$query of method Illuminate\\Database\\Eloquent\\Model\:\:setKeysForSaveQuery\(\) expects Illuminate\\Database\\Eloquent\\Builder\<static\(App\\Models\\LegacyAbsenceDelay\)\>, App\\Models\\Builders\\LegacyAbsenceDelayBuilder given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Models/LegacyAbsenceDelay.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: app/Models/LegacyAbsenceDelay.php
+
+		-
+			message: '#^Parameter \#1 \$query of method Illuminate\\Database\\Eloquent\\Model\:\:setKeysForSaveQuery\(\) expects Illuminate\\Database\\Eloquent\\Builder\<static\(App\\Models\\LegacyAbsenceDelayCompensate\)\>, App\\Models\\Builders\\LegacyBuilder given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Models/LegacyAbsenceDelayCompensate.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: app/Models/LegacyAbsenceDelayCompensate.php
+
+		-
+			message: '#^Method App\\Models\\LegacyActiveLooking\:\:files\(\) should return Illuminate\\Database\\Eloquent\\Relations\\BelongsToMany\<App\\Models\\File, \$this\(App\\Models\\LegacyActiveLooking\), Illuminate\\Database\\Eloquent\\Relations\\Pivot, ''pivot''\> but returns Illuminate\\Database\\Eloquent\\Relations\\MorphToMany\<App\\Models\\File, \$this\(App\\Models\\LegacyActiveLooking\), Illuminate\\Database\\Eloquent\\Relations\\MorphPivot, ''pivot''\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/LegacyActiveLooking.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
+			count: 2
+			path: app/Models/LegacyActiveLooking.php
+
+		-
+			message: '#^Parameter \#1 \$query of method Illuminate\\Database\\Eloquent\\Model\:\:setKeysForSaveQuery\(\) expects Illuminate\\Database\\Eloquent\\Builder\<static\(App\\Models\\LegacyCalendarDay\)\>, App\\Models\\Builders\\LegacyBuilder given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Models/LegacyCalendarDay.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: app/Models/LegacyCalendarDay.php
+
+		-
+			message: '#^Parameter \#1 \$query of method Illuminate\\Database\\Eloquent\\Model\:\:setKeysForSaveQuery\(\) expects Illuminate\\Database\\Eloquent\\Builder\<static\(App\\Models\\LegacyCalendarDayReason\)\>, App\\Models\\Builders\\LegacyBuilder given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Models/LegacyCalendarDayReason.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: app/Models/LegacyCalendarDayReason.php
+
+		-
+			message: '#^Parameter \#1 \$query of method Illuminate\\Database\\Eloquent\\Model\:\:setKeysForSaveQuery\(\) expects Illuminate\\Database\\Eloquent\\Builder\<static\(App\\Models\\LegacyCalendarNote\)\>, App\\Models\\Builders\\LegacyBuilder given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Models/LegacyCalendarNote.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: app/Models/LegacyCalendarNote.php
+
+		-
+			message: '#^Parameter \#1 \$query of method Illuminate\\Database\\Eloquent\\Model\:\:setKeysForSaveQuery\(\) expects Illuminate\\Database\\Eloquent\\Builder\<static\(App\\Models\\LegacyCalendarYear\)\>, App\\Models\\Builders\\LegacyBuilder given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Models/LegacyCalendarYear.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: app/Models/LegacyCalendarYear.php
+
+		-
+			message: '#^Parameter \#1 \$query of method Illuminate\\Database\\Eloquent\\Model\:\:setKeysForSaveQuery\(\) expects Illuminate\\Database\\Eloquent\\Builder\<static\(App\\Models\\LegacyDisciplineExemption\)\>, App\\Models\\Builders\\LegacyDisciplineExemptionBuilder given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Models/LegacyDisciplineExemption.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: app/Models/LegacyDisciplineExemption.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyDisciplineScore\:\:\$nota\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/LegacyDisciplineScore.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyDisciplineScore\:\:\$nota_original\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/LegacyDisciplineScore.php
+
+		-
+			message: '#^Call to function is_numeric\(\) with float will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Models/LegacyDisciplineScoreAverage.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and 91 will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Models/LegacyDocument.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Country\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/LegacyIndividual.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyIndividual\:\:\$cpf\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/LegacyIndividual.php
+
+		-
+			message: '#^Method App\\Models\\LegacyIndividual\:\:files\(\) should return Illuminate\\Database\\Eloquent\\Relations\\BelongsToMany\<App\\Models\\File, \$this\(App\\Models\\LegacyIndividual\), Illuminate\\Database\\Eloquent\\Relations\\Pivot, ''pivot''\> but returns Illuminate\\Database\\Eloquent\\Relations\\MorphToMany\<App\\Models\\File, \$this\(App\\Models\\LegacyIndividual\), Illuminate\\Database\\Eloquent\\Relations\\MorphPivot, ''pivot''\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/LegacyIndividual.php
+
+		-
+			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Models/LegacyModel.php
+
+		-
+			message: '#^Call to function property_exists\(\) with \$this\(App\\Models\\LegacyModel\) and ''legacy'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: app/Models/LegacyModel.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyPhone\:\:\$tipo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/LegacyPhone.php
+
+		-
+			message: '#^Call to private method where\(\) of parent class Illuminate\\Database\\Eloquent\\Relations\\BelongsToMany\<Illuminate\\Database\\Eloquent\\Model,Illuminate\\Database\\Eloquent\\Model,Illuminate\\Database\\Eloquent\\Relations\\Pivot,string\>\.$#'
+			identifier: method.private
+			count: 1
+			path: app/Models/LegacyRegistration.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 1
+			path: app/Models/LegacyRegistration.php
+
+		-
+			message: '#^Parameter \#1 \$query of method Illuminate\\Database\\Eloquent\\Model\:\:setKeysForSaveQuery\(\) expects Illuminate\\Database\\Eloquent\\Builder\<static\(App\\Models\\LegacyRole\)\>, App\\Models\\Builders\\LegacyRoleBuilder given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Models/LegacyRole.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: app/Models/LegacyRole.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchoolClass\:\:\$etapa_educacenso\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/LegacySchoolClass.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchoolClass\:\:\$organizacao_curricular\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Models/LegacySchoolClass.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Models/LegacySchoolClass.php
+
+		-
+			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: app/Models/LegacySchoolClass.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 1
+			path: app/Models/LegacySchoolClass.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between bool and 1 will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Models/LegacySchoolClass.php
+
+		-
+			message: '#^Variable \$schoolGrade in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: app/Models/LegacySchoolClass.php
+
+		-
+			message: '#^Method App\\Models\\LegacyStudent\:\:files\(\) should return Illuminate\\Database\\Eloquent\\Relations\\BelongsToMany\<App\\Models\\File, \$this\(App\\Models\\LegacyStudent\), Illuminate\\Database\\Eloquent\\Relations\\Pivot, ''pivot''\> but returns Illuminate\\Database\\Eloquent\\Relations\\MorphToMany\<App\\Models\\File, \$this\(App\\Models\\LegacyStudent\), Illuminate\\Database\\Eloquent\\Relations\\MorphPivot, ''pivot''\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/LegacyStudent.php
+
+		-
+			message: '#^Method App\\Models\\LegacyStudent\:\:historicalHeightWeight\(\) should return Illuminate\\Database\\Eloquent\\Relations\\HasMany\<App\\Models\\LegacyStudentMedicalRecord, \$this\(App\\Models\\LegacyStudent\)\> but returns Illuminate\\Database\\Eloquent\\Relations\\HasMany\<App\\Models\\LegacyStudentHistoricalHeightWeight, \$this\(App\\Models\\LegacyStudent\)\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/LegacyStudent.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type App\\Models\\LegacyPerson\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 5
+			path: app/Models/LegacyStudent.php
+
+		-
+			message: '#^PHPDoc type array\<int, string\> of property App\\Models\\LegacyStudentAbsence\:\:\$fillable is not covariant with PHPDoc type list\<string\> of overridden property Illuminate\\Database\\Eloquent\\Model\:\:\$fillable\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Models/LegacyStudentAbsence.php
+
+		-
+			message: '#^PHPDoc type array\<int, string\> of property App\\Models\\LegacyStudentBenefit\:\:\$fillable is not covariant with PHPDoc type list\<string\> of overridden property Illuminate\\Database\\Eloquent\\Model\:\:\$fillable\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Models/LegacyStudentBenefit.php
+
+		-
+			message: '#^PHPDoc type array\<int, string\> of property App\\Models\\LegacyStudentDescriptiveOpinion\:\:\$fillable is not covariant with PHPDoc type list\<string\> of overridden property Illuminate\\Database\\Eloquent\\Model\:\:\$fillable\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Models/LegacyStudentDescriptiveOpinion.php
+
+		-
+			message: '#^PHPDoc type array\<int, string\> of property App\\Models\\LegacyStudentHistoricalHeightWeight\:\:\$fillable is not covariant with PHPDoc type list\<string\> of overridden property Illuminate\\Database\\Eloquent\\Model\:\:\$fillable\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Models/LegacyStudentHistoricalHeightWeight.php
+
+		-
+			message: '#^PHPDoc type array\<int, string\> of property App\\Models\\LegacyStudentMedicalRecord\:\:\$fillable is not covariant with PHPDoc type list\<string\> of overridden property Illuminate\\Database\\Eloquent\\Model\:\:\$fillable\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Models/LegacyStudentMedicalRecord.php
+
+		-
+			message: '#^PHPDoc type array\<int, string\> of property App\\Models\\LegacyStudentProject\:\:\$fillable is not covariant with PHPDoc type list\<string\> of overridden property Illuminate\\Database\\Eloquent\\Model\:\:\$fillable\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Models/LegacyStudentProject.php
+
+		-
+			message: '#^PHPDoc type array\<int, string\> of property App\\Models\\LegacyStudentScore\:\:\$fillable is not covariant with PHPDoc type list\<string\> of overridden property Illuminate\\Database\\Eloquent\\Model\:\:\$fillable\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Models/LegacyStudentScore.php
+
+		-
+			message: '#^PHPDoc type array\<int, string\> of property App\\Models\\LegacyTransferRequest\:\:\$fillable is not covariant with PHPDoc type list\<string\> of overridden property Illuminate\\Database\\Eloquent\\Model\:\:\$fillable\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Models/LegacyTransferRequest.php
+
+		-
+			message: '#^Parameter \#1 \$query of method Illuminate\\Database\\Eloquent\\Model\:\:setKeysForSaveQuery\(\) expects Illuminate\\Database\\Eloquent\\Builder\<static\(App\\Models\\LegacyTransferRequest\)\>, App\\Models\\Builders\\LegacyTransferRequestBuilder given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Models/LegacyTransferRequest.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: app/Models/LegacyTransferRequest.php
+
+		-
+			message: '#^PHPDoc type array\<int, string\> of property App\\Models\\LegacyTransferType\:\:\$fillable is not covariant with PHPDoc type list\<string\> of overridden property Illuminate\\Database\\Eloquent\\Model\:\:\$fillable\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Models/LegacyTransferType.php
+
+		-
+			message: '#^PHPDoc type array\<string, string\> of property App\\Models\\LegacyUser\:\:\$dispatchesEvents is not covariant with PHPDoc type array\<string, class\-string\> of overridden property App\\User\:\:\$dispatchesEvents\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Models/LegacyUser.php
+
+		-
+			message: '#^Called ''pluck'' on Laravel collection, but could have been retrieved as a query\.$#'
+			identifier: larastan.noUnnecessaryCollectionCall
+			count: 1
+			path: app/Models/LegacyUserType.php
+
+		-
+			message: '#^PHPDoc tag @property for property App\\Models\\LegacyUserType\:\:\$menus contains unknown class App\\Models\\Collection\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Models/LegacyUserType.php
+
+		-
+			message: '#^PHPDoc tag @property for property App\\Models\\LegacyUserType\:\:\$users contains unknown class App\\Models\\Collection\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Models/LegacyUserType.php
+
+		-
+			message: '#^PHPDoc type array\<int, string\> of property App\\Models\\LegacyUserType\:\:\$fillable is not covariant with PHPDoc type list\<string\> of overridden property Illuminate\\Database\\Eloquent\\Model\:\:\$fillable\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Models/LegacyUserType.php
+
+		-
+			message: '#^PHPDoc type array\<int, string\> of property App\\Models\\LegacyValueRoundingTable\:\:\$fillable is not covariant with PHPDoc type list\<string\> of overridden property Illuminate\\Database\\Eloquent\\Model\:\:\$fillable\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Models/LegacyValueRoundingTable.php
+
+		-
+			message: '#^Method App\\Models\\Registration\:\:doesntHaveFather\(\) should return \$this\(App\\Models\\Registration\) but returns App\\Models\\Registration\\RegistrationBuilder\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Registration.php
+
+		-
+			message: '#^Method App\\Models\\Registration\:\:school\(\) should return \$this\(App\\Models\\Registration\) but returns App\\Models\\Registration\\RegistrationBuilder\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Registration.php
+
+		-
+			message: '#^Method App\\Models\\Registration\:\:status\(\) should return \$this\(App\\Models\\Registration\) but returns App\\Models\\Registration\\RegistrationBuilder\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Registration.php
+
+		-
+			message: '#^Method App\\Models\\Registration\:\:studentIsActive\(\) should return \$this\(App\\Models\\Registration\) but returns App\\Models\\Registration\\RegistrationBuilder\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Registration.php
+
+		-
+			message: '#^Method App\\Models\\Registration\:\:year\(\) should return \$this\(App\\Models\\Registration\) but returns App\\Models\\Registration\\RegistrationBuilder\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Registration.php
+
+		-
+			message: '#^Method App\\Models\\Relations\\BelongsToOne\:\:getResults\(\) should return Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model&object\{pivot\: Illuminate\\Database\\Eloquent\\Relations\\Pivot\}\> but returns Illuminate\\Database\\Eloquent\\Model\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Models/Relations/BelongsToOne.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: app/Models/Student.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: app/Models/Student.php
+
+		-
+			message: '#^Match arm comparison between int and ''estadual'' is always false\.$#'
+			identifier: match.alwaysFalse
+			count: 1
+			path: app/Models/TransportationProvider.php
+
+		-
+			message: '#^Match arm comparison between int and ''municipal'' is always false\.$#'
+			identifier: match.alwaysFalse
+			count: 1
+			path: app/Models/TransportationProvider.php
+
+		-
+			message: '#^Parameter \#1 \$query of method Illuminate\\Database\\Eloquent\\Model\:\:setKeysForSaveQuery\(\) expects Illuminate\\Database\\Eloquent\\Builder\<static\(App\\Models\\WithdrawalReason\)\>, App\\Models\\Builders\\LegacyBuilder given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Models/WithdrawalReason.php
+
+		-
+			message: '#^Unsafe usage of new static\(\)\.$#'
+			identifier: new.static
+			count: 1
+			path: app/Models/WithdrawalReason.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyRegistrationDisciplinaryOccurrenceType\:\:\$ref_cod_matricula\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Observers/LegacyRegistrationDisciplinaryOccurrenceTypeObserver.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyRegistrationDisciplinaryOccurrenceType\:\:\$ref_cod_tipo_ocorrencia_disciplinar\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Observers/LegacyRegistrationDisciplinaryOccurrenceTypeObserver.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyRegistrationDisciplinaryOccurrenceType\:\:\$sequencial\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Observers/LegacyRegistrationDisciplinaryOccurrenceTypeObserver.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchool\:\:\$cargo_gestor\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Observers/SchoolManagerObserver.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchool\:\:\$email_gestor\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Observers/SchoolManagerObserver.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchool\:\:\$ref_idpes_gestor\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Observers/SchoolManagerObserver.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Person\:\:\$email\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Observers/SchoolManagerObserver.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 1
+			path: app/Providers/AppServiceProvider.php
+
+		-
+			message: '#^PHPDoc type array of property App\\Providers\\AuthServiceProvider\:\:\$policies is not covariant with PHPDoc type array\<class\-string, class\-string\> of overridden property Illuminate\\Foundation\\Support\\Providers\\AuthServiceProvider\:\:\$policies\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Providers/AuthServiceProvider.php
+
+		-
+			message: '#^PHPDoc type array of property App\\Providers\\EventServiceProvider\:\:\$listen is not covariant with PHPDoc type array\<string, array\<int, string\>\> of overridden property Illuminate\\Foundation\\Support\\Providers\\EventServiceProvider\:\:\$listen\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Providers/EventServiceProvider.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\|Illuminate\\Database\\Eloquent\\Model\:\:\$ref_ref_cod_serie\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Rules/CanAlterSchoolClassGrade.php
+
+		-
+			message: '#^Call to method where\(\) on an unknown class App\\Rules\\Builder\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Rules/CanAlterSchoolClassGrade.php
+
+		-
+			message: '#^PHPDoc tag @var for variable \$query contains unknown class App\\Rules\\Builder\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Rules/CanAlterSchoolClassGrade.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\|Illuminate\\Database\\Eloquent\\Model\:\:\$nome\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Rules/CanChangeExitDate.php
+
+		-
+			message: '#^Constant App\\Rules\\CanChangeExitDate\:\:IGNORED_ACTIVITY_TYPES is unused\.$#'
+			identifier: classConstant.unused
+			count: 1
+			path: app/Rules/CanChangeExitDate.php
+
+		-
+			message: '#^Access to an undefined property App\\Rules\\CanCreateSchoolClass\:\:\$message\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Rules/CanCreateSchoolClass.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$bloquear_cadastro_turma_para_serie_com_vagas\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Rules/CanCreateSchoolClass.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$max_aluno\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Rules/CanCreateSchoolClass.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$nm_turma\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Rules/CanCreateSchoolClass.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:getTotalEnrolled\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Rules/CanCreateSchoolClass.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\|Illuminate\\Database\\Eloquent\\Model\:\:evaluationRules\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Rules/CheckAlternativeReportCardExists.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\|Illuminate\\Database\\Eloquent\\Model\:\:\$local_funcionamento\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Rules/CheckMandatoryCensoFields.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\|Illuminate\\Database\\Eloquent\\Model\:\:\$modalidade_curso\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Rules/CheckMandatoryCensoFields.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:isMandatoryCensoFields\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Rules/CheckMandatoryCensoFields.php
+
+		-
+			message: '#^Called ''first'' on Laravel collection, but could have been retrieved as a query\.$#'
+			identifier: larastan.noUnnecessaryCollectionCall
+			count: 1
+			path: app/Rules/CheckMandatoryCensoFields.php
+
+		-
+			message: '#^Cannot call method getEnums\(\) on null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Rules/CheckMandatoryCensoFields.php
+
+		-
+			message: '#^Result of static method App_Model_LocalFuncionamentoDiferenciado\:\:getInstance\(\) \(void\) is used\.$#'
+			identifier: staticMethod.void
+			count: 1
+			path: app/Rules/CheckMandatoryCensoFields.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\|Illuminate\\Database\\Eloquent\\Model\:\:\$country_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Rules/CityRestrictOperationRule.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\District\:\:\$city_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Rules/DistrictRestrictOperationRule.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\|Illuminate\\Database\\Eloquent\\Model\:\:\$state\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Rules/DistrictRestrictOperationRule.php
+
+		-
+			message: '#^Call to method where\(\) on an unknown class App\\Rules\\Builder\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Rules/ExistsEnrollmentsInSchoolClassGrades.php
+
+		-
+			message: '#^Call to method whereIn\(\) on an unknown class App\\Rules\\Builder\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Rules/ExistsEnrollmentsInSchoolClassGrades.php
+
+		-
+			message: '#^PHPDoc tag @var for variable \$query contains unknown class App\\Rules\\Builder\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Rules/ExistsEnrollmentsInSchoolClassGrades.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\|Illuminate\\Database\\Eloquent\\Model\:\:\$ano\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Rules/IncompatibleAbsenceType.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchoolClass\:\:\$originalGrade\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Rules/IncompatibleChangeToMultiGrades.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchoolClass\:\:\$originalMultiGradesInfo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Rules/IncompatibleChangeToMultiGrades.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\|Illuminate\\Database\\Eloquent\\Model\:\:\$ano\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Rules/IncompatibleDescriptiveOpinion.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\|Illuminate\\Database\\Eloquent\\Model\:\:\$school\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Rules/IncompatibleDescriptiveOpinion.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 1
+			path: app/Rules/IncompatibleDescriptiveOpinion.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyEvaluationRule\:\:\$formula_recuperacao_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Rules/IncompatibleRetakeType.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\|Illuminate\\Database\\Eloquent\\Model\:\:\$ano\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Rules/IncompatibleRetakeType.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\LegacyEvaluationRuleGradeYear\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Rules/IncompatibleRetakeType.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\|Illuminate\\Database\\Eloquent\\Model\:\:\$ano\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Rules/RequiredAlternativeReportCard.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\District\:\:\$country_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Rules/StateRestrictOperationRule.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\EmployeeAllocation\:\:\$ano\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AcademicYearService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\EmployeeAllocation\:\:\$data_admissao\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AcademicYearService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\EmployeeAllocation\:\:\$data_saida\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AcademicYearService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\EmployeeAllocation\:\:\$ref_cod_escola\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AcademicYearService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\EmployeeAllocation\:\:\$ref_cod_servidor\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AcademicYearService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\EmployeeAllocation\:\:\$ref_cod_servidor_funcao\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AcademicYearService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyEvaluationRuleGradeYear\:\:\$regra_avaliacao_diferenciada_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AcademicYearService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyEvaluationRuleGradeYear\:\:\$regra_avaliacao_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AcademicYearService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchoolClassTeacher\:\:\$ano\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AcademicYearService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchoolClassTeacher\:\:\$data_fim\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AcademicYearService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchoolClassTeacher\:\:\$data_inicial\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AcademicYearService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchoolClassTeacher\:\:\$servidor_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AcademicYearService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchoolClassTeacher\:\:\$turma_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AcademicYearService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchoolClassTeacherDiscipline\:\:\$componente_curricular_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AcademicYearService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchoolClassTeacherDiscipline\:\:\$professor_turma_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AcademicYearService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$num_etapas\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AcademicYearService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$ref_cod_servidor\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AcademicYearService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$ref_cod_servidor_funcao\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AcademicYearService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$sequencial\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AcademicYearService.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:active\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Services/AcademicYearService.php
+
+		-
+			message: '#^Method App\\Services\\AcademicYearService\:\:createSchoolAcademicYear\(\) should return App\\Models\\LegacySchoolAcademicYear but returns Illuminate\\Database\\Eloquent\\Model\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/AcademicYearService.php
+
+		-
+			message: '#^Method App\\Services\\AcademicYearService\:\:createSchoolAcademicYear\(\) should return App\\Models\\LegacySchoolAcademicYear but returns Illuminate\\Database\\Eloquent\\Model\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/AcademicYearService.php
+
+		-
+			message: '#^Method App\\Services\\AcademicYearService\:\:getSchoolAcademicYear\(\) should return App\\Models\\LegacySchoolAcademicYear but returns Illuminate\\Database\\Eloquent\\Model\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/AcademicYearService.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Services/AcademicYearService.php
+
+		-
+			message: '#^Parameter \#1 \$schoolClass of method App\\Services\\AcademicYearService\:\:replicateSchoolClass\(\) expects App\\Models\\LegacySchoolClass, Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\|Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/AcademicYearService.php
+
+		-
+			message: '#^Parameter \#1 \$search of function str_replace expects array\<string\>\|string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/AcademicYearService.php
+
+		-
+			message: '#^Parameter \#2 \$replace of function str_replace expects array\<string\>\|string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/AcademicYearService.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between mixed and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: app/Services/AcademicYearService.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
+			count: 1
+			path: app/Services/AcademicYearService.php
+
+		-
+			message: '#^Variable \$school might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: app/Services/AcademicYearService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$data_inicio\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/AgendaService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$descricao\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AgendaService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$importante\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AgendaService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$publico\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AgendaService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$titulo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/AgendaService.php
+
+		-
+			message: '#^Method App\\Services\\AgendaService\:\:createForPerson\(\) should return App\\Models\\LegacyAgenda but returns Illuminate\\Database\\Eloquent\\Model\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/AgendaService.php
+
+		-
+			message: '#^Method App\\Services\\AgendaService\:\:find\(\) should return App\\Models\\LegacyAgenda\|null but returns Illuminate\\Database\\Eloquent\\Model\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/AgendaService.php
+
+		-
+			message: '#^Method App\\Services\\AgendaService\:\:firstOrCreate\(\) should return App\\Models\\LegacyAgenda but returns Illuminate\\Database\\Eloquent\\Model\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/AgendaService.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 1
+			path: app/Services/AssetService.php
+
+		-
+			message: '#^Function asset invoked with 2 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: app/Services/AssetService.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between non\-empty\-list\<string\> and false will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
+			count: 1
+			path: app/Services/AssetService.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Contracts\\Cache\\Repository\:\:setPrefix\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Services/CacheManager.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyEmployee\:\:\$force_reset_password\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/ChangeUserPasswordService.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\|Illuminate\\Database\\Eloquent\\Model\:\:schoolClass\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Services/CheckPostedDataService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$ano_escolar_id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/ComponentBatchManagerService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$componente_curricular_id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/ComponentBatchManagerService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$ref_cod_disciplina\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/ComponentBatchManagerService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$ref_ref_cod_escola\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/ComponentBatchManagerService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$ref_ref_cod_serie\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/ComponentBatchManagerService.php
+
+		-
+			message: '#^Method App\\Services\\ComponentBatchManagerService\:\:getIdiarioPreview\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: app/Services/ComponentBatchManagerService.php
+
+		-
+			message: '#^Offset ''modules\.componente…''\|''modules\.falta…''\|''modules\.nota…''\|''modules\.parecer…''\|''modules\.professor…''\|''pmieducar\.dispensa…''\|''pmieducar\.escola…'' on array\{''modules\.nota_componente_curricular''\: ''Notas'', ''modules\.nota_componente_curricular_media''\: ''Médias'', ''modules\.falta_componente_curricular''\: ''Faltas'', ''modules\.parecer_componente_curricular''\: ''Pareceres'', ''modules\.componente_curricular_turma''\: ''Componentes da turma'', ''modules\.professor_turma_disciplina''\: ''Disciplinas do…'', ''pmieducar\.escola_serie_disciplina''\: ''Componentes da…'', ''modules\.componente_curricular_ano_escolar''\: ''Componentes da série'', \.\.\.\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: app/Services/ComponentBatchManagerService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyDisciplineAbsence\:\:\$componente_curricular_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/CopyAbsenceService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyDisciplineAbsence\:\:\$etapa\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/CopyAbsenceService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyGeneralAbsence\:\:\$etapa\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/CopyAbsenceService.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: app/Services/CopyAbsenceService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyDisciplineDescriptiveOpinion\:\:\$componente_curricular_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/CopyDescriptiveOpinionService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyDisciplineDescriptiveOpinion\:\:\$etapa\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/CopyDescriptiveOpinionService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyDisciplineDescriptiveOpinion\:\:\$parecer\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/CopyDescriptiveOpinionService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyGeneralDescriptiveOpinion\:\:\$etapa\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/CopyDescriptiveOpinionService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyGeneralDescriptiveOpinion\:\:\$parecer\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/CopyDescriptiveOpinionService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyDisciplineScore\:\:\$componente_curricular_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/CopyScoreService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyDisciplineScore\:\:\$etapa\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/CopyScoreService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyDisciplineScore\:\:\$nota\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/CopyScoreService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyDisciplineScore\:\:\$nota_original\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/CopyScoreService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyDisciplineScore\:\:\$nota_recuperacao\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/CopyScoreService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyEvaluationRule\:\:\$tipo_nota\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Services/CopyScoreService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyStudentScore\:\:\$generalScore\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/CopyScoreService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyRegistration\:\:\$ref_cod_aluno\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/CyclicRegimeService.php
+
+		-
+			message: '#^Call to function is_null\(\) with Avaliacao_Service_Boletim will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: app/Services/DiarioControllerService.php
+
+		-
+			message: '#^Call to function is_numeric\(\) with int will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: app/Services/DiarioControllerService.php
+
+		-
+			message: '#^Dead catch \- iEducar\\Modules\\AcademicYear\\Exceptions\\DisciplineNotLinkedToRegistrationException is never thrown in the try block\.$#'
+			identifier: catch.neverThrown
+			count: 1
+			path: app/Services/DiarioControllerService.php
+
+		-
+			message: '#^Parameter \#1 \$string of function urldecode expects string, int\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/DiarioControllerService.php
+
+		-
+			message: '#^Method App\\Services\\EmployeeGraduationService\:\:getEmployeeGraduations\(\) should return array\<App\\Models\\EmployeeGraduation\> but returns Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/EmployeeGraduationService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyEnrollment\:\:\$abandono\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/EnrollmentService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyEnrollment\:\:\$ativo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/EnrollmentService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyEnrollment\:\:\$date_departed\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/EnrollmentService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyEnrollment\:\:\$falecido\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/EnrollmentService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyEnrollment\:\:\$reclassificado\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/EnrollmentService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyEnrollment\:\:\$ref_usuario_exc\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/EnrollmentService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyEnrollment\:\:\$remanejado\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/EnrollmentService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyEnrollment\:\:\$remanejado_mesma_turma\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/EnrollmentService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyEnrollment\:\:\$sequencial\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/EnrollmentService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyEnrollment\:\:\$sequencial_fechamento\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/EnrollmentService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyEnrollment\:\:\$transferido\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/EnrollmentService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyInstitution\:\:\$allowRegistrationOutAcademicYear\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/EnrollmentService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyRegistration\:\:\$data_matricula\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/EnrollmentService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyRegistration\:\:\$ref_cod_aluno\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/EnrollmentService.php
+
+		-
+			message: '#^Method App\\Services\\EnrollmentService\:\:createFromScreen\(\) should return App\\Models\\LegacyEnrollment\|null but returns Illuminate\\Database\\Eloquent\\Model\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/EnrollmentService.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 3
+			path: app/Services/EnrollmentService.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$date$#'
+			identifier: parameter.notFound
+			count: 1
+			path: app/Services/EnrollmentService.php
+
+		-
+			message: '#^Property App\\Models\\LegacyEnrollment\:\:\$data_exclusao \(Carbon\\Carbon\) does not accept DateTime\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Services/EnrollmentService.php
+
+		-
+			message: '#^Property App\\Models\\LegacyEnrollment\:\:\$data_exclusao \(Carbon\\Carbon\) does not accept string\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Services/EnrollmentService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyDisciplineExemption\:\:\$batch\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Exemption/ExemptionService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyDisciplineExemption\:\:\$ref_cod_disciplina\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Services/Exemption/ExemptionService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyDisciplineExemption\:\:\$ref_cod_matricula\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/Exemption/ExemptionService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\|Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Exemption/ExemptionService.php
+
+		-
+			message: '#^Call to an undefined method App\\Models\\Builders\\LegacyDisciplineExemptionBuilder\:\:withTrashed\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Services/Exemption/ExemptionService.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 2
+			path: app/Services/Exemption/ExemptionService.php
+
+		-
+			message: '#^Method App\\Services\\Exemption\\ExemptionService\:\:findExemption\(\) should return App\\Models\\LegacyDisciplineExemption\|null but returns Illuminate\\Database\\Eloquent\\Model\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/Exemption/ExemptionService.php
+
+		-
+			message: '#^Method App\\Services\\Exemption\\ExemptionService\:\:findExemptionByRegistration\(\) should return App\\Models\\LegacyDisciplineExemption\|null but returns Illuminate\\Database\\Eloquent\\Model\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/Exemption/ExemptionService.php
+
+		-
+			message: '#^Method App\\Services\\Exemption\\ExemptionService\:\:storeExemption\(\) should return App\\Models\\LegacyDisciplineExemption\|null but returns Illuminate\\Database\\Eloquent\\Model\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/Exemption/ExemptionService.php
+
+		-
+			message: '#^Parameter \#1 \$enrollment of class App\\Services\\PromotionService constructor expects App\\Models\\LegacyEnrollment, Illuminate\\Database\\Eloquent\\Model\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/Exemption/ExemptionService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Exporter\\Export\:\:\$filename\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/Exporter/ExportService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Exporter\\Export\:\:\$hash\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Exporter/ExportService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Exporter\\Export\:\:\$user_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/Exporter/ExportService.php
+
+		-
+			message: '#^PHPDoc tag @param references unknown parameter\: \$disk$#'
+			identifier: parameter.notFound
+			count: 1
+			path: app/Services/Exporter/ExportService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\File\:\:\$url\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/FileExportService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyRegistration\:\:\$ref_cod_curso\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/FileExportService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchool\:\:\$ref_cod_instituicao\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/FileExportService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyStudent\:\:\$url_documento\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/FileExportService.php
+
+		-
+			message: '#^Access to an undefined property iEducar\\Reports\\Contracts\\StudentRecordReport\:\:\$args\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/FileExportService.php
+
+		-
+			message: '#^Call to an undefined method iEducar\\Reports\\Contracts\\StudentRecordReport\:\:dumps\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Services/FileExportService.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Models\\File\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Services/FileExportService.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<\(int\|string\),array\<string, mixed\>\>\:\:filter\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Services/FileExportService.php
+
+		-
+			message: '#^Parameter \#1 \$items of method Illuminate\\Support\\Collection\<\(int\|string\),array\<string, mixed\>\>\:\:merge\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Services/FileExportService.php
+
+		-
+			message: '#^Parameter \#1 \.\.\.\$values of method Illuminate\\Support\\Collection\<\(int\|string\),array\<string, mixed\>\>\:\:push\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Services/FileExportService.php
+
+		-
+			message: '#^Called ''first'' on Laravel collection, but could have been retrieved as a query\.$#'
+			identifier: larastan.noUnnecessaryCollectionCall
+			count: 2
+			path: app/Services/FileService.php
+
+		-
+			message: '#^Parameter \#2 \$direction of method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:orderBy\(\) expects ''asc''\|''desc''\|SortDirection, ''DESC'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/FinalStatusImportService.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between non\-empty\-string and null will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Services/FinalStatusImportService.php
+
+		-
+			message: '#^Variable \$lines in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: app/Services/FinalStatusImportService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Contracts\\Auth\\Authenticatable\:\:\$employee\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/ForceUserChangePasswordService.php
+
+		-
+			message: '#^Access to an undefined property RegraAvaliacao_Model_Regra\:\:\$notaGeralPorEtapa\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/GlobalAverageService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$idade_final\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/GradeService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$idade_inicial\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/GradeService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$ref_cod_curso\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/GradeService.php
+
+		-
+			message: '#^Method App\\Services\\GradeService\:\:create\(\) should return App\\Models\\LegacyGrade\|null but returns Illuminate\\Database\\Eloquent\\Model\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/GradeService.php
+
+		-
+			message: '#^Method App\\Services\\ImportUsersService\:\:createUserByConnection\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: app/Services/ImportUsersService.php
+
+		-
+			message: '#^Method App\\Services\\ImportUsersService\:\:createUserByConnection\(\) should return App\\Models\\LegacyUser\|null but empty return statement found\.$#'
+			identifier: return.empty
+			count: 1
+			path: app/Services/ImportUsersService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyIndividual\:\:\$cpf\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/IndividualCpfStateService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyIndividual\:\:\$document_absence_reason_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/IndividualCpfStateService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$created_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/IndividualCpfStateService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$payload\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/IndividualCpfStateService.php
+
+		-
+			message: '#^Call to an undefined method App\\Models\\Builders\\DocumentAbsenceReasonBuilder\:\:withTrashed\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Services/IndividualCpfStateService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchool\:\:\$ref_cod_instituicao\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/PromotionService.php
+
+		-
+			message: '#^Property App\\Services\\RegistrationDataService\:\:\$message is unused\.$#'
+			identifier: property.unused
+			count: 1
+			path: app/Services/RegistrationDataService.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type App\\Models\\LegacyCourse\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/RegistrationDataService.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type App\\Models\\LegacyRegistration\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Services/RegistrationDataService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\|Illuminate\\Database\\Eloquent\\Model\:\:\$regra_diferenciada_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/RegistrationEvaluationRuleService.php
+
+		-
+			message: '#^Method App\\Services\\RegistrationEvaluationRuleService\:\:getEvaluationRule\(\) should return App\\Models\\LegacyEvaluationRule but returns Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\|Illuminate\\Database\\Eloquent\\Model\|null\.$#'
+			identifier: return.type
+			count: 2
+			path: app/Services/RegistrationEvaluationRuleService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyEnrollment\:\:\$sequencial\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/RegistrationService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyRegistration\:\:\$data_cancel\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/RegistrationService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyRegistration\:\:\$data_matricula\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/RegistrationService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyRegistration\:\:\$ref_cod_aluno\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/RegistrationService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyRegistration\:\:\$ref_usuario_exc\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/RegistrationService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyRegistration\:\:\$ultima_matricula\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/RegistrationService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$ativo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/RegistrationService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$data_enturmacao\.$#'
+			identifier: property.notFound
+			count: 5
+			path: app/Services/RegistrationService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$data_exclusao\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/RegistrationService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$ref_usuario_exc\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/RegistrationService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$remanejado\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/RegistrationService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$sequencial\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/RegistrationService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$ultima_matricula\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/RegistrationService.php
+
+		-
+			message: '#^Argument of an invalid type App\\Models\\LegacyEnrollment supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
+			count: 4
+			path: app/Services/RegistrationService.php
+
+		-
+			message: '#^Call to an undefined method App\\Models\\Builders\\LegacyTransferRequestBuilder\:\:withTrashed\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Services/RegistrationService.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:withTrashed\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Services/RegistrationService.php
+
+		-
+			message: '#^Called ''pluck'' on Laravel collection, but could have been retrieved as a query\.$#'
+			identifier: larastan.noUnnecessaryCollectionCall
+			count: 1
+			path: app/Services/RegistrationService.php
+
+		-
+			message: '#^Method App\\Services\\RegistrationService\:\:getActiveEnrollments\(\) should return App\\Models\\LegacyEnrollment but returns Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\LegacyEnrollment\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/RegistrationService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$stages\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/ReleasePeriodService.php
+
+		-
+			message: '#^Result of \|\| is always false\.$#'
+			identifier: booleanOr.alwaysFalse
+			count: 1
+			path: app/Services/ReleasePeriodService.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between int and ''An'' will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Services/ReleasePeriodService.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between int and ''Rc'' will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: app/Services/ReleasePeriodService.php
+
+		-
+			message: '#^Variable \$releasePeriod in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: app/Services/ReleasePeriodService.php
+
+		-
+			message: '#^Method App\\Services\\Reports\\RegistrationService\:\:frequencyByDiscipline\(\) should return float but returns string\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/Reports/RegistrationService.php
+
+		-
+			message: '#^Method App\\Services\\Reports\\RegistrationService\:\:frequencyTotal\(\) should return float but returns string\.$#'
+			identifier: return.type
+			count: 2
+			path: app/Services/Reports/RegistrationService.php
+
+		-
+			message: '#^Parameter \#2 \$num2 of function bcdiv expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/Reports/RegistrationService.php
+
+		-
+			message: '#^Binary operation "\*" between string and 60 results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: app/Services/Reports/Util.php
+
+		-
+			message: '#^Binary operation "\+\=" between \(array\|float\|int\) and string results in an error\.$#'
+			identifier: assignOp.invalid
+			count: 1
+			path: app/Services/Reports/Util.php
+
+		-
+			message: '#^Offset int\<0, max\> on string in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: app/Services/Reports/Util.php
+
+		-
+			message: '#^Parameter \#1 \$num of function number_format expects float, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/Reports/Util.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchoolClass\:\:\$hora_final_matutino\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/SchoolClass/AvailableTimeService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchoolClass\:\:\$hora_final_vespertino\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/SchoolClass/AvailableTimeService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchoolClass\:\:\$hora_inicial_matutino\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/SchoolClass/AvailableTimeService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchoolClass\:\:\$hora_inicial_vespertino\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/SchoolClass/AvailableTimeService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchoolClass\:\:\$tipo_atendimento\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/SchoolClass/AvailableTimeService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchoolClass\:\:\$tipo_mediacao_didatico_pedagogico\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/SchoolClass/AvailableTimeService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchoolClass\:\:\$turma_turno_id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/SchoolClass/AvailableTimeService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$ano\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/SchoolClass/AvailableTimeService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$nao_informar_educacenso\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/SchoolClass/AvailableTimeService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$tipo_mediacao_didatico_pedagogico\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/SchoolClass/AvailableTimeService.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: app/Services/SchoolClass/AvailableTimeService.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 2
+			path: app/Services/SchoolClass/AvailableTimeService.php
+
+		-
+			message: '#^Parameter \#1 \$schoolClass of method App\\Services\\SchoolClass\\AvailableTimeService\:\:schedulesMatch\(\) expects App\\Models\\LegacySchoolClass, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/SchoolClass/AvailableTimeService.php
+
+		-
+			message: '#^Parameter \#2 \$otherSchoolClass of method App\\Services\\SchoolClass\\AvailableTimeService\:\:schedulesMatch\(\) expects App\\Models\\LegacySchoolClass, Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/SchoolClass/AvailableTimeService.php
+
+		-
+			message: '#^Called ''pluck'' on Laravel collection, but could have been retrieved as a query\.$#'
+			identifier: larastan.noUnnecessaryCollectionCall
+			count: 2
+			path: app/Services/SchoolClass/MultiGradesService.php
+
+		-
+			message: '#^Method App\\Services\\SchoolClass\\PeriodService\:\:getPeriodByTime\(\) should return string but returns int\.$#'
+			identifier: return.type
+			count: 4
+			path: app/Services/SchoolClass/PeriodService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchoolClass\:\:\$ativo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/SchoolClass/SchoolClassService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchoolClass\:\:\$data_exclusao\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/SchoolClass/SchoolClassService.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:evaluationRules\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Services/SchoolClass/SchoolClassService.php
+
+		-
+			message: '#^Called ''pluck'' on Laravel collection, but could have been retrieved as a query\.$#'
+			identifier: larastan.noUnnecessaryCollectionCall
+			count: 1
+			path: app/Services/SchoolClass/SchoolClassService.php
+
+		-
+			message: '#^Match expression does not handle remaining value\: mixed$#'
+			identifier: match.unhandled
+			count: 1
+			path: app/Services/SchoolClass/SchoolClassService.php
+
+		-
+			message: '#^Property App\\Models\\LegacySchoolClass\:\:\$visivel \(bool\) does not accept int\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Services/SchoolClass/SchoolClassService.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:active\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Services/SchoolGradeDisciplineService.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:filter\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Services/SchoolGradeDisciplineService.php
+
+		-
+			message: '#^Method App\\Services\\SchoolGradeDisciplineService\:\:getAllDisciplines\(\) should return Illuminate\\Support\\Collection&iterable\<App\\Models\\LegacySchoolGradeDiscipline\> but returns Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/SchoolGradeDisciplineService.php
+
+		-
+			message: '#^Method App\\Services\\SchoolGradeDisciplineService\:\:getDisciplinesForYear\(\) should return Illuminate\\Support\\Collection&iterable\<App\\Models\\LegacySchoolGradeDiscipline\> but returns Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/SchoolGradeDisciplineService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchoolGrade\:\:\$anos_letivos\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/SchoolGradeImportService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchoolGrade\:\:\$ativo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/SchoolGradeImportService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchoolGrade\:\:\$bloquear_cadastro_turma_para_serie_com_vagas\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/SchoolGradeImportService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchoolGrade\:\:\$bloquear_enturmacao_sem_vagas\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/SchoolGradeImportService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchoolGrade\:\:\$data_cadastro\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/SchoolGradeImportService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchoolGrade\:\:\$ref_usuario_cad\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/SchoolGradeImportService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchoolGradeDiscipline\:\:\$anos_letivos\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/SchoolGradeImportService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchoolGradeDiscipline\:\:\$ativo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/SchoolGradeImportService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchoolGradeDiscipline\:\:\$ref_ref_cod_escola\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/SchoolGradeImportService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacySchoolGradeDiscipline\:\:\$ref_ref_cod_serie\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/SchoolGradeImportService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$anos_letivos\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/SchoolGradeImportService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$ativo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/SchoolGradeImportService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$bloquear_cadastro_turma_para_serie_com_vagas\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/SchoolGradeImportService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$bloquear_enturmacao_sem_vagas\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/SchoolGradeImportService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$componente_curricular_id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/SchoolGradeImportService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\|Illuminate\\Database\\Eloquent\\Model\:\:\$cod_matricula\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/SchoolHistoryService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Services/SchoolHistoryService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/SchoolHistoryService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$ref_cod_matricula\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/SchoolHistoryService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$sequencial\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/SchoolHistoryService.php
+
+		-
+			message: '#^Access to an undefined property RegraAvaliacao_Model_Regra\:\:\$tabelaArredondamento\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/SchoolHistoryService.php
+
+		-
+			message: '#^Call to static method where\(\) on an unknown class App\\Models\\LegacyComplementSchool\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Services/SchoolHistoryService.php
+
+		-
+			message: '#^Parameter \#1 \$registration of method App\\Services\\GlobalAverageService\:\:getGlobalAverage\(\) expects App\\Models\\LegacyRegistration, Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\|Illuminate\\Database\\Eloquent\\Model given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/SchoolHistoryService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyEvaluationRule\:\:\$definir_componente_etapa\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/SchoolLevelsService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\|Illuminate\\Database\\Eloquent\\Model\:\:\$evaluationRules\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/SchoolLevelsService.php
+
+		-
+			message: '#^Called ''first'' on Laravel collection, but could have been retrieved as a query\.$#'
+			identifier: larastan.noUnnecessaryCollectionCall
+			count: 2
+			path: app/Services/SchoolLevelsService.php
+
+		-
+			message: '#^Method App\\Services\\SchoolLevelsService\:\:getEvaluationRules\(\) has invalid return type App\\Services\\EvaluationRule\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Services/SchoolLevelsService.php
+
+		-
+			message: '#^Variable \$level in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: app/Services/SchoolLevelsService.php
+
+		-
+			message: '#^Method App\\Services\\SchoolManagerService\:\:getSchoolManagers\(\) should return array\<App\\Models\\SchoolManager\> but returns Illuminate\\Database\\Eloquent\\Collection\<int, Illuminate\\Database\\Eloquent\\Model\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/SchoolManagerService.php
+
+		-
+			message: '#^Property App\\Models\\SchoolManager\:\:\$chief \(string\) does not accept bool\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Services/SchoolManagerService.php
+
+		-
+			message: '#^Anonymous function has an unused use \$evaluationRule\.$#'
+			identifier: closure.unusedUse
+			count: 1
+			path: app/Services/StudentAbsenceService.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: app/Services/StudentAbsenceService.php
+
+		-
+			message: '#^Method App\\Services\\StudentAbsenceService\:\:createStudentAbsence\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: app/Services/StudentAbsenceService.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: app/Services/StudentAbsenceService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$cod_aluno\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/StudentService.php
+
+		-
+			message: '#^Call to an undefined method App\\Models\\Builders\\LegacyBuilder\:\:unattended\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Services/TransferRegistrationDataService.php
+
+		-
+			message: '#^Negated boolean expression is always false\.$#'
+			identifier: booleanNot.alwaysFalse
+			count: 1
+			path: app/Services/TransferRegistrationDataService.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type App\\Models\\LegacyCourse\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Services/TransferRegistrationDataService.php
+
+		-
+			message: '#^Using nullsafe property access on non\-nullable type App\\Models\\LegacyRegistration\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: app/Services/TransferRegistrationDataService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LogUnificationOldData\:\:\$keys\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/UnificationService.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LogUnificationOldData\:\:\$old_data\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Services/UnificationService.php
+
+		-
+			message: '#^PHPDoc type array of property App\\Setting\:\:\$fillable is not covariant with PHPDoc type list\<string\> of overridden property Illuminate\\Database\\Eloquent\\Model\:\:\$fillable\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/Setting.php
+
+		-
+			message: '#^PHPDoc type array of property App\\SettingCategory\:\:\$fillable is not covariant with PHPDoc type list\<string\> of overridden property Illuminate\\Database\\Eloquent\\Model\:\:\$fillable\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/SettingCategory.php
+
+		-
+			message: '#^Trait App\\Support\\Database\\AsView is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: app/Support/Database/AsView.php
+
+		-
+			message: '#^Trait App\\Support\\Database\\DropForeignKey is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: app/Support/Database/DropForeignKey.php
+
+		-
+			message: '#^Trait App\\Support\\Database\\DropPrimaryKey is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: app/Support/Database/DropPrimaryKey.php
+
+		-
+			message: '#^Trait App\\Support\\Database\\EnableDisableForeignKeys is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: app/Support/Database/EnableDisableForeignKeys.php
+
+		-
+			message: '#^Trait App\\Support\\Database\\IncrementSequence is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: app/Support/Database/IncrementSequence.php
+
+		-
+			message: '#^Trait App\\Support\\Database\\MappedAttributes is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: app/Support/Database/MappedAttributes.php
+
+		-
+			message: '#^Trait App\\Support\\Database\\MigrationUtils is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: app/Support/Database/MigrationUtils.php
+
+		-
+			message: '#^Trait App\\Support\\Database\\PrimaryKey is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: app/Support/Database/PrimaryKey.php
+
+		-
+			message: '#^Trait App\\Support\\Database\\SettingCategoryTrait is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: app/Support/Database/SettingCategoryTrait.php
+
+		-
+			message: '#^Trait App\\Support\\Database\\SpecificReport is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: app/Support/Database/SpecificReport.php
+
+		-
+			message: '#^Trait App\\Support\\Database\\UnknowUser is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: app/Support/Database/UnknowUser.php
+
+		-
+			message: '#^Trait App\\Support\\Database\\UpdatedAtTrigger is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: app/Support/Database/UpdatedAtTrigger.php
+
+		-
+			message: '#^Trait App\\Support\\Database\\WhenDeleted is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: app/Support/Database/WhenDeleted.php
+
+		-
+			message: '#^Parameter \#4 \$month of function mktime expects int\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Support/View/AgendaCalendar.php
+
+		-
+			message: '#^Parameter \#6 \$year of function mktime expects int\|null, string given\.$#'
+			identifier: argument.type
+			count: 5
+			path: app/Support/View/AgendaCalendar.php
+
+		-
+			message: '#^Argument of an invalid type int supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
+			count: 1
+			path: app/Support/View/MonthCalendar.php
+
+		-
+			message: '#^Call to function is_array\(\) with array will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: app/Support/View/MonthCalendar.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(mixed  mixVariaveisMantidas\)\: Unexpected token "mixVariaveisMantidas", expected variable at offset 529 on line 14$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: app/Support/View/MonthCalendar.php
+
+		-
+			message: '#^Parameter \#1 \$string of function strlen expects string, int\<1, 31\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Support/View/MonthCalendar.php
+
+		-
+			message: '#^Parameter \#2 \.\.\.\$values of function sprintf expects bool\|float\|int\|string\|null, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Support/View/MonthCalendar.php
+
+		-
+			message: '#^Property App\\Support\\View\\MonthCalendar\:\:\$largura_interna \(int\) does not accept string\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Support/View/MonthCalendar.php
+
+		-
+			message: '#^Property App\\Support\\View\\MonthCalendar\:\:\$padding \(int\) does not accept float\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Support/View/MonthCalendar.php
+
+		-
+			message: '#^Method App\\Support\\View\\SearchParameters\:\:getCampoIndice\(\) should return int but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Support/View/SearchParameters.php
+
+		-
+			message: '#^Method App\\Support\\View\\SearchParameters\:\:getCampoNome\(\) should return string but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Support/View/SearchParameters.php
+
+		-
+			message: '#^Method App\\Support\\View\\SearchParameters\:\:getCampoTipo\(\) should return string but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Support/View/SearchParameters.php
+
+		-
+			message: '#^Method App\\Support\\View\\SearchParameters\:\:getCampoValor\(\) should return string but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Support/View/SearchParameters.php
+
+		-
+			message: '#^Method App\\Support\\View\\SearchParameters\:\:getPessoa\(\) should return string but returns App\\Support\\View\\char\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Support/View/SearchParameters.php
+
+		-
+			message: '#^Method App\\Support\\View\\SearchParameters\:\:getPessoaCPF\(\) has invalid return type App\\Support\\View\\char\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Support/View/SearchParameters.php
+
+		-
+			message: '#^Method App\\Support\\View\\SearchParameters\:\:getPessoaCPF\(\) should return App\\Support\\View\\char but returns int\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Support/View/SearchParameters.php
+
+		-
+			message: '#^Method App\\Support\\View\\SearchParameters\:\:getPessoaEditar\(\) has invalid return type App\\Support\\View\\char\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Support/View/SearchParameters.php
+
+		-
+			message: '#^Method App\\Support\\View\\SearchParameters\:\:getPessoaNovo\(\) has invalid return type App\\Support\\View\\char\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Support/View/SearchParameters.php
+
+		-
+			message: '#^Method App\\Support\\View\\SearchParameters\:\:serializaCampos\(\) should return array but returns string\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Support/View/SearchParameters.php
+
+		-
+			message: '#^Parameter \#1 \$data of function unserialize expects string, array\<string\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Support/View/SearchParameters.php
+
+		-
+			message: '#^Parameter \#2 \$replace of function str_replace expects array\<string\>\|string, null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Support/View/SearchParameters.php
+
+		-
+			message: '#^Parameter \$pessoa_editar of method App\\Support\\View\\SearchParameters\:\:setPessoaEditar\(\) has invalid type App\\Support\\View\\char\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Support/View/SearchParameters.php
+
+		-
+			message: '#^Parameter \$pessoa_novo of method App\\Support\\View\\SearchParameters\:\:setPessoaNovo\(\) has invalid type App\\Support\\View\\char\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Support/View/SearchParameters.php
+
+		-
+			message: '#^Property App\\Support\\View\\SearchParameters\:\:\$pessoa \(App\\Support\\View\\char\) does not accept string\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: app/Support/View/SearchParameters.php
+
+		-
+			message: '#^Property App\\Support\\View\\SearchParameters\:\:\$pessoa has unknown class App\\Support\\View\\char as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Support/View/SearchParameters.php
+
+		-
+			message: '#^Property App\\Support\\View\\SearchParameters\:\:\$pessoa_editar has unknown class App\\Support\\View\\char as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Support/View/SearchParameters.php
+
+		-
+			message: '#^Property App\\Support\\View\\SearchParameters\:\:\$pessoa_novo has unknown class App\\Support\\View\\char as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: app/Support/View/SearchParameters.php
+
+		-
+			message: '#^PHPDoc tag @property has invalid value \(ativo\)\: Unexpected token "\\n ", expected variable at offset 22 on line 2$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: app/Traits/Ativo.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyEmployee\:\:\$data_expiracao\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/User.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LegacyEmployee\:\:\$data_inicial\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/User.php
+
+		-
+			message: '#^Access to an undefined property App\\User\:\:\$ativo\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/User.php
+
+		-
+			message: '#^Access to an undefined property App\\User\:\:\$data_cadastro\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/User.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$data_hora\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/User.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/User.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 2
+			path: app/User.php
+
+		-
+			message: '#^Method App\\User\:\:getEnabledUserDate\(\) should return Illuminate\\Support\\Carbon\|null but returns Carbon\\Carbon\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: app/User.php
+
+		-
+			message: '#^Method App\\User\:\:getPasswordUpdatedDate\(\) should return Illuminate\\Support\\Carbon\|null but returns Carbon\\Carbon\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: app/User.php
+
+		-
+			message: '#^PHPDoc type array of property App\\User\:\:\$fillable is not covariant with PHPDoc type list\<string\> of overridden property Illuminate\\Database\\Eloquent\\Model\:\:\$fillable\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/User.php
+
+		-
+			message: '#^PHPDoc type array of property App\\User\:\:\$hidden is not covariant with PHPDoc type list\<string\> of overridden property Illuminate\\Database\\Eloquent\\Model\:\:\$hidden\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: app/User.php
+
+		-
+			message: '#^Parameter \#2 \$direction of method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:orderBy\(\) expects ''asc''\|''desc''\|SortDirection, ''DESC'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/User.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 2
+			path: app/User.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 1
+			path: app/helpers.php
+
+		-
+			message: '#^Trait iEducar\\Legacy\\InteractWithDatabase is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: src/Legacy/InteractWithDatabase.php
+
+		-
+			message: '#^Call to function is_numeric\(\) with int will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: src/Legacy/Model.php
+
+		-
+			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: src/Legacy/Model.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 2
+			path: src/Legacy/Model.php
+
+		-
+			message: '#^Trait iEducar\\Legacy\\SelectOptions is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: src/Legacy/SelectOptions.php
+
+		-
+			message: '#^Access to an undefined property iEducar\\Modules\\AcademicYear\\Exceptions\\DisciplineNotLinkedToRegistrationException\:\:\$academicYearId\.$#'
+			identifier: property.notFound
+			count: 2
+			path: src/Modules/AcademicYear/Exceptions/DisciplineNotLinkedToRegistrationException.php
+
+		-
+			message: '#^Access to an undefined property iEducar\\Modules\\AcademicYear\\Exceptions\\DisciplineNotLinkedToRegistrationException\:\:\$disciplineId\.$#'
+			identifier: property.notFound
+			count: 2
+			path: src/Modules/AcademicYear/Exceptions/DisciplineNotLinkedToRegistrationException.php
+
+		-
+			message: '#^Access to an undefined property iEducar\\Modules\\AcademicYear\\Exceptions\\DisciplineNotLinkedToRegistrationException\:\:\$levelId\.$#'
+			identifier: property.notFound
+			count: 2
+			path: src/Modules/AcademicYear/Exceptions/DisciplineNotLinkedToRegistrationException.php
+
+		-
+			message: '#^Access to an undefined property iEducar\\Modules\\AcademicYear\\Exceptions\\DisciplineNotLinkedToRegistrationException\:\:\$schoolId\.$#'
+			identifier: property.notFound
+			count: 2
+			path: src/Modules/AcademicYear/Exceptions/DisciplineNotLinkedToRegistrationException.php
+
+		-
+			message: '#^Trait iEducar\\Modules\\Addressing\\LegacyAddressingFields is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: src/Modules/Addressing/LegacyAddressingFields.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$cod_instituicao\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Analysis/Register30CommonDataAnalysis.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$data_educacenso\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Analysis/Register30CommonDataAnalysis.php
+
+		-
+			message: '#^Property iEducar\\Modules\\Educacenso\\Analysis\\Register30CommonDataAnalysis\:\:\$data \(App\\Models\\Educacenso\\Registro30\) does not accept App\\Models\\Educacenso\\RegistroEducacenso\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/Analysis/Register30CommonDataAnalysis.php
+
+		-
+			message: '#^Property iEducar\\Modules\\Educacenso\\Analysis\\Register30ManagerDataAnalysis\:\:\$data \(App\\Models\\Educacenso\\Registro30\) does not accept App\\Models\\Educacenso\\RegistroEducacenso\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/Analysis/Register30ManagerDataAnalysis.php
+
+		-
+			message: '#^Property iEducar\\Modules\\Educacenso\\Analysis\\Register30StudentDataAnalysis\:\:\$data \(App\\Models\\Educacenso\\Registro30\) does not accept App\\Models\\Educacenso\\RegistroEducacenso\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/Analysis/Register30StudentDataAnalysis.php
+
+		-
+			message: '#^Property iEducar\\Modules\\Educacenso\\Analysis\\Register30StudentDataAnalysis\:\:\$year is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: src/Modules/Educacenso/Analysis/Register30StudentDataAnalysis.php
+
+		-
+			message: '#^Property iEducar\\Modules\\Educacenso\\Analysis\\Register30TeacherAndManagerDataAnalysis\:\:\$data \(App\\Models\\Educacenso\\Registro30\) does not accept App\\Models\\Educacenso\\RegistroEducacenso\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/Analysis/Register30TeacherAndManagerDataAnalysis.php
+
+		-
+			message: '#^Property iEducar\\Modules\\Educacenso\\Analysis\\Register30TeacherAndStudentDataAnalysis\:\:\$data \(App\\Models\\Educacenso\\Registro30\) does not accept App\\Models\\Educacenso\\RegistroEducacenso\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/Analysis/Register30TeacherAndStudentDataAnalysis.php
+
+		-
+			message: '#^Property iEducar\\Modules\\Educacenso\\Analysis\\Register30TeacherDataAnalysis\:\:\$data \(App\\Models\\Educacenso\\Registro30\) does not accept App\\Models\\Educacenso\\RegistroEducacenso\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/Analysis/Register30TeacherDataAnalysis.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$bairro\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$categoriaEscolaPrivada\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$cep\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$cnpjEscolaPrivada\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$cnpjMantenedoraPrincipal\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$codigoIbgeDistrito\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$codigoIbgeMunicipio\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$codigoIes\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$codigoInep\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$complemento\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$ddd\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$dependenciaAdministrativa\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$email\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$esferaAdministrativa\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$fimAnoLetivo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$formasContratacaoPoderPublicoEstadual\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$formasContratacaoPoderPublicoMunicipal\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$inepEscolaSede\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$inicioAnoLetivo\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$localizacaoDiferenciada\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$logradouro\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$mantenedoraEmpresa\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$mantenedoraInstituicoes\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$mantenedoraOng\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$mantenedoraOscip\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$mantenedoraSindicato\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$mantenedoraSistemaS\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$nome\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$numero\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$orgaoEducacao\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$orgaoOutro\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$orgaoRegional\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$orgaoSaude\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$orgaoSeguranca\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$poderPublicoConveniado\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$registro\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$regulamentacao\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$situacaoFuncionamento\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$telefone\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$telefoneOutro\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$unidadeVinculada\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\RegistroEducacenso\:\:\$zonaLocalizacao\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Parameter \#1 \$registro00 of static method iEducar\\Modules\\Educacenso\\ExportRule\\DependenciaAdministrativa\:\:handle\(\) expects App\\Models\\Educacenso\\Registro00, App\\Models\\Educacenso\\RegistroEducacenso given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Parameter \#1 \$registro00 of static method iEducar\\Modules\\Educacenso\\ExportRule\\EsferaAdministrativa\:\:handle\(\) expects App\\Models\\Educacenso\\Registro00, App\\Models\\Educacenso\\RegistroEducacenso given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro00.php
+
+		-
+			message: '#^Cloning object of an unknown class iEducar\\Modules\\Educacenso\\Data\\Registro20Model\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro20.php
+
+		-
+			message: '#^PHPDoc type iEducar\\Modules\\Educacenso\\Data\\Registro20Model of property iEducar\\Modules\\Educacenso\\Data\\Registro20\:\:\$model is not covariant with PHPDoc type App\\Models\\Educacenso\\RegistroEducacenso of overridden property iEducar\\Modules\\Educacenso\\Data\\AbstractRegistro\:\:\$model\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro20.php
+
+		-
+			message: '#^Property iEducar\\Modules\\Educacenso\\Data\\Registro20\:\:\$model has unknown class iEducar\\Modules\\Educacenso\\Data\\Registro20Model as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro20.php
+
+		-
+			message: '#^Instanceof between App\\Models\\Educacenso\\ItemOfRegistro30 and App\\Models\\Educacenso\\ItemOfRegistro30 will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro30.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro30\:\:\$dadosAluno \(App\\Models\\Educacenso\\Registro60\) does not accept App\\Models\\Educacenso\\ItemOfRegistro30\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/Data/Registro30.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro50\:\:\$areaItinerario \(array\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/AreaItinerarioFormativo.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro50\:\:\$componentes \(array\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/ComponentesCurriculares.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro00\:\:\$categoriaEscolaPrivada \(string\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/DependenciaAdministrativa.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro00\:\:\$cnpjEscolaPrivada \(string\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/DependenciaAdministrativa.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro00\:\:\$cnpjMantenedoraPrincipal \(string\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/DependenciaAdministrativa.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro00\:\:\$conveniadaPoderPublico \(string\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/DependenciaAdministrativa.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro00\:\:\$mantenedoraEmpresa \(string\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/DependenciaAdministrativa.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro00\:\:\$mantenedoraEscolaPrivada \(string\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/DependenciaAdministrativa.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro00\:\:\$mantenedoraInstituicoes \(string\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/DependenciaAdministrativa.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro00\:\:\$mantenedoraOng \(string\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/DependenciaAdministrativa.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro00\:\:\$mantenedoraOscip \(string\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/DependenciaAdministrativa.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro00\:\:\$mantenedoraSindicato \(string\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/DependenciaAdministrativa.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro00\:\:\$mantenedoraSistemaS \(string\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/DependenciaAdministrativa.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro00\:\:\$esferaAdministrativa \(string\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/EsferaAdministrativa.php
+
+		-
+			message: '#^Parameter \#1 \$tiposAtendimento of static method iEducar\\Modules\\Educacenso\\Model\\TipoAtendimentoTurma\:\:possuiCurricular\(\) expects array, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/RecebeEscolarizacaoOutroEspaco.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\Registro30\:\:\$posGraduacaoDoutorado\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/RegrasEspecificasRegistro30.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\Registro30\:\:\$posGraduacaoEspecializacao\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/RegrasEspecificasRegistro30.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\Registro30\:\:\$posGraduacaoMestrado\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/RegrasEspecificasRegistro30.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\Registro30\:\:\$posGraduacaoDoutorado\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/RegrasGeraisRegistro30.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\Registro30\:\:\$posGraduacaoEspecializacao\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/RegrasGeraisRegistro30.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\Educacenso\\Registro30\:\:\$posGraduacaoMestrado\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/RegrasGeraisRegistro30.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro00\:\:\$cnpjEscolaPrivada \(string\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/SituacaoFuncionamento.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro00\:\:\$cnpjMantenedoraPrincipal \(string\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/SituacaoFuncionamento.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro00\:\:\$fimAnoLetivo \(string\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/SituacaoFuncionamento.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro00\:\:\$inicioAnoLetivo \(string\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/SituacaoFuncionamento.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro00\:\:\$mantenedoraEmpresa \(string\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/SituacaoFuncionamento.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro00\:\:\$mantenedoraEscolaPrivada \(string\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/SituacaoFuncionamento.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro00\:\:\$mantenedoraInstituicoes \(string\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/SituacaoFuncionamento.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro00\:\:\$mantenedoraOng \(string\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/SituacaoFuncionamento.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro00\:\:\$mantenedoraOscip \(string\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/SituacaoFuncionamento.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro00\:\:\$mantenedoraSindicato \(string\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/SituacaoFuncionamento.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro00\:\:\$mantenedoraSistemaS \(string\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/SituacaoFuncionamento.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro00\:\:\$poderPublicoConveniado \(array\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/SituacaoFuncionamento.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro00\:\:\$regulamentacao \(string\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/SituacaoFuncionamento.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro00\:\:\$unidadeVinculada \(string\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/SituacaoFuncionamento.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro50\:\:\$tipoVinculo \(string\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/TipoVinculoServidor.php
+
+		-
+			message: '#^Parameter \#2 \$haystack of function in_array expects array, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/TiposAee.php
+
+		-
+			message: '#^Parameter \#1 \$tiposAtendimento of static method iEducar\\Modules\\Educacenso\\Model\\TipoAtendimentoTurma\:\:possuiCurricular\(\) expects array, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/TransporteEscolarPublico.php
+
+		-
+			message: '#^Property App\\Models\\Educacenso\\Registro50\:\:\$unidadesCurriculares \(array\) does not accept null\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/Modules/Educacenso/ExportRule/UnidadesCurricularesServidor.php
+
+		-
+			message: '#^Cannot call method getEnums\(\) on null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Modules/Educacenso/Model/EtapaEnsino.php
+
+		-
+			message: '#^Result of static method App_Model_TipoMediacaoDidaticoPedagogico\:\:getInstance\(\) \(void\) is used\.$#'
+			identifier: staticMethod.void
+			count: 1
+			path: src/Modules/Educacenso/Model/EtapaEnsino.php
+
+		-
+			message: '#^Call to method getHtml\(\) on an unknown class Symfony\\Component\\Debug\\ExceptionHandler\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/Modules/ErrorTracking/EmailTracker.php
+
+		-
+			message: '#^Call to static method create\(\) on an unknown class Symfony\\Component\\Debug\\Exception\\FlattenException\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/Modules/ErrorTracking/EmailTracker.php
+
+		-
+			message: '#^Instantiated class Symfony\\Component\\Debug\\ExceptionHandler not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: src/Modules/ErrorTracking/EmailTracker.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$real_name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Unification/PersonLogUnification.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LogUnification\:\:\$duplicates_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Unification/StudentLogUnification.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LogUnificationOldData\:\:\$keys\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Unification/StudentLogUnification.php
+
+		-
+			message: '#^Access to an undefined property App\\Models\\LogUnificationOldData\:\:\$old_data\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/Modules/Unification/StudentLogUnification.php
+
+		-
+			message: '#^Trait iEducar\\Reports\\Authenticate is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: src/Reports/Authenticate.php
+
+		-
+			message: '#^Trait iEducar\\Reports\\Html is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: src/Reports/Html.php
+
+		-
+			message: '#^Trait iEducar\\Reports\\JsonDataSource is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: src/Reports/JsonDataSource.php
+
+		-
+			message: '#^Cannot call method getEnums\(\) on null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: src/Support/View/SelectOptions.php
+
+		-
+			message: '#^Result of static method App_Model_TipoMediacaoDidaticoPedagogico\:\:getInstance\(\) \(void\) is used\.$#'
+			identifier: staticMethod.void
+			count: 1
+			path: src/Support/View/SelectOptions.php
