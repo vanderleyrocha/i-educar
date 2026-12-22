@@ -22,7 +22,9 @@ use SplFileInfo;
  *
  * - quais classes do legado (as que o Composer carrega por classmap a partir
  *   de ieducar/, sem namespace) cada arquivo usa;
- * - quais arquivos não declaram strict_types.
+ * - quais arquivos não declaram strict_types;
+ * - quantas vezes cada arquivo de app/, src/ e ieducar/ lê a requisição
+ *   direto pelas superglobais ($_GET, $_POST...).
  *
  * O Pest Arch monta as camadas a partir dos namespaces PSR-4 e, por isso, não
  * enxerga classes como clsBanco ou Portabilis_Utils_Database.
@@ -32,7 +34,10 @@ final class SourceScanner
     /** Pastas analisadas, relativas à raiz do projeto. */
     public const array DIRECTORIES = ['app', 'src'];
 
-    /** @var array{legacy: array<string, list<string>>, withoutStrictTypes: list<string>}|null */
+    /** Superglobais com dados da requisição. */
+    public const array SUPERGLOBALS = ['_GET', '_POST', '_REQUEST', '_COOKIE', '_FILES'];
+
+    /** @var array{legacy: array<string, list<string>>, withoutStrictTypes: list<string>, superglobals: array<string, array<string, int>>}|null */
     private static ?array $result = null;
 
     /**
@@ -55,6 +60,17 @@ final class SourceScanner
         return self::scan()['withoutStrictTypes'];
     }
 
+    /**
+     * Usos das superglobais da requisição por arquivo de app/, src/ e
+     * ieducar/ (versionados no Git).
+     *
+     * @return array<string, array<string, int>> caminho => [superglobal => usos]
+     */
+    public static function superglobalUses(): array
+    {
+        return self::scan()['superglobals'];
+    }
+
     public static function basePath(string $path = ''): string
     {
         $base = str_replace('\\', '/', dirname(__DIR__, 3));
@@ -63,7 +79,7 @@ final class SourceScanner
     }
 
     /**
-     * @return array{legacy: array<string, list<string>>, withoutStrictTypes: list<string>}
+     * @return array{legacy: array<string, list<string>>, withoutStrictTypes: list<string>, superglobals: array<string, array<string, int>>}
      */
     private static function scan(): array
     {
@@ -75,6 +91,7 @@ final class SourceScanner
         $parser = (new ParserFactory)->createForHostVersion();
         $legacy = [];
         $withoutStrictTypes = [];
+        $superglobals = [];
 
         foreach (self::files() as $relativePath) {
             $statements = self::parse($parser, $relativePath);
@@ -88,14 +105,23 @@ final class SourceScanner
             if ($used !== []) {
                 $legacy[$relativePath] = $used;
             }
+
+            $superglobals[$relativePath] = self::countSuperglobals($statements);
+        }
+
+        foreach (self::trackedFiles('ieducar') as $relativePath) {
+            $superglobals[$relativePath] = self::countSuperglobals(self::parse($parser, $relativePath));
         }
 
         ksort($legacy);
         sort($withoutStrictTypes);
+        $superglobals = array_filter($superglobals);
+        ksort($superglobals);
 
         return self::$result = [
             'legacy' => $legacy,
             'withoutStrictTypes' => $withoutStrictTypes,
+            'superglobals' => $superglobals,
         ];
     }
 
@@ -173,6 +199,53 @@ final class SourceScanner
         $traverser = new NodeTraverser(new NameResolver);
 
         return $traverser->traverse($statements);
+    }
+
+    /**
+     * Arquivos .php versionados no Git dentro de $directory. No legado há
+     * arquivos gerados e instalados por pacotes, que não podem mudar o
+     * resultado entre a máquina do desenvolvedor e o CI.
+     *
+     * @return list<string>
+     */
+    private static function trackedFiles(string $directory): array
+    {
+        $output = shell_exec('git -C ' . escapeshellarg(self::basePath()) . ' ls-files -z -- ' . escapeshellarg($directory));
+
+        if (!is_string($output) || $output === '') {
+            throw new RuntimeException("Não foi possível listar os arquivos de {$directory} com git ls-files.");
+        }
+
+        $files = array_values(array_filter(
+            explode("\0", $output),
+            fn (string $file) => str_ends_with($file, '.php'),
+        ));
+        sort($files);
+
+        return $files;
+    }
+
+    /**
+     * @param  array<Node>  $statements
+     * @return array<string, int> superglobal => usos (só as que aparecem)
+     */
+    private static function countSuperglobals(array $statements): array
+    {
+        $counts = [];
+
+        /** @var list<Node\Expr\Variable> $variables */
+        $variables = (new NodeFinder)->findInstanceOf($statements, Node\Expr\Variable::class);
+
+        foreach ($variables as $variable) {
+            if (is_string($variable->name) && in_array($variable->name, self::SUPERGLOBALS, true)) {
+                $name = '$' . $variable->name;
+                $counts[$name] = ($counts[$name] ?? 0) + 1;
+            }
+        }
+
+        ksort($counts);
+
+        return $counts;
     }
 
     /**
