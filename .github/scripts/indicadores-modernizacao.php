@@ -64,6 +64,7 @@ function definitions(): array
         ['key' => 'policies', 'group' => 'Código moderno', 'label' => 'Policies', 'better' => 'up', 'goal' => 'uma por recurso'],
 
         ['key' => 'phpstan_errors', 'group' => 'Qualidade', 'label' => 'Erros no baseline do PHPStan', 'better' => 'down', 'goal' => 'queda a cada trimestre'],
+        ['key' => 'rector_pending', 'group' => 'Qualidade', 'label' => 'Mudanças pendentes no baseline do Rector', 'better' => 'down', 'goal' => '0'],
         ['key' => 'test_files', 'group' => 'Qualidade', 'label' => 'Arquivos de teste', 'better' => 'up', 'goal' => '—'],
     ];
 }
@@ -143,6 +144,7 @@ function measure(string $root): array
         'policies' => count($php('app/Policies/')),
 
         'phpstan_errors' => phpstanErrors($root),
+        'rector_pending' => rectorPending($root),
         'test_files' => count(select($files, 'tests/', 'Test.php')),
     ];
 }
@@ -213,6 +215,18 @@ function phpstanErrors(string $root): ?int
     preg_match_all('/^\s*count:\s*(\d+)/m', $baseline, $matches);
 
     return array_sum(array_map('intval', $matches[1]));
+}
+
+/** Pares regra/arquivo no baseline do Rector; null se o Rector não foi adotado. */
+function rectorPending(string $root): ?int
+{
+    $baseline = read($root, 'rector-baseline.php');
+
+    if ($baseline === '') {
+        return null;
+    }
+
+    return countMatches("/^        '[^']+',$/m", $baseline);
 }
 
 /** Arquivos no baseline do Pest Arch; null se os testes de arquitetura não existem. */

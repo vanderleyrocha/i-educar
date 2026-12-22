@@ -165,7 +165,7 @@ Antes de abrir seu PR (pull request) certique-se que:
 - As mensagens de seus commits são claras e descrevem bem o trabalho. Para
   maiores dicas sobre como escrever mensagens de commit adequadas, veja
   [este guia](https://chris.beams.io/posts/git-commit/);
-- A análise estática e os testes de arquitetura passam sem erros (veja abaixo).
+- A análise estática, os testes de arquitetura e o Rector passam sem erros (veja abaixo).
 
 #### Análise estática
 
@@ -219,6 +219,37 @@ diminuem. Se você remover o uso do legado de um arquivo, ou acrescentar
 `strict_types` a um arquivo antigo, o teste avisa: rode
 `composer test:arch:baseline` (ou tire a classe da lista correspondente) e
 inclua a mudança no PR.
+
+#### Rector
+
+O [Rector](https://getrector.com/) aponta o que pode usar recursos mais novos do
+PHP (até a versão do `composer.json`) e do Laravel 13: promoção de propriedades
+no construtor, `readonly`, `#[\Override]`, atributos de model e de comando,
+arrow functions, entre outros. No CI ele só simula (`--dry-run`); nada é
+gravado.
+
+As mudanças que ele faria no código que já existia estão em
+`rector-baseline.php` e são ignoradas. Código novo precisa estar de acordo:
+
+```bash
+composer rector            # mostra o que mudaria no seu código
+composer rector:check      # o mesmo que o CI roda
+```
+
+Se o CI apontar código seu, aplique a mudança (à mão ou com
+`composer rector:fix -- caminho/do/arquivo.php`) e confira o diff.
+
+Para modernizar código antigo, faça um PR dedicado, sem misturar com mudança
+de comportamento, e de preferência por pasta:
+
+```bash
+composer rector:fix -- app/Console/Commands
+composer rector:baseline
+```
+
+O `rector:fix` aplica **todas** as regras, inclusive as do baseline, nos
+caminhos indicados. Sem caminho, ele muda o projeto inteiro. Revise o diff e
+rode os testes antes de abrir o PR.
 
 #### Indicadores de modernização
 
