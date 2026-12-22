@@ -191,7 +191,6 @@ class Enrollment extends Model
     {
         /** @phpstan-ignore-next-line */
         if (empty($this->alias)) {
-            /** @phpstan-ignore-next-line */
             $this->alias = collect($this->getExportedColumnsByGroup())->flatMap(static fn ($item) => $item);
         }
 

@@ -135,7 +135,6 @@ class Person extends Model
     {
         /** @phpstan-ignore-next-line */
         if (empty($this->alias)) {
-            /** @phpstan-ignore-next-line */
             $this->alias = collect($this->getExportedColumnsByGroup())->flatMap(function ($item) {
                 return $item;
             });

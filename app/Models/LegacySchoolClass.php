@@ -327,7 +327,6 @@ class LegacySchoolClass extends Model
      */
     public function academicYears(): HasMany
     {
-        // @phpstan-ignore-next-line
         return $this->hasMany(LegacySchoolAcademicYear::class, 'ref_cod_escola', 'ref_ref_cod_escola')->whereColumn('escola_ano_letivo.ano', 'ano');
     }
 
@@ -403,12 +402,11 @@ class LegacySchoolClass extends Model
      */
     public function academicYearStages(): HasMany
     {
-        // @phpstan-ignore-next-line
         return $this->hasMany(LegacyAcademicYearStage::class, 'ref_ref_cod_escola', 'ref_ref_cod_escola')
             ->where('ref_ano', $this->year);
     }
 
-    public function getStages(bool $standardCalendar): Collection // @phpstan-ignore-line
+    public function getStages(bool $standardCalendar): Collection
     {
         if ($standardCalendar) {
             $stages = $this->academicYearStages;
@@ -468,13 +466,13 @@ class LegacySchoolClass extends Model
         $this->attributes['dias_semana'] = $values;
     }
 
-    public function getActiveEnrollments() // @phpstan-ignore-line
+    public function getActiveEnrollments()
     {
         return $this->enrollments()
             ->with([
                 'registration' => function ($query) {
                     /** @var Builder $query */
-                    $query->where('ano', $this->year); // @phpstan-ignore-line
+                    $query->where('ano', $this->year);
                     $query->whereIn('aprovado', [
                         1,
                         2,
@@ -500,12 +498,12 @@ class LegacySchoolClass extends Model
      *
      * @return Collection<int, LegacyEnrollment>
      */
-    public function getActiveEnrollmentsWithCancellableRegistration() // @phpstan-ignore-line
+    public function getActiveEnrollmentsWithCancellableRegistration()
     {
         return $this->enrollments()
             ->whereHas('registration', function ($query) {
                 /** @var Builder $query */
-                $query->where('ano', $this->year); // @phpstan-ignore-line
+                $query->where('ano', $this->year);
                 $query->where('ativo', 1);
                 $query->where('aprovado', App_Model_MatriculaSituacao::EM_ANDAMENTO);
                 $query->whereDoesntHave('transferEnd');
@@ -521,7 +519,6 @@ class LegacySchoolClass extends Model
      */
     public function schoolGrade(): BelongsTo
     {
-        // @phpstan-ignore-next-line
         return $this->belongsTo(LegacySchoolGrade::class, 'ref_ref_cod_escola', 'ref_cod_escola')
             ->where('ref_cod_serie', $this->grade_id);
     }
