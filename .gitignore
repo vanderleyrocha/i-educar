@@ -24,6 +24,7 @@ docker-compose.override.yml
 
 /node_modules
 /public/hot
+/public/build
 /public/storage
 /storage/*.key
 Homestead.json

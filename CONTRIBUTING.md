@@ -263,6 +263,35 @@ merge. Para ver os números na sua máquina:
 composer metrics
 ```
 
+#### Design system (telas novas)
+
+Telas novas usam os componentes Blade de `resources/views/components/ui`
+(`<x-ui.input>`, `<x-ui.select>`, `<x-ui.table>`, `<x-ui.modal>`...) e, quando
+precisam de interação com o servidor, componentes Livewire em `app/Livewire`.
+Não use jQuery, select2 nem os plugins de `ieducar/intranet/scripts` em código
+novo.
+
+Para ver todos os componentes, com exemplos de código, compile os assets e abra
+`/ui` (a página só existe com `APP_ENV=local`):
+
+```bash
+corepack yarn install
+corepack yarn build      # ou corepack yarn dev, para recompilar ao salvar
+```
+
+Regras:
+
+- **Classes do Tailwind sempre com o prefixo `tw:`** (`tw:flex`, `tw:bg-aco`).
+  O CSS das telas antigas é global, e o prefixo evita colisões.
+- **Só as cores do design system** (`aco`, `tinta`, `nevoa`, `erro`...). A
+  paleta padrão do Tailwind está desligada. Os contrastes estão no catálogo.
+- **Todo campo tem rótulo** (`label`). Use `hint` para instruções e deixe o
+  erro com o componente: ele liga rótulo, ajuda e erro ao campo para leitores
+  de tela.
+- **Valide no servidor** (Form Request ou `rules()` do Livewire). Para CPF, use
+  `App\Rules\Cpf`.
+- Teste a tela com o teclado (Tab, Enter, Esc) e a 360 px de largura.
+
 Caso seu PR não atenda a uma destas demandas ele poderá ser fechado. Isto inclui
 PRs que tentam resolver problemas reais mas que contém código cheio de erros ou
 soluções incompletas. Para que a nossa lista de PRs não fique poluída,
