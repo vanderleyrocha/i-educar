@@ -57,14 +57,15 @@ Sinais concretos de dívida técnica no núcleo:
 - **38 views de API legada** em `ieducar/modules/Api/Views` (padrão
   `ApiCoreController`), paralelas à API Laravel em `routes/api.php`.
 - **Frontend dividido em dois mundos**: 105 views Blade com Tailwind/Vite de um
-  lado e, do outro, 76 arquivos JS legados (38 dependentes de jQuery), além de
-  plugins copiados no repositório (`select2`, `summernote`, `jquery.mask`).
+  lado e, do outro, 58 arquivos JS próprios em `ieducar/` (24 dependentes de
+  jQuery) e 18 bibliotecas de terceiros copiadas no repositório (jQuery 1.8.3,
+  jQuery UI 1.9.2, `select2`, `summernote`, `jquery.mask`, Vue, axios...).
   `resources/js/app.js` hoje só importa o `bootstrap`.
 - **Tipagem quase ausente**: só 5 dos ~920 arquivos de `app/` e `src/` declaram
   `strict_types`, e há 6 enums nativos. Não há análise estática (PHPStan/Larastan)
   nem Rector no projeto.
-- **Camada HTTP moderna ainda magra**: 18 Form Requests, 1 API Resource e 1
-  Policy para 89 controllers e 264 models (103 deles `Legacy*`).
+- **Camada HTTP moderna ainda magra**: 44 Form Requests, mas só 1 API Resource
+  e 1 Policy para 89 controllers e 264 models (103 deles `Legacy*`).
 
 ### 1.3 O que isso custa hoje
 
@@ -362,18 +363,21 @@ PostgreSQL.
 
 ## 7. Indicadores
 
-Medidos a cada release pelo painel da Fase 0:
+Medidos em todo PR e a cada push pelo painel da Fase 0
+(`composer metrics`; workflow `Modernization metrics`):
 
 | Indicador | Hoje | Meta ao fim da Fase 3 |
 |---|---:|---:|
 | Páginas em `ieducar/intranet/*.php` | 246 | 0 |
 | Leituras de superglobais em `ieducar/` | 507 | 0 |
 | Chamadas `->Consulta(` em `ieducar/` | 97 | 0 |
-| Arquivos JS legados com jQuery | 38 | 0 |
+| Arquivos de `app/` e `src/` que usam o legado | 60 | 0 |
+| Arquivos JS próprios com jQuery | 24 | 0 |
+| Bibliotecas JS de terceiros versionadas | 18 | 0 |
 | Arquivos com `strict_types` em `app/` + `src/` | 5 | todos os arquivos novos e migrados |
 | Policies | 1 | uma por recurso exposto |
 | API Resources | 1 | todos os endpoints `api/v2` |
-| Erros no *baseline* do PHPStan | a medir | queda a cada trimestre |
+| Erros no *baseline* do PHPStan | 940 | queda a cada trimestre |
 
 ---
 
