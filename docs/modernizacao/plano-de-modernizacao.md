@@ -25,7 +25,7 @@ A base de infraestrutura está atualizada, o que facilita muito o restante:
 | Framework | Laravel 13, Horizon, Sanctum, Socialite |
 | Testes | Pest 5 com plugin de browser, ~930 arquivos de teste, CI com PostgreSQL 18 |
 | Estilo | Laravel Pint (preset `laravel`) com workflow `fixer.yml` |
-| Build de frontend | Vite 8 + Tailwind CSS 4 + `laravel-vite-plugin` |
+| Build de frontend | Vite 8 + Tailwind CSS 4 + `laravel-vite-plugin` instalados, mas sem uso (veja abaixo) |
 | Dependências | Dependabot ativo para Composer e npm |
 
 ### 1.2 Onde está o legado
@@ -56,11 +56,15 @@ Sinais concretos de dívida técnica no núcleo:
   toda requisição.
 - **38 views de API legada** em `ieducar/modules/Api/Views` (padrão
   `ApiCoreController`), paralelas à API Laravel em `routes/api.php`.
-- **Frontend dividido em dois mundos**: 105 views Blade com Tailwind/Vite de um
-  lado e, do outro, 58 arquivos JS próprios em `ieducar/` (24 dependentes de
-  jQuery) e 18 bibliotecas de terceiros copiadas no repositório (jQuery 1.8.3,
-  jQuery UI 1.9.2, `select2`, `summernote`, `jquery.mask`, Vue, axios...).
-  `resources/js/app.js` hoje só importa o `bootstrap`.
+- **Frontend todo no estilo antigo**: as 105 views Blade e as páginas de
+  `ieducar/intranet` usam os mesmos CSS globais (`custom.css`, `novo.css`...,
+  cheios de `!important`), além de 58 arquivos JS próprios em `ieducar/` (24
+  dependentes de jQuery) e 18 bibliotecas de terceiros copiadas no
+  repositório (jQuery 1.8.3, jQuery UI 1.9.2, `select2`, `summernote`,
+  `jquery.mask`, Vue, axios...). O Vite e o Tailwind estão configurados, mas
+  nenhuma view usa `@vite`, `resources/css/app.css` está vazio e o `yarn
+  build` falhava (o `bootstrap.js` importava o `axios` sem ele estar no
+  `package.json`).
 - **Tipagem quase ausente**: só 5 dos ~920 arquivos de `app/` e `src/` declaram
   `strict_types`, e há 6 enums nativos. Não há análise estática (PHPStan/Larastan)
   nem Rector no projeto.
@@ -167,8 +171,9 @@ Por quê esta e não uma SPA (Inertia + Vue/React):
   com o layout atual.
 - O time e a comunidade do i-Educar já trabalham em PHP/Blade; uma SPA exigiria
   duplicar validação e autorização no cliente e manter uma API para cada tela.
-- O Vite e o Tailwind 4 já estão configurados; falta apenas organizar o que é
-  servido por eles.
+- O Vite e o Tailwind 4 já estão instalados. O CSS do design system entra sem
+  o preflight, com prefixo (`tw:`) e utilidades `!important` dentro de
+  `@layer`, para conviver com o CSS global das telas antigas sem alterá-las.
 
 Componentes da camada de interface:
 
