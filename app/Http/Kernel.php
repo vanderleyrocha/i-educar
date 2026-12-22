@@ -13,9 +13,9 @@ use App\Http\Middleware\ConnectTenantDatabase;
 use App\Http\Middleware\Footer;
 use App\Http\Middleware\LoadSettings;
 use App\Http\Middleware\Navigation;
-use App\Http\Middleware\PreventIframe;
 use App\Http\Middleware\PreventRequestsDuringMaintenance;
 use App\Http\Middleware\RedirectIfAuthenticated;
+use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetLayoutVariables;
 use App\Http\Middleware\Suspended;
 use App\Http\Middleware\TrimStrings;
@@ -56,6 +56,7 @@ class Kernel extends HttpKernel
         ChangeAppName::class,
         ConnectTenantDatabase::class,
         LoadSettings::class,
+        SecurityHeaders::class,
     ];
 
     /**
@@ -71,7 +72,6 @@ class Kernel extends HttpKernel
             SubstituteBindings::class,
             SetLayoutVariables::class,
             AnnouncementMiddleware::class,
-            PreventIframe::class,
         ],
 
         'api' => [
