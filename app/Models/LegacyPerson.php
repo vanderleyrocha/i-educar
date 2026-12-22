@@ -131,7 +131,6 @@ class LegacyPerson extends LegacyModel
      */
     public function phone(): HasOne
     {
-        // @phpstan-ignore-next-line
         return $this->hasOne(LegacyPhone::class, 'idpes', 'idpes')->where('fone', '<>', 0)->orderBy('tipo');
     }
 
@@ -171,7 +170,7 @@ class LegacyPerson extends LegacyModel
      */
     public function place(): HasOneThrough
     {
-        return $this->hasOneThrough( // @phpstan-ignore-line
+        return $this->hasOneThrough(
             Place::class,
             PersonHasPlace::class,
             'person_id',
@@ -202,7 +201,6 @@ class LegacyPerson extends LegacyModel
      */
     public function considerableDeficiencies(): BelongsToMany
     {
-        // @phpstan-ignore-next-line
         return $this->deficiencies()->where('desconsidera_regra_diferenciada', false);
     }
 

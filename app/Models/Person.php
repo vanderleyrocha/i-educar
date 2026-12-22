@@ -41,12 +41,8 @@ class Person extends Model
         return $this->belongsTo(Individual::class, 'updated_by', 'id');
     }
 
-    /**
-     * @phpstan-ignore-next-line
-     */
     public function place(): HasOneThrough
     {
-        /** @phpstan-ignore-next-line */
         return $this->hasOneThrough(
             Place::class,
             PersonHasPlace::class,

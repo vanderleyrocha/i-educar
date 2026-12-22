@@ -66,9 +66,6 @@ class LegacyModel extends Model
         // @codeCoverageIgnoreEnd
     }
 
-    /**
-     * @phpstan-ignore-next-line
-     */
     public function getLegacyColumn($key)
     {
         if (is_string($key)) {

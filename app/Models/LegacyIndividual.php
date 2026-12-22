@@ -188,7 +188,6 @@ class LegacyIndividual extends Model
      */
     public function phone(): HasOne
     {
-        // @phpstan-ignore-next-line
         return $this->hasOne(LegacyPhone::class, 'idpes', 'idpes')->where('fone', '<>', 0)->orderBy('tipo');
     }
 

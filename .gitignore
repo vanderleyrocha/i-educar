@@ -10,6 +10,7 @@
 /ieducar-*
 composer-plug-and-play.json
 composer-plug-and-play.lock
+/phpstan.neon
 laravel-echo-server.json
 package-lock.json
 

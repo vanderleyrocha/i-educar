@@ -60,9 +60,6 @@ class LogUnification extends Model
         return $this->hasMany(LogUnificationOldData::class, 'unification_id', 'id');
     }
 
-    /**
-     * @phpstan-ignore-next-line
-     */
     public function main(): MorphTo
     {
         return $this->morphTo(null, 'type', 'main_id');
@@ -76,7 +73,6 @@ class LogUnification extends Model
      */
     public function studentMain(): BelongsTo
     {
-        /** @phpstan-ignore-next-line */
         return $this->belongsTo(Student::class, 'main_id')
             ->where('type', Student::class);
     }
@@ -89,7 +85,6 @@ class LogUnification extends Model
      */
     public function personMain(): BelongsTo
     {
-        /** @phpstan-ignore-next-line */
         return $this->belongsTo(LegacyPerson::class, 'main_id')
             ->where('type', Individual::class);
     }
@@ -110,8 +105,6 @@ class LogUnification extends Model
     }
 
     /**
-     * @phpstan-ignore-next-line
-     *
      * @throws Exception
      */
     public function getDuplicatesName(): array

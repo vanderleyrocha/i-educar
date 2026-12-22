@@ -115,7 +115,6 @@ class Employee extends LegacyModel
      */
     public function schools(): BelongsToMany
     {
-        /** @phpstan-ignore-next-line */
         return $this->belongsToMany(
             LegacySchool::class,
             'pmieducar.servidor_alocacao',
@@ -157,9 +156,8 @@ class Employee extends LegacyModel
         return $this->hasMany(EmployeePosgraduate::class, 'employee_id');
     }
 
-    public function place(): HasOneThrough // @phpstan-ignore-line
+    public function place(): HasOneThrough
     {
-        // @phpstan-ignore-next-line
         return $this->hasOneThrough(
             Place::class,
             PersonHasPlace::class,

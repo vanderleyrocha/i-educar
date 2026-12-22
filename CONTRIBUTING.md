@@ -164,7 +164,33 @@ Antes de abrir seu PR (pull request) certique-se que:
   antes de abrir seu PR;
 - As mensagens de seus commits são claras e descrevem bem o trabalho. Para
   maiores dicas sobre como escrever mensagens de commit adequadas, veja
-  [este guia](https://chris.beams.io/posts/git-commit/).
+  [este guia](https://chris.beams.io/posts/git-commit/);
+- A análise estática passa sem erros (veja abaixo).
+
+#### Análise estática
+
+O projeto usa o [PHPStan](https://phpstan.org/) com o
+[Larastan](https://github.com/larastan/larastan) para analisar `app/` e `src/`.
+O CI roda a análise em todo PR (workflow `Static analysis`). Para rodar
+localmente:
+
+```bash
+composer analyse
+```
+
+Os erros que já existiam quando a análise foi adotada estão registrados em
+`phpstan-baseline.neon` e não bloqueiam o PR. Código novo ou alterado não pode
+acrescentar erros a esse arquivo:
+
+- Se a análise acusar um erro no código que você escreveu, corrija o código.
+- Se você corrigir um erro que estava no baseline, a análise avisa que a entrada
+  não é mais necessária. Nesse caso, rode `composer analyse:baseline` para
+  atualizar o arquivo e inclua a mudança no PR. Confira no diff que o baseline
+  só **diminuiu**.
+
+Para ajustar a análise só na sua máquina (por exemplo, mais memória ou um nível
+maior para testar), crie um `phpstan.neon` que inclua o `phpstan.neon.dist`. Ele
+fica fora do Git.
 
 Caso seu PR não atenda a uma destas demandas ele poderá ser fechado. Isto inclui
 PRs que tentam resolver problemas reais mas que contém código cheio de erros ou
