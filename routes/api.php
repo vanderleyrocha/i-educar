@@ -19,6 +19,7 @@ use App\Http\Controllers\Api\SchoolController;
 use App\Http\Controllers\Api\SituationController;
 use App\Http\Controllers\Api\StageController;
 use App\Http\Controllers\Api\StateController;
+use App\Http\Controllers\CspReportController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -87,3 +88,9 @@ Route::group(['prefix' => 'resource', 'as' => 'api.resource.', 'namespace' => 'A
     Route::get('discipline', 'Discipline\ResourceDisciplineController@index')->name('discipline');
     Route::get('country', 'Country\ResourceCountryController@index')->name('country');
 });
+
+// Violações da CSP em modo de relatório (config/security-headers.php). Sem
+// login: quem envia é o navegador.
+Route::post('csp-report', CspReportController::class)
+    ->middleware('throttle:60,1')
+    ->name('api.csp-report');

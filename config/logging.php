@@ -69,6 +69,15 @@ return [
             'permission' => octdec(env('LOG_FILE_PERMISSION', 0644)),
         ],
 
+        // Violações da CSP em modo de relatório (App\Http\Controllers\CspReportController).
+        'csp' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/csp.log'),
+            'level' => 'info',
+            'days' => 14,
+            'permission' => octdec(env('LOG_FILE_PERMISSION', 0644)),
+        ],
+
         'slack' => [
             'driver' => 'slack',
             'url' => env('LOG_SLACK_WEBHOOK_URL'),
