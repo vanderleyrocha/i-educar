@@ -20,6 +20,9 @@
     <testsuite name="Unit">
       <directory suffix="Test.php">./tests/Unit</directory>
     </testsuite>
+    <testsuite name="Arch">
+      <directory suffix="Test.php">./tests/Arch</directory>
+    </testsuite>
   </testsuites>
   <php>
     <ini name="memory_limit" value="2G"/>
