@@ -208,12 +208,17 @@ As regras para todo código novo:
 - começar todo arquivo com `declare(strict_types=1);`;
 - não consultar o banco (`DB`) direto nos controllers;
 - não ler `env()` fora de `config/`;
+- não ler a requisição por `$_GET`, `$_POST`, `$_REQUEST`, `$_COOKIE` ou
+  `$_FILES`, nem em `ieducar/`: use `request()->integer()`,
+  `request()->string()`, `request()->boolean()`, `request()->file()` ou um
+  Form Request;
 - não deixar funções de depuração (`dd`, `dump`, `var_dump`...) nem `die`/`exit`;
 - Actions em `src/Modules/<Contexto>/Actions` e DTOs em
   `src/Modules/<Contexto>/Data` são classes `final` e `readonly`.
 
 O código que já existia está registrado como exceção: em
-`tests/Arch/baseline/` (dependências do legado e arquivos sem `strict_types`) e
+`tests/Arch/baseline/` (dependências do legado, arquivos sem `strict_types` e
+usos de superglobais por arquivo) e
 nas listas no início de `tests/Arch/ConventionsTest.php`. Essas exceções só
 diminuem. Se você remover o uso do legado de um arquivo, ou acrescentar
 `strict_types` a um arquivo antigo, o teste avisa: rode
