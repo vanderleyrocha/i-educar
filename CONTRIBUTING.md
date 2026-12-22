@@ -220,6 +220,18 @@ diminuem. Se você remover o uso do legado de um arquivo, ou acrescentar
 `composer test:arch:baseline` (ou tire a classe da lista correspondente) e
 inclua a mudança no PR.
 
+#### Indicadores de modernização
+
+Em todo PR, o workflow `Modernization metrics` mede o legado que falta migrar
+(páginas de `ieducar/intranet`, leituras de `$_GET`/`$_POST`, SQL via
+`->Consulta(`, JS com jQuery...) e o código moderno que já existe, compara com
+a branch base e publica o resultado num comentário do PR. Ele não bloqueia o
+merge. Para ver os números na sua máquina:
+
+```bash
+composer metrics
+```
+
 Caso seu PR não atenda a uma destas demandas ele poderá ser fechado. Isto inclui
 PRs que tentam resolver problemas reais mas que contém código cheio de erros ou
 soluções incompletas. Para que a nossa lista de PRs não fique poluída,
