@@ -3,6 +3,7 @@
 use App\Http\Controllers\SocialiteCallbackController;
 use App\Http\Controllers\SocialiteRedirectController;
 use App\Http\Controllers\TransferWebhookCallbackController;
+use App\Http\Controllers\UiCatalogController;
 use App\Http\Controllers\WebController;
 use App\Http\Middleware\ValidToken;
 use Illuminate\Support\Facades\Auth;
@@ -13,6 +14,10 @@ Auth::routes(['register' => false]);
 Route::get('/', [WebController::class, 'home']);
 
 Route::view('/docs-api', 'docs/api/index');
+
+// Catálogo do design system: responde 404 fora do ambiente local.
+Route::get('/ui', [UiCatalogController::class, 'index'])->name('ui.catalog');
+Route::get('/ui/alunos', [UiCatalogController::class, 'students'])->name('ui.catalog.students');
 
 Route::get('/intranet/index.php', [WebController::class, 'home'])
     ->name('home');

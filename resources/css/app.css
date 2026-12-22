@@ -1,0 +1,96 @@
+/*
+ * Design system do i-Educar (Fase 0 do plano de modernização).
+ *
+ * Convive com o CSS das telas legadas, que é global, sem camadas e cheio de
+ * !important (por exemplo, `input { border: ... !important }` em custom.css):
+ *
+ * - sem o preflight do Tailwind, para não alterar as telas antigas;
+ * - utilidades com prefixo `tw:`, para não colidir com classes antigas como
+ *   `.hidden` e `.table`;
+ * - utilidades em modo important dentro da camada `utilities`. Em declarações
+ *   !important, a cascata inverte a ordem: o que está numa camada vence o que
+ *   não está. Assim os componentes não são atropelados pelo legado.
+ *
+ * Os componentes ficam em resources/views/components/ui. Veja o catálogo em
+ * /ui (só em ambiente local).
+ */
+
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme) prefix(tw);
+@import 'tailwindcss/utilities.css' layer(utilities) important source(none);
+
+@source '../views/components/ui';
+@source '../views/ui';
+@source '../views/livewire';
+@source '../js';
+@source '../../app/View/Ui';
+
+@theme {
+    /* A paleta fica restrita à identidade do i-Educar. */
+    --color-*: initial;
+
+    /* Azul-aço: ações principais, foco e títulos de seção. 5,16:1 com branco. */
+    --color-aco: #47728f;
+    --color-aco-escuro: #375a72;
+
+    /* Texto. tinta 6,98:1 com branco; tinta-forte para títulos. */
+    --color-tinta: #495c67;
+    --color-tinta-forte: #2f3e47;
+
+    /* Superfícies e divisores (os divisores são decorativos). */
+    --color-branco: #ffffff;
+    --color-nevoa: #f5f9fd;
+    --color-gelo: #e9f0f8;
+    --color-linha: #ccdce6;
+
+    /* Contorno dos campos: 3,67:1 com branco (WCAG 1.4.11 pede 3:1). */
+    --color-contorno: #6f899b;
+
+    /* Verde do botão "Salvar" do legado (#0ac336) escurecido para 5,14:1. */
+    --color-salvar: #087f2c;
+    --color-salvar-escuro: #066a24;
+
+    /* Links: o azul do legado (#188ad1) escurecido para 5,36:1. */
+    --color-link: #1670a8;
+
+    /* Estados. Todos com pelo menos 4,5:1 sobre o próprio fundo. */
+    --color-erro: #b42318;
+    --color-erro-fundo: #fef3f2;
+    --color-aviso: #8a5a00;
+    --color-aviso-fundo: #fff8e6;
+    --color-info: #1d5f86;
+    --color-info-fundo: #eef6fb;
+    --color-sucesso: #087f2c;
+    --color-sucesso-fundo: #edf8f0;
+
+    --color-veu: rgb(47 62 71 / 0.55);
+
+    --font-sans: 'Open Sans', system-ui, sans-serif;
+}
+
+/* Anel de foco único do design system: 3 px de azul-aço com 2 px de respiro. */
+@utility foco {
+    &:focus-visible {
+        outline: 3px solid var(--tw-color-aco);
+        outline-offset: 2px;
+    }
+}
+
+/* Linhas alternadas do x-ui.table, como o .formmdtd das telas antigas. */
+@utility zebra {
+    & > tbody > tr:nth-child(even) {
+        background-color: var(--tw-color-nevoa);
+    }
+}
+
+/* Fundo do <dialog> do x-ui.modal. */
+@utility veu {
+    &::backdrop {
+        background-color: var(--tw-color-veu);
+    }
+}
+
+[x-cloak] {
+    display: none !important;
+}

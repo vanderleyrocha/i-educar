@@ -10,6 +10,7 @@ declare(strict_types=1);
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\DB;
+use Livewire\Component;
 
 // Controllers que ainda consultam o banco direto. A lista só pode diminuir: o
 // segundo teste abaixo falha quando um deles deixa de usar DB, para que ele
@@ -87,6 +88,13 @@ arch('jobs vão para a fila')
     ->expect('App\Jobs')
     ->classes()
     ->toImplement(ShouldQueue::class);
+
+arch('componentes Livewire estendem Component e são classes finais')
+    ->expect('App\Livewire')
+    ->classes()
+    ->toExtend(Component::class)
+    ->toBeFinal()
+    ->toUseStrictTypes();
 
 arch('App\Models\Enums só tem enums')
     ->expect('App\Models\Enums')
