@@ -1,5 +1,7 @@
 <?php
 
+use iEducar\Modules\EvaluationRules\Support\ArithmeticExpression;
+
 class FormulaMedia_Validate_Formula extends CoreExt_Validate_Abstract
 {
     /**
@@ -63,12 +65,12 @@ class FormulaMedia_Validate_Formula extends CoreExt_Validate_Abstract
         // Verifica se a fórmula é parseada corretamente pelo PHP
         $formula = self::$_model->replaceTokens($value, $numericTokens);
 
-        /*
-         * Eval, com surpressão de erro para evitar interrupção do script. Se
-         * retornar algum valor diferente de NULL, assume como erro de sintaxe.
-         */
-        $evaled = @eval('?><?php $result = ' . $formula . '; ?>');
-        if (!is_null($evaled)) {
+        // Avalia a fórmula com os tokens valendo 1, sem eval. Erro de sintaxe
+        // (parêntese faltante, operador sem operando) ou de cálculo (divisão
+        // por zero) invalida a fórmula.
+        try {
+            ArithmeticExpression::evaluate((string) $formula);
+        } catch (Error) {
             throw new FormulaMedia_Validate_Exception('A fórmula apresenta erros.'
                 . ' Verifique algum parêntese faltante ou um sinal de operação'
                 . ' matemática sem um operando.');
