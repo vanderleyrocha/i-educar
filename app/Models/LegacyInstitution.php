@@ -8,6 +8,7 @@ use App\Services\Reports\Util;
 use App\Traits\HasLegacyDates;
 use Carbon\Carbon;
 use DateTime;
+use iEducar\Modules\People\Support\Phone;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\HasBuilder;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -167,7 +168,7 @@ class LegacyInstitution extends LegacyModel implements RelocationDateProvider
     {
         return Attribute::make(
             get: function () {
-                return $this->telefone ? '(' . $this->ddd_telefone . ') ' . $this->telefone : '(##) ####-####';
+                return $this->telefone ? Phone::format($this->ddd_telefone, $this->telefone) : '(##) ####-####';
             }
         );
     }

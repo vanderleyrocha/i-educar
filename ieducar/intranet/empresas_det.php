@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\LegacyPerson;
+use iEducar\Modules\People\Support\Phone;
 
 return new class extends clsDetalhe
 {
@@ -77,7 +78,7 @@ return new class extends clsDetalhe
 
     private function preparaTelefone($ddd, $telefone)
     {
-        return !empty($telefone) ? "({$ddd}) {$telefone}" : '';
+        return !empty($telefone) ? Phone::format($ddd, $telefone) : '';
     }
 
     public function Formular()

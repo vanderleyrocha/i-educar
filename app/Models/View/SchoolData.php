@@ -3,6 +3,7 @@
 namespace App\Models\View;
 
 use App\Services\Reports\Util;
+use iEducar\Modules\People\Support\Phone;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 
@@ -35,14 +36,14 @@ class SchoolData extends Model
     protected function phone(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->telefone ? '(' . $this->telefone_ddd . ') ' . $this->telefone : '(##) ####-####'
+            get: fn () => $this->telefone ? Phone::format($this->telefone_ddd, $this->telefone) : '(##) ####-####'
         );
     }
 
     protected function cellphone(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->celular ? '(' . $this->celular_ddd . ') ' . $this->celular : '(##) #####-####'
+            get: fn () => $this->celular ? Phone::format($this->celular_ddd, $this->celular) : '(##) #####-####'
         );
     }
 

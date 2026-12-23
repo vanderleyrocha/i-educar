@@ -10,6 +10,7 @@ use App\Models\LegacyStudent;
 use App\Models\PersonHasPlace;
 use App\Services\FileService;
 use App\Services\UrlPresigner;
+use iEducar\Modules\People\Support\Phone;
 
 return new class extends clsDetalhe
 {
@@ -78,22 +79,22 @@ return new class extends clsDetalhe
 
         $telefoneFixo = $telefones[LegacyPhone::TYPE_LANDLINE] ?? null;
         if ($telefoneFixo?->fone) {
-            $this->addDetalhe(detalhe: ['Telefone 1', sprintf('(%s) %s', $telefoneFixo->ddd, $telefoneFixo->fone)]);
+            $this->addDetalhe(detalhe: ['Telefone 1', Phone::format($telefoneFixo->ddd, $telefoneFixo->fone)]);
         }
 
         $telefoneSecundario = $telefones[LegacyPhone::TYPE_MOBILE] ?? null;
         if ($telefoneSecundario?->fone) {
-            $this->addDetalhe(detalhe: ['Telefone 2', sprintf('(%s) %s', $telefoneSecundario->ddd, $telefoneSecundario->fone)]);
+            $this->addDetalhe(detalhe: ['Telefone 2', Phone::format($telefoneSecundario->ddd, $telefoneSecundario->fone)]);
         }
 
         $celular = $telefones[LegacyPhone::TYPE_MOBILE_ALT] ?? null;
         if ($celular?->fone) {
-            $this->addDetalhe(detalhe: ['Celular', sprintf('(%s) %s', $celular->ddd, $celular->fone)]);
+            $this->addDetalhe(detalhe: ['Celular', Phone::format($celular->ddd, $celular->fone)]);
         }
 
         $fax = $telefones[LegacyPhone::TYPE_FAX] ?? null;
         if ($fax?->fone) {
-            $this->addDetalhe(detalhe: ['Fax', sprintf('(%s) %s', $fax->ddd, $fax->fone)]);
+            $this->addDetalhe(detalhe: ['Fax', Phone::format($fax->ddd, $fax->fone)]);
         }
 
         if ($pessoa->url) {

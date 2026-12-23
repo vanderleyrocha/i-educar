@@ -31,6 +31,7 @@ use iEducar\Modules\Educacenso\Validator\DifferentiatedLocationValidator;
 use iEducar\Modules\Educacenso\Validator\NameValidator;
 use iEducar\Modules\Educacenso\Validator\NisValidator;
 use iEducar\Modules\Educacenso\Validator\ResidenceCityValidator;
+use iEducar\Modules\People\Support\Phone;
 use iEducar\Support\View\SelectOptions;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -1217,24 +1218,10 @@ return new class extends clsCadastro
 
     protected function validaDDDTelefone($valorDDD, $valorTelefone, $nomeCampo)
     {
-        $validator = Validator::make(
-            [
-                'ddd' => $valorDDD,
-                'telefone' => preg_replace('/[^0-9]/', '', $valorTelefone),
-            ],
-            [
-                'ddd' => ['required_with:telefone', 'regex:/^(?!0+$)[0-9]+$/'],
-                'telefone' => ['required_with:ddd', 'regex:/^(?!0+$)[0-9]+$/'],
-            ],
-            [
-                'telefone.required_with' => "O campo: {$nomeCampo}, deve ser preenchido quando o DDD estiver preenchido.",
-                'ddd.required_with' => "O campo: DDD, deve ser preenchido quando o {$nomeCampo} estiver preenchido.",
-                'ddd.regex' => 'O campo: DDD não pode conter apenas zeros.',
-                'telefone.regex' => "O campo: {$nomeCampo} não pode conter apenas zeros.",
-            ]
-        );
-        if ($validator->fails()) {
-            $this->mensagem = $validator->errors()->first();
+        $problema = Phone::check($valorDDD, $valorTelefone);
+
+        if ($problema !== null) {
+            $this->mensagem = $problema->message($nomeCampo);
 
             return false;
         }
