@@ -13,8 +13,15 @@ use App\Services\CyclicRegimeService;
 use App\Services\StageScoreCalculationService;
 use App\Services\StudentAbsenceService;
 use iEducar\Modules\Enrollments\Exceptions\StudentNotEnrolledInSchoolClass;
+use iEducar\Modules\EvaluationRules\Actions\ResolveAbsenceStatus;
+use iEducar\Modules\EvaluationRules\Actions\ResolveOverallScoreStatus;
 use iEducar\Modules\EvaluationRules\Actions\ResolveRegistrationStatus;
+use iEducar\Modules\EvaluationRules\Actions\ResolveScoreStatus;
 use iEducar\Modules\EvaluationRules\Actions\ResolveStudentSituation;
+use iEducar\Modules\EvaluationRules\Data\DisciplineScoreStatus;
+use iEducar\Modules\EvaluationRules\Data\ScoreCoverage;
+use iEducar\Modules\EvaluationRules\Data\ScoreEntry;
+use iEducar\Modules\EvaluationRules\Data\ScoreRule;
 use iEducar\Modules\EvaluationRules\Data\StudentSituation;
 use iEducar\Modules\EvaluationRules\Enums\ProgressionType;
 use iEducar\Modules\EvaluationRules\Enums\StudentStatus;
@@ -30,20 +37,6 @@ class Avaliacao_Service_Boletim implements CoreExt_Configurable
     use Avaliacao_Service_Boletim_Acessores;
 
     private $exemptedStages = [];
-
-    /**
-     * Prioridade da situação da matrícula, usado para definir a situação
-     * das notas e faltas.
-     *
-     * @var array
-     */
-    protected $_situacaoPrioridade = [
-        App_Model_MatriculaSituacao::EM_ANDAMENTO => 1,
-        App_Model_MatriculaSituacao::EM_EXAME => 2,
-        App_Model_MatriculaSituacao::REPROVADO => 3,
-        App_Model_MatriculaSituacao::APROVADO_APOS_EXAME => 4,
-        App_Model_MatriculaSituacao::APROVADO => 5,
-    ];
 
     /**
      * Construtor.
@@ -495,7 +488,7 @@ class Avaliacao_Service_Boletim implements CoreExt_Configurable
      *
      * @throws App_Model_Exception
      */
-    private function getComponentesRegimeCiclico($matricula)
+    protected function getComponentesRegimeCiclico($matricula)
     {
         /** @var CyclicRegimeService $cyclicRegimeService */
         $cyclicRegimeService = app(CyclicRegimeService::class);
@@ -698,7 +691,7 @@ class Avaliacao_Service_Boletim implements CoreExt_Configurable
      *
      * @throws Exception
      */
-    private function getLastStage($enrollmentId, $classroomId, $disciplineId)
+    protected function getLastStage($enrollmentId, $classroomId, $disciplineId)
     {
         $stages = range(1, $this->getOption('etapas'));
         $exemptedStages = $this->getExemptedStages($enrollmentId, $disciplineId);
@@ -797,7 +790,7 @@ class Avaliacao_Service_Boletim implements CoreExt_Configurable
         $mediasComponentes = $this->_loadMedias()->getMediasComponentes();
 
         // Mantém apenas lançamentos para componentes da matrícula
-        $componentesMatricula = App_Model_IedFinder::getComponentesPorMatricula($matriculaId, null, null, null, $this->getOption('etapaAtual'), $this->getOption('ref_cod_turma'), null, true, true);
+        $componentesMatricula = $this->componentesDaMatricula($matriculaId);
         $mediasComponentes = array_intersect_key($mediasComponentes, $componentesMatricula);
 
         $componentes = null;
@@ -809,7 +802,7 @@ class Avaliacao_Service_Boletim implements CoreExt_Configurable
             }
         }
 
-        $disciplinaDispensadaTurma = clsPmieducarTurma::getDisciplinaDispensada($this->getOption('ref_cod_turma'));
+        $disciplinaDispensadaTurma = $this->disciplinaDispensadaDaTurma($this->getOption('ref_cod_turma'));
         $disciplinasNaoReprovativas = array_filter($componentesMatricula, function ($componente) {
             return $componente->desconsidera_para_progressao;
         });
@@ -817,46 +810,21 @@ class Avaliacao_Service_Boletim implements CoreExt_Configurable
             return $disciplina->id;
         }, $disciplinasNaoReprovativas);
 
-        // A situação é "aprovado" por padrão
-        $situacaoGeral = App_Model_MatriculaSituacao::APROVADO;
-
         if ($this->getRegraAvaliacaoTipoNota() == RegraAvaliacao_Model_Nota_TipoValor::NENHUM) {
             $situacao->situacao = App_Model_MatriculaSituacao::APROVADO;
 
             return $situacao;
         }
 
+        $regra = $this->toScoreRule();
+
         if ($this->getRegraAvaliacaoNotaGeralPorEtapa() == '1') {
-            $mediaGeral = $this->getMediaGeral();
+            $situacao->situacao = $this->situacaoDaMediaGeral($regra)->value;
 
-            if ($this->getRegraAvaliacaoTipoNota() == RegraAvaliacao_Model_Nota_TipoValor::NUMERICA) {
-                $media = $mediaGeral->mediaArredondada;
-            } else {
-                $media = $mediaGeral->media;
-            }
-
-            $etapa = $mediaGeral->etapa;
-
-            if ($etapa == $this->getOption('etapas') && $media < $this->getRegraAvaliacaoMedia() && $this->hasRegraAvaliacaoFormulaRecuperacao()) {
-                $situacaoGeral = App_Model_MatriculaSituacao::EM_EXAME;
-            } elseif ($etapa == $this->getOption('etapas') && $media < $this->getRegraAvaliacaoMedia()) {
-                $situacaoGeral = App_Model_MatriculaSituacao::REPROVADO;
-            } elseif ($etapa == 'Rc' && $media < $this->getRegraAvaliacaoMediaRecuperacao()) {
-                $situacaoGeral = $this->getRegraAvaliacaoAprovarPelaFrequenciaAposExame() ? App_Model_MatriculaSituacao::APROVADO_APOS_EXAME : App_Model_MatriculaSituacao::REPROVADO;
-            } elseif ($etapa == 'Rc' && $media >= $this->getRegraAvaliacaoMediaRecuperacao() && $this->hasRegraAvaliacaoFormulaRecuperacao()) {
-                $situacaoGeral = App_Model_MatriculaSituacao::APROVADO_APOS_EXAME;
-            } elseif ($etapa < $this->getOption('etapas') && $etapa != 'Rc') {
-                $situacaoGeral = App_Model_MatriculaSituacao::EM_ANDAMENTO;
-            } else {
-                $situacaoGeral = App_Model_MatriculaSituacao::APROVADO;
-            }
-
-            foreach ($mediasComponentes as $id => $mediaComponente) {
+            foreach (array_keys($mediasComponentes) as $id) {
                 $situacao->componentesCurriculares[$id] = new stdClass;
-                $situacao->componentesCurriculares[$id]->situacao = $situacaoGeral;
+                $situacao->componentesCurriculares[$id]->situacao = $situacao->situacao;
             }
-
-            $situacao->situacao = $situacaoGeral;
 
             return $situacao;
         }
@@ -869,151 +837,165 @@ class Avaliacao_Service_Boletim implements CoreExt_Configurable
             unset($mediasComponentes[$disciplinaDispensadaTurma]);
         }
 
-        $mediasComponenentesTotal = $mediasComponentes;
+        $lancamentos = new ScoreCoverage(
+            launched: count($mediasComponentes),
+            launchedRequired: count(array_diff_key($mediasComponentes, array_fill_keys($disciplinasNaoReprovativas, true))),
+            expectedRequired: $this->getQtdComponentes($calcularSituacaoAluno, $disciplinasNaoReprovativas),
+            enrolled: count($componentesMatricula),
+            expectedInBulletin: $calcularSituacaoAluno ? null : count($componentes),
+            disciplinesPerStage: $this->getRegraAvaliacaoDefinirComponentePorEtapa() == '1',
+        );
 
-        foreach ($disciplinasNaoReprovativas as $d) {
-            unset($mediasComponenentesTotal[$d]);
-        }
-
-        $totalComponentes = $this->getQtdComponentes($calcularSituacaoAluno, $disciplinasNaoReprovativas);
-
-        if (empty($mediasComponenentesTotal) && count($componentesMatricula)) {
-            $situacaoGeral = App_Model_MatriculaSituacao::EM_ANDAMENTO;
-        }
-
-        if (!$calcularSituacaoAluno) {
-            // Se não tiver nenhuma média ou a quantidade for diferente dos componentes
-            // curriculares da matrícula, ainda está em andamento
-            if ((count($mediasComponentes) == 0 || count($mediasComponentes) != count($componentes))
-                && $this->getRegraAvaliacaoDefinirComponentePorEtapa() != '1') {
-                $situacaoGeral = App_Model_MatriculaSituacao::EM_ANDAMENTO;
-            }
-        } elseif ($calcularSituacaoAluno && count($mediasComponenentesTotal) < $totalComponentes) {
-            $situacaoGeral = App_Model_MatriculaSituacao::EM_ANDAMENTO;
-        }
-
-        if ((count($mediasComponentes) == 0 || count($mediasComponenentesTotal) < $totalComponentes)
-            && $this->getRegraAvaliacaoDefinirComponentePorEtapa() == '1') {
-            $situacaoGeral = App_Model_MatriculaSituacao::EM_ANDAMENTO;
-        }
-
-        $qtdComponenteReprovado = 0;
-        $qtdComponentes = 0;
-        $somaMedias = 0;
-        $media = 0;
-        $turmaId = $this->getOption('ref_cod_turma');
-        $codigosAglutinados = $this->codigoDisciplinasAglutinadas();
-        $componentesEmExame = 0;
+        $disciplinas = [];
 
         foreach ($mediasComponentes as $id => $mediaComponente) {
-            $mediaComponente = $mediaComponente[0];
-            $etapa = $mediaComponente->etapa;
-            $qtdComponentes++;
-            $media = $this->valorMediaSituacao($mediaComponente);
-            $somaMedias += $media;
+            $disciplina = $this->situacaoDaMediaDoComponente(
+                $regra,
+                $mediaComponente[0],
+                $id,
+                $matriculaId,
+                !in_array($id, $disciplinasNaoReprovativas),
+            );
 
-            $lastStage = $this->getLastStage($matriculaId, $turmaId, $id);
-
-            if (empty($situacao->componentesCurriculares[$id])) {
-                $situacao->componentesCurriculares[$id] = new stdClass;
-            }
-
-            if ($this->getRegraAvaliacaoTipoProgressao() == RegraAvaliacao_Model_TipoProgressao::CONTINUADA) {
-                $getCountNotaCC = App_Model_IedFinder::verificaSeExisteNotasComponenteCurricular($matriculaId, $id);
-
-                if ($getCountNotaCC[0]['cc'] == 0) {
-                    $etapa = 0;
-                }
-
-                if ($etapa < $lastStage && (string) $etapa != 'Rc') {
-                    $situacao->componentesCurriculares[$id]->situacao = App_Model_MatriculaSituacao::EM_ANDAMENTO;
-                    $situacaoGeral = App_Model_MatriculaSituacao::EM_ANDAMENTO;
-                } else {
-                    $situacao->componentesCurriculares[$id]->situacao = App_Model_MatriculaSituacao::APROVADO;
-                    $situacaoGeral = App_Model_MatriculaSituacao::APROVADO;
-                }
-
-                continue;
-            }
-
-            $situacaoAtualComponente = $mediaComponente->situacao;
-            $permiteSituacaoEmExame = true;
-
-            if ($situacaoAtualComponente == App_Model_MatriculaSituacao::REPROVADO ||
-                $situacaoAtualComponente == App_Model_MatriculaSituacao::APROVADO) {
-                $permiteSituacaoEmExame = false;
-            }
-
-            if ($etapa == $lastStage && $media < $this->getRegraAvaliacaoMedia() && $this->hasRegraAvaliacaoFormulaRecuperacao() && $permiteSituacaoEmExame) {
-                // lets make some changes here >:)
-                $situacao->componentesCurriculares[$id]->situacao = App_Model_MatriculaSituacao::EM_EXAME;
-                $componentesEmExame++;
-
-                if ($this->hasRegraAvaliacaoReprovacaoAutomatica()) {
-                    $previsaoRecuperacao = $this->preverNotaRecuperacao($id);
-                    if (is_numeric($previsaoRecuperacao) && ($previsaoRecuperacao == '+' . $this->getRegraAvaliacaoNotaMaximaExameFinal())) {
-                        $situacao->componentesCurriculares[$id]->situacao = App_Model_MatriculaSituacao::REPROVADO;
-                        if ($this->exibeSituacao($id)) {
-                            $qtdComponenteReprovado++;
-                        }
-                    }
-                }
-            } elseif ($etapa == $lastStage && $media < $this->getRegraAvaliacaoMedia()) {
-                if ($this->exibeSituacao($id)) {
-                    $qtdComponenteReprovado++;
-                }
-                $situacao->componentesCurriculares[$id]->situacao = App_Model_MatriculaSituacao::REPROVADO;
-            } elseif ((string) $etapa == 'Rc' && $media < $this->getRegraAvaliacaoMediaRecuperacao()) {
-                if ($this->exibeSituacao($id)) {
-                    $qtdComponenteReprovado++;
-                }
-                $situacao->componentesCurriculares[$id]->situacao = $this->getRegraAvaliacaoAprovarPelaFrequenciaAposExame() ? App_Model_MatriculaSituacao::APROVADO_APOS_EXAME : App_Model_MatriculaSituacao::REPROVADO;
-            } elseif (
-                (string) $etapa == 'Rc' &&
-                $media >= $this->getRegraAvaliacaoMediaRecuperacao()
-                && $this->hasRegraAvaliacaoFormulaRecuperacao()
-            ) {
-                $situacao->componentesCurriculares[$id]->situacao = App_Model_MatriculaSituacao::APROVADO_APOS_EXAME;
-            } elseif ($etapa < $lastStage && (string) $etapa != 'Rc' && !in_array($id, $disciplinasNaoReprovativas)) {
-                $situacao->componentesCurriculares[$id]->situacao = App_Model_MatriculaSituacao::EM_ANDAMENTO;
-            } else {
-                $situacao->componentesCurriculares[$id]->situacao = App_Model_MatriculaSituacao::APROVADO;
-            }
-
-            if (in_array($id, $disciplinasNaoReprovativas) && $situacao->componentesCurriculares[$id]->situacao == App_Model_MatriculaSituacao::REPROVADO) {
-                continue;
-            }
-
-            if ($this->_situacaoPrioritaria(
-                $situacao->componentesCurriculares[$id]->situacao,
-                $situacaoGeral
-            )) {
-                $situacaoGeral = $situacao->componentesCurriculares[$id]->situacao;
-            }
+            $disciplinas[] = $disciplina;
+            $situacao->componentesCurriculares[$id] = new stdClass;
+            $situacao->componentesCurriculares[$id]->situacao = $disciplina->status->value;
         }
 
         // Copia situação da primeira disciplina para o restante
+        $codigosAglutinados = $this->codigoDisciplinasAglutinadas();
         foreach ($codigosAglutinados as $id) {
             $situacao->componentesCurriculares[$id]->situacao = $situacao->componentesCurriculares[$codigosAglutinados[0]]->situacao;
         }
 
-        if ($situacaoGeral == App_Model_MatriculaSituacao::REPROVADO
-            && $this->hasRegraAvaliacaoAprovaMediaDisciplina()
-            && ($somaMedias / $qtdComponentes) >= $this->getRegraAvaliacaoMediaRecuperacao()) {
-            $situacaoGeral = App_Model_MatriculaSituacao::APROVADO;
-        }
-
-        if (
-            $this->hasReprovarAutomaticamenteAposDependencias() &&
-            $componentesEmExame >= $this->getQtdeReprovarAutomaticamenteAposDependencias()
-        ) {
-            $situacaoGeral = App_Model_MatriculaSituacao::REPROVADO;
-        }
-
-        // Situação geral
-        $situacao->situacao = $situacaoGeral;
+        $situacao->situacao = (new ResolveOverallScoreStatus)($regra, $lancamentos, $disciplinas)->value;
 
         return $situacao;
+    }
+
+    /**
+     * O que a regra de avaliação define sobre a situação das notas.
+     */
+    private function toScoreRule(): ScoreRule
+    {
+        return new ScoreRule(
+            average: $this->getRegraAvaliacaoMedia(),
+            examAverage: $this->getRegraAvaliacaoMediaRecuperacao(),
+            continued: $this->getRegraAvaliacaoTipoProgressao() == RegraAvaliacao_Model_TipoProgressao::CONTINUADA,
+            hasExamFormula: (bool) $this->hasRegraAvaliacaoFormulaRecuperacao(),
+            approvesByAttendanceAfterExam: (bool) $this->getRegraAvaliacaoAprovarPelaFrequenciaAposExame(),
+            approvesByOverallAverage: (bool) $this->hasRegraAvaliacaoAprovaMediaDisciplina(),
+            examsToFail: $this->hasReprovarAutomaticamenteAposDependencias()
+                ? $this->getQtdeReprovarAutomaticamenteAposDependencias()
+                : 0,
+        );
+    }
+
+    /**
+     * Situação da média geral, nas regras com nota geral por etapa.
+     */
+    private function situacaoDaMediaGeral(ScoreRule $regra): StudentStatus
+    {
+        $mediaGeral = $this->getMediaGeral();
+        $notaNumerica = $this->getRegraAvaliacaoTipoNota() == RegraAvaliacao_Model_Nota_TipoValor::NUMERICA;
+
+        return (new ResolveScoreStatus)($regra, new ScoreEntry(
+            average: $notaNumerica ? $mediaGeral->mediaArredondada : $mediaGeral->media,
+            stage: $mediaGeral->etapa,
+            lastStage: $this->getOption('etapas'),
+        ));
+    }
+
+    /**
+     * @param int $id
+     * @param int $matriculaId
+     */
+    private function situacaoDaMediaDoComponente(
+        ScoreRule $regra,
+        Avaliacao_Model_NotaComponenteMedia $media,
+        $id,
+        $matriculaId,
+        bool $contaParaProgressao
+    ): DisciplineScoreStatus {
+        $etapa = $media->etapa;
+
+        // Na progressão continuada, média sem nota lançada não conta
+        if ($regra->continued && $this->contaNotasDoComponente($matriculaId, $id) == 0) {
+            $etapa = 0;
+        }
+
+        $lancamento = new ScoreEntry(
+            average: $this->valorMediaSituacao($media),
+            stage: $etapa,
+            lastStage: $this->getLastStage($matriculaId, $this->getOption('ref_cod_turma'), $id),
+            examAllowed: !in_array($media->situacao, [App_Model_MatriculaSituacao::REPROVADO, App_Model_MatriculaSituacao::APROVADO]),
+            required: $contaParaProgressao,
+        );
+
+        if ($regra->continued) {
+            $status = $lancamento->isPending() ? StudentStatus::Ongoing : StudentStatus::Approved;
+
+            return new DisciplineScoreStatus($status, $lancamento->average, required: $contaParaProgressao);
+        }
+
+        $status = (new ResolveScoreStatus)($regra, $lancamento);
+        $emExame = $status === StudentStatus::InExam;
+
+        if ($emExame && $this->hasRegraAvaliacaoReprovacaoAutomatica() && $this->exameNaoAlcancaMedia($id)) {
+            $status = StudentStatus::Failed;
+        }
+
+        return new DisciplineScoreStatus($status, $lancamento->average, $emExame, $contaParaProgressao);
+    }
+
+    /**
+     * Indica se nem a nota máxima do exame alcança a média. A comparação é
+     * numérica, então precisar exatamente da nota máxima também conta.
+     *
+     * @param int $id
+     */
+    private function exameNaoAlcancaMedia($id): bool
+    {
+        $previsao = $this->preverNotaRecuperacao($id);
+
+        return is_numeric($previsao) && $previsao == '+' . $this->getRegraAvaliacaoNotaMaximaExameFinal();
+    }
+
+    /**
+     * @param int $matriculaId
+     * @return array
+     */
+    protected function componentesDaMatricula($matriculaId)
+    {
+        return App_Model_IedFinder::getComponentesPorMatricula($matriculaId, null, null, null, $this->getOption('etapaAtual'), $this->getOption('ref_cod_turma'), null, true, true);
+    }
+
+    /**
+     * @param int $turmaId
+     * @return mixed
+     */
+    protected function disciplinaDispensadaDaTurma($turmaId)
+    {
+        return clsPmieducarTurma::getDisciplinaDispensada($turmaId);
+    }
+
+    /**
+     * @param int $faltaAlunoId
+     * @return int
+     */
+    protected function matriculaDaFalta($faltaAlunoId)
+    {
+        return LegacyStudentAbsence::find($faltaAlunoId)->matricula_id;
+    }
+
+    /**
+     * @param int $matriculaId
+     * @param int $id
+     * @return mixed
+     */
+    protected function contaNotasDoComponente($matriculaId, $id)
+    {
+        return App_Model_IedFinder::verificaSeExisteNotasComponenteCurricular($matriculaId, $id)[0]['cc'];
     }
 
     /**
@@ -1088,7 +1070,7 @@ class Avaliacao_Service_Boletim implements CoreExt_Configurable
 
         $componentes = $this->getComponentes();
 
-        $disciplinaDispensadaTurma = clsPmieducarTurma::getDisciplinaDispensada($classroomId);
+        $disciplinaDispensadaTurma = $this->disciplinaDispensadaDaTurma($classroomId);
 
         if (is_numeric($disciplinaDispensadaTurma)) {
             unset($componentes[$disciplinaDispensadaTurma]);
@@ -1148,8 +1130,7 @@ class Avaliacao_Service_Boletim implements CoreExt_Configurable
 
                 $id = $componenteEtapa->get('componenteCurricular');
                 if (($this->isCyclicRegime() && !$ignorarSeriesCiclo)) {
-                    $studentAbsence = LegacyStudentAbsence::find($componenteEtapa->get('faltaAluno'));
-                    $id = $componenteEtapa->get('componenteCurricular') . '||' . $studentAbsence->matricula_id;
+                    $id = $componenteEtapa->get('componenteCurricular') . '||' . $this->matriculaDaFalta($componenteEtapa->get('faltaAluno'));
                 }
 
                 $etapa = $componenteEtapa->etapa;
@@ -1183,30 +1164,22 @@ class Avaliacao_Service_Boletim implements CoreExt_Configurable
 
                 // Na última etapa seta situação presença como aprovado ou reprovado.
                 $lastStage = $this->getLastStage($enrollmentId, $classroomId, $id);
-                if ($etapa == $lastStage || $etapa == 'Rc') {
-                    $aprovado = ($faltasComponentes[$id]->porcentagemPresenca >= $this->getRegraAvaliacaoPorcentagemPresenca());
-                    $faltasComponentes[$id]->situacao = $aprovado ? App_Model_MatriculaSituacao::APROVADO :
-                        App_Model_MatriculaSituacao::REPROVADO;
-                    // Se etapa = quantidade de etapas dessa disciplina, vamos assumir que é a última etapa
-                    // já que essa variável só tem o intuito de dizer que todas etapas da disciplina estão lançadas
-                    $etapasComponentes[$this->getOption('etapas')] = $this->getOption('etapas');
-                } elseif (in_array($id, $disciplinasNaoReprovativas)) {
-                    /**
-                     * Seta última etapa para componentes não reprovativos
-                     * para que o aluno possa progredir mesmo sem todos os lançamentos
-                     */
-                    $etapasComponentes[$this->getOption('etapas')] = $this->getOption('etapas');
-                } else {
-                    $etapasComponentes[$etapa] = $etapa;
-                }
+                $completo = $etapa == $lastStage || $etapa == 'Rc';
 
-                // Sempre que a regra de avaliação ter o checkbox desconsiderar
-                // lançamento de frequência marcado irá aprovar independente
-                // da frequência real
+                $faltasComponentes[$id]->situacao = (new ResolveAbsenceStatus)(
+                    attendance: $faltasComponentes[$id]->porcentagemPresenca,
+                    minimumAttendance: $this->getRegraAvaliacaoPorcentagemPresenca(),
+                    complete: $completo,
+                    ignoresAttendance: $this->getRegraAvaliacaoDesconsiderarLancamentoFrequencia(),
+                )->value;
 
-                if ($this->getRegraAvaliacaoDesconsiderarLancamentoFrequencia()) {
-                    $faltasComponentes[$id]->situacao = App_Model_MatriculaSituacao::APROVADO;
-                }
+                // Componente completo, ou que não conta para a progressão, vale
+                // como lançado até a última etapa: o aluno pode progredir mesmo
+                // que a disciplina tenha menos etapas ou não reprove.
+                $etapaLancada = $completo || in_array($id, $disciplinasNaoReprovativas)
+                    ? $this->getOption('etapas')
+                    : $etapa;
+                $etapasComponentes[$etapaLancada] = $etapaLancada;
 
                 if (!in_array($id, $disciplinasNaoReprovativas)) {
                     // Adiciona a quantidade de falta do componente ao total geral de faltas
@@ -1258,27 +1231,13 @@ class Avaliacao_Service_Boletim implements CoreExt_Configurable
         $presenca->porcentagemPresenca = 100 - $presenca->porcentagemFalta;
         $presenca->componentesCurriculares = $faltasComponentes;
 
-        // Na última etapa seta situação presença como aprovado ou reprovado.
-        if ($etapa == $this->getOption('etapas') || $etapa === 'Rc') {
-
-            // Um aluno terá a situação de aprovado referente a frequência quando:
-            // - Atingir o percentual mínimo de presença
-            // - A regra de avaliação ser do tipo "continuada" ou "somente média"
-            // - Ter o checkbox desconsiderar lançamento de frequência marcado
-            //   na regra de avaliação
-
-            $aprovado = $presenca->porcentagemPresenca >= $this->getRegraAvaliacaoPorcentagemPresenca()
-                || $this->regraNaoPermiteReprovarFalta()
-                || $this->getRegraAvaliacaoDesconsiderarLancamentoFrequencia();
-
-            $presenca->situacao = $aprovado
-                ? App_Model_MatriculaSituacao::APROVADO
-                : App_Model_MatriculaSituacao::REPROVADO;
-        }
-
-        if ($this->getRegraAvaliacaoDesconsiderarLancamentoFrequencia()) {
-            $presenca->situacao = App_Model_MatriculaSituacao::APROVADO;
-        }
+        $presenca->situacao = (new ResolveAbsenceStatus)(
+            attendance: $presenca->porcentagemPresenca,
+            minimumAttendance: $this->getRegraAvaliacaoPorcentagemPresenca(),
+            complete: $etapa == $this->getOption('etapas') || $etapa === 'Rc',
+            ignoresAttendance: $this->getRegraAvaliacaoDesconsiderarLancamentoFrequencia(),
+            failsByAbsence: !$this->regraNaoPermiteReprovarFalta(),
+        )->value;
 
         return $presenca;
     }
@@ -1443,18 +1402,6 @@ class Avaliacao_Service_Boletim implements CoreExt_Configurable
     protected function getCurricularComponentSituation($id)
     {
         return ($this->getSituacaoComponentesCurriculares()->componentesCurriculares[$id] ?? null)?->situacao;
-    }
-
-    /**
-     * Verifica se uma determinada situação tem prioridade sobre a outra.
-     *
-     * @param int $item1
-     * @param int $item2
-     * @return bool
-     */
-    protected function _situacaoPrioritaria($item1, $item2)
-    {
-        return $this->_situacaoPrioridade[$item1] <= $this->_situacaoPrioridade[$item2];
     }
 
     /**
@@ -3309,7 +3256,7 @@ class Avaliacao_Service_Boletim implements CoreExt_Configurable
         return $amountReproved <= $qtdDisciplinasDependencia;
     }
 
-    private function getCargaHoraria($registration, $ignorarSeriesCiclo)
+    protected function getCargaHoraria($registration, $ignorarSeriesCiclo)
     {
         if (!$this->isCyclicRegime() || $ignorarSeriesCiclo) {
             return $this->getOption('serieCargaHoraria');
@@ -3327,7 +3274,7 @@ class Avaliacao_Service_Boletim implements CoreExt_Configurable
         return $cargaHoraria;
     }
 
-    private function getDiasLetivos($registration, $ignorarSeriesCiclo)
+    protected function getDiasLetivos($registration, $ignorarSeriesCiclo)
     {
         if (!$this->isCyclicRegime() || $ignorarSeriesCiclo) {
             return $this->getOption('serieDiasLetivos');
@@ -3348,7 +3295,7 @@ class Avaliacao_Service_Boletim implements CoreExt_Configurable
     /**
      * @return HigherOrderBuilderProxy|mixed|void
      */
-    private function getHoraFalta(array $registration, int $disciplineId)
+    protected function getHoraFalta(array $registration, int $disciplineId)
     {
         $year = $registration['ano'];
         $grade = $registration['ref_ref_cod_serie'];
