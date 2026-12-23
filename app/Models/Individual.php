@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\User;
+use iEducar\Modules\People\Support\Cpf;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -99,7 +100,7 @@ class Individual extends Model
     protected function cpf(): Attribute
     {
         return Attribute::make(
-            get: fn ($value) => int2CPF($value),
+            get: fn ($value) => Cpf::mask($value),
         );
     }
 

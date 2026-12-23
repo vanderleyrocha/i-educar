@@ -2,13 +2,14 @@
 
 namespace iEducar\Modules\Educacenso;
 
+use iEducar\Modules\People\Support\Cpf;
 use Portabilis_String_Utils;
 
 trait Formatters
 {
     public function cpfToCenso($cpf)
     {
-        $cpf = str_replace(['.', '-'], '', int2CPF($cpf));
+        $cpf = str_replace(['.', '-'], '', Cpf::mask($cpf));
 
         return $cpf == '00000000000' ? null : $cpf;
     }

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Builders\LegacyIndividualBuilder;
 use Carbon\Carbon;
+use iEducar\Modules\People\Support\Cpf;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\HasBuilder;
 use Illuminate\Database\Eloquent\Model;
@@ -310,7 +311,7 @@ class LegacyIndividual extends Model
     protected function cpf(): Attribute
     {
         return Attribute::make(
-            get: fn ($value) => $value ? int2CPF($value) : null,
+            get: fn ($value) => $value ? Cpf::mask($value) : null,
         );
     }
 

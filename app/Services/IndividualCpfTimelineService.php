@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\DocumentAbsenceReason;
 use App\Models\LegacyIndividual;
 use App\Models\Timeline;
+use iEducar\Modules\People\Support\Cpf;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Auth;
 
@@ -71,7 +72,7 @@ class IndividualCpfTimelineService
         $cpf = $state['cpf'] ?? null;
 
         if ($cpf) {
-            return ['CPF' => int2CPF($cpf)];
+            return ['CPF' => Cpf::mask($cpf)];
         }
 
         $reasonId = $state['document_absence_reason_id'] ?? null;
