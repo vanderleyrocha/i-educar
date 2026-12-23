@@ -34,7 +34,7 @@ test('formula valida usando parenteses', function () {
 });
 
 test('formula invalida por erro de sintaxe', function () {
-    $this->expectException(Error::class);
+    $this->expectException(FormulaMedia_Validate_Exception::class);
     $formula = '(Rc * 0.4) + (Se * 0.6) ()';
     $validator = new FormulaMedia_Validate_Formula(['excludeToken' => null]);
     $this->assertTrue($validator->isValid($formula));
