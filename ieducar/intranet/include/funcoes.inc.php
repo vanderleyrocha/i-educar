@@ -1,5 +1,7 @@
 <?php
 
+use iEducar\Modules\Addressing\Support\PostalCode;
+
 /**
  * Adiciona zeros a esquerda de um numero
  *
@@ -116,13 +118,7 @@ function limpaCnpj($cnpj): string
  */
 function int2CEP($int)
 {
-    if ($int) {
-        $int = str_pad($int, 8, '0', STR_PAD_LEFT);
-
-        return substr($int, 0, 5) . '-' . substr($int, 5, 3);
-    } else {
-        return '';
-    }
+    return PostalCode::mask($int);
 }
 
 function onlyDigits($valor)
