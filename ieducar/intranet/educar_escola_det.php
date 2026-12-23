@@ -6,6 +6,7 @@ use App\Models\LegacyPhone;
 use App\Models\LegacySchoolAcademicYear;
 use App\Models\LegacySchoolCourse;
 use App\Models\PersonHasPlace;
+use iEducar\Modules\People\Support\Phone;
 
 return new class extends clsDetalhe
 {
@@ -78,7 +79,7 @@ return new class extends clsDetalhe
                 ->get();
 
             foreach ($telefone_lst as $telefone) {
-                $numero = '(' . $telefone->ddd . ') ' . $telefone->fone;
+                $numero = Phone::format($telefone->ddd, $telefone->fone);
 
                 match ((int) $telefone->tipo) {
                     LegacyPhone::TYPE_LANDLINE => $telefone_1 = $numero,
