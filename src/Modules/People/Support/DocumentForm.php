@@ -9,7 +9,8 @@ namespace iEducar\Modules\People\Support;
  * cadastro.documento.
  *
  * Era parte de atendidos_cad.php. O resultado é o mesmo, garantido por teste
- * contra o código antigo
+ * contra o código antigo, menos no apóstrofo do cartório e do passaporte, que
+ * o legado duplicava a cada gravação
  * (tests/Unit/Modules/People/SaveIndividualDocumentTest.php).
  */
 final class DocumentForm
@@ -44,10 +45,10 @@ final class DocumentForm
             'num_folha' => self::number($form['folha_certidao_civil']),
             'data_emissao_cert_civil' => self::date($form['data_emissao_certidao_civil']),
             'sigla_uf_cert_civil' => $form['uf_emissao_certidao_civil'] ?: null,
-            'cartorio_cert_civil' => self::escaped($form['cartorio_emissao_certidao_civil']) ?: null,
+            'cartorio_cert_civil' => self::text($form['cartorio_emissao_certidao_civil']) ?: null,
             'cartorio_cert_civil_inep' => null,
 
-            'passaporte' => self::escaped($form['passaporte']),
+            'passaporte' => self::text($form['passaporte']),
 
             'num_cart_trabalho' => self::number($form['carteira_trabalho']),
             'serie_cart_trabalho' => self::number($form['serie_carteira_trabalho']),
@@ -84,12 +85,11 @@ final class DocumentForm
     }
 
     /**
-     * O legado escapava o texto para SQL e depois o gravava por parâmetro, o
-     * que duplica o apóstrofo a cada gravação ("D'Oeste" vira "D''Oeste").
-     * Mantido como era; para corrigir, basta devolver o texto recebido.
+     * O texto como foi digitado: a gravação é por parâmetro, então não se
+     * escapa nada aqui.
      */
-    private static function escaped(mixed $value): string
+    private static function text(mixed $value): string
     {
-        return str_replace("'", "''", is_scalar($value) ? (string) $value : '');
+        return is_scalar($value) ? (string) $value : '';
     }
 }
