@@ -1,5 +1,12 @@
 <?php
 
+use iEducar\Modules\EvaluationRules\Actions\RoundScore;
+use iEducar\Modules\EvaluationRules\Data\RoundingRow;
+use iEducar\Modules\EvaluationRules\Data\RoundingTable;
+use iEducar\Modules\EvaluationRules\Enums\GradeType;
+use iEducar\Modules\EvaluationRules\Enums\RoundingAction;
+use iEducar\Modules\EvaluationRules\Enums\ScoreKind;
+
 class TabelaArredondamento_Model_Tabela extends CoreExt_Entity
 {
     protected $_data = [
@@ -66,8 +73,10 @@ class TabelaArredondamento_Model_Tabela extends CoreExt_Entity
     /**
      * Arredonda a nota de acordo com a tabela de valores da instância atual.
      *
+     * A regra está em iEducar\Modules\EvaluationRules\Actions\RoundScore;
+     * aqui só se carregam as faixas e se monta a tabela para ela.
      *
-     * @return mixed
+     * @return float|string|null
      */
     public function round($value, $tipoNota, $limitDecimalRound = 1, $qtdeEtapas = null)
     {
@@ -76,87 +85,39 @@ class TabelaArredondamento_Model_Tabela extends CoreExt_Entity
             $this->_tabelaValores = $this->getDataMapper()->findTabelaValor($this);
         }
 
-        $return = Portabilis_Utils_Float::limitDecimal($value, ['limit' => $limitDecimalRound ?? 1]);
+        return (new RoundScore)(
+            table: $this->toRoundingTable(),
+            value: $value,
+            kind: $tipoNota === null ? null : ScoreKind::tryFrom((int) $tipoNota),
+            decimals: $limitDecimalRound === null ? null : (int) $limitDecimalRound,
+            stages: $qtdeEtapas === null ? null : (int) $qtdeEtapas,
+        );
+    }
 
-        // Se não houver tabela com valores de arredondamento irá retornar o valor
-        if (!count($this->_tabelaValores) > 0) {
-            return $return;
+    /**
+     * A tabela e as faixas carregadas, no formato do domínio novo.
+     */
+    public function toRoundingTable(): RoundingTable
+    {
+        $rows = [];
+
+        foreach ($this->_tabelaValores as $tabelaValor) {
+            $rows[] = new RoundingRow(
+                // Como a entidade entrega: número quando o nome é numérico.
+                name: $tabelaValor->nome,
+                min: (float) $tabelaValor->valorMinimo,
+                max: (float) $tabelaValor->valorMaximo,
+                action: RoundingAction::tryFrom((int) $tabelaValor->get('acao')),
+                exactDecimal: strval($tabelaValor->get('casaDecimalExata')),
+            );
         }
 
-        // Se o tipo de nota não for uma média final e o tipo de nota for
-        // numérica retorna o valor (não arredonda).  Porém caso o campo
-        // "Arredondar nota da etapa" seja "Sim", irá arredondar notas da etapa
-        // também.
-
-        if (
-            $this->get('tipoNota') == RegraAvaliacao_Model_Nota_TipoValor::NUMERICA
-            && $tipoNota == 1
-            && empty($this->get('arredondarNota'))
-        ) {
-            return $return;
-        }
-
-        if ($this->get('tipoNota') == RegraAvaliacao_Model_Nota_TipoValor::CONCEITUAL) {
-            // Normaliza a média dividindo pela quantidade de etapas
-            // tipoNota: 1 = nota de etapa, 2 = média
-            if ($tipoNota == 2
-                && $this->get('normalizarMedia') == 1
-                && $qtdeEtapas > 0) {
-                $value = $value / $qtdeEtapas;
-                $value = Portabilis_Utils_Float::limitDecimal($value, ['limit' => $limitDecimalRound ?? 1]);
-            }
-
-            // Multiplicador para transformar os números em uma escala inteira.
-            $scale = pow(10, $this->_precision);
-
-            // Escala o valor para se tornar comparável
-            $value = floatval($value) * $scale;
-            $value = floor($value);
-
-            $return = 0;
-
-            foreach ($this->_tabelaValores as $tabelaValor) {
-                $min = $tabelaValor->valorMinimo * $scale;
-                $max = $tabelaValor->valorMaximo * $scale;
-
-                if ($value >= $min && $value <= $max) {
-                    $return = $tabelaValor->nome;
-                    break;
-                }
-
-                $return = $tabelaValor->nome;
-            }
-        } elseif ($this->get('tipoNota') == RegraAvaliacao_Model_Nota_TipoValor::NUMERICA) {
-            foreach ($this->_tabelaValores as $tabelaValor) {
-                $notaString = explode('.', (string) ($return));
-
-                $notaInteira = $notaString[0];
-                if (array_key_exists(1, $notaString)) {
-                    $casaDecimalNota = $notaString[1];
-                } else {
-                    $casaDecimalNota = 0;
-                }
-
-                if ($casaDecimalNota == $tabelaValor->nome) {
-                    switch ($tabelaValor->get('acao')) {
-                        case TabelaArredondamento_Model_TipoArredondamentoMedia::ARREDONDAR_PARA_NOTA_INFERIOR:
-                            $return = floor($return);
-                            break;
-
-                        case TabelaArredondamento_Model_TipoArredondamentoMedia::ARREDONDAR_PARA_NOTA_SUPERIOR:
-                            $return = ceil($return);
-                            break;
-
-                        case TabelaArredondamento_Model_TipoArredondamentoMedia::ARREDONDAR_PARA_NOTA_ESPECIFICA:
-                            $casaDecimalExata = strval($tabelaValor->get('casaDecimalExata'));
-                            $return = floatval($notaInteira . '.' . $casaDecimalExata);
-                            break;
-                    }
-                }
-            }
-        }
-
-        return $return;
+        return new RoundingTable(
+            gradeType: GradeType::tryFrom((int) $this->get('tipoNota')) ?? GradeType::None,
+            rows: $rows,
+            roundStageScores: !empty($this->get('arredondarNota')),
+            normalizeAverage: $this->get('normalizarMedia') == 1,
+        );
     }
 
     /**
