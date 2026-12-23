@@ -2,9 +2,10 @@
 
 namespace iEducar\Modules\Addressing;
 
-use App\Models\Person;
 use App\Models\PersonHasPlace;
-use App\Models\Place;
+use iEducar\Modules\Addressing\Actions\SavePersonAddress;
+use iEducar\Modules\Addressing\Data\Address;
+use iEducar\Modules\Addressing\Support\PostalCode;
 
 trait LegacyAddressingFields
 {
@@ -36,45 +37,20 @@ trait LegacyAddressingFields
             $this->complement = $place->complement;
             $this->neighborhood = $place->neighborhood;
             $this->city_id = $place->city_id;
-            $this->postal_code = int2CEP($place->postal_code);
+            $this->postal_code = PostalCode::mask($place->postal_code);
         }
     }
 
     protected function saveAddress($person, $optionalFields = false)
     {
-        $person = Person::query()->find($person);
-
-        if (empty($person)) {
-            return;
-        }
-
-        if (!$optionalFields) {
-            $validation_fields = [$this->city_id, $this->address, $this->neighborhood, $this->postal_code];
-            $original_count = count($validation_fields);
-            $hasEmpty = array_filter($validation_fields);
-
-            if (count($hasEmpty) < $original_count) {
-                return;
-            }
-        }
-
-        $place = Place::query()->updateOrCreate([
-            'id' => $person->place->id ?? 0,
-        ], [
-            'address' => $this->address ?: null,
-            'number' => $this->number ?: null,
-            'complement' => $this->complement ?: null,
-            'neighborhood' => $this->neighborhood ?: null,
-            'city_id' => $this->city_id ?: null,
-            'postal_code' => empty($this->postal_code) ? null : idFederal2int($this->postal_code),
-        ]);
-
-        PersonHasPlace::query()->updateOrCreate([
-            'person_id' => $person->getKey(),
-            'type' => 1,
-        ], [
-            'place_id' => $place->getKey(),
-        ]);
+        (new SavePersonAddress)($person, new Address(
+            cityId: $this->city_id,
+            address: $this->address,
+            number: $this->number,
+            complement: $this->complement,
+            neighborhood: $this->neighborhood,
+            postalCode: $this->postal_code,
+        ), acceptsIncomplete: (bool) $optionalFields);
     }
 
     protected function viewAddress($optionalFields = false, $complementMaxLength = 20)
