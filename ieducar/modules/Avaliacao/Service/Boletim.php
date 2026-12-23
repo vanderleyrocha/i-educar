@@ -13,6 +13,7 @@ use App\Services\CyclicRegimeService;
 use App\Services\StageScoreCalculationService;
 use App\Services\StudentAbsenceService;
 use iEducar\Modules\Enrollments\Exceptions\StudentNotEnrolledInSchoolClass;
+use iEducar\Modules\EvaluationRules\Actions\AllowApprovalWithDependency;
 use iEducar\Modules\EvaluationRules\Actions\PredictExamScore;
 use iEducar\Modules\EvaluationRules\Actions\ResolveAbsenceStatus;
 use iEducar\Modules\EvaluationRules\Actions\ResolveOverallScoreStatus;
@@ -2098,6 +2099,18 @@ class Avaliacao_Service_Boletim implements CoreExt_Configurable
             ));
         }
 
+        return $this->arredondaNotaDaEtapa($nota, $componenteId);
+    }
+
+    /**
+     * Arredonda uma nota de etapa pela tabela que o componente usa.
+     *
+     * @param int|float|string $nota
+     * @param int              $componenteId
+     * @return mixed
+     */
+    private function arredondaNotaDaEtapa($nota, $componenteId)
+    {
         if ($this->usaTabelaArredondamentoConceitual($componenteId)) {
             return $this->getRegraAvaliacaoTabelaArredondamentoConceitual()->round($nota, 1);
         }
@@ -2734,13 +2747,7 @@ class Avaliacao_Service_Boletim implements CoreExt_Configurable
                             ->get();
 
                         foreach ($scores as $score) {
-                            if ($this->usaTabelaArredondamentoConceitual($id)) {
-                                $notaArredondada = $this->getRegraAvaliacaoTabelaArredondamentoConceitual()->round($score->nota, 1);
-                            } else {
-                                $notaArredondada = $this->getRegraAvaliacaoTabelaArredondamento()->round($score->nota, 1, $this->getRegraAvaliacaoQtdCasasDecimais());
-                            }
-
-                            $score->update(['nota_arredondada' => $notaArredondada]);
+                            $score->update(['nota_arredondada' => $this->arredondaNotaDaEtapa($score->nota, $id)]);
                         }
                     }
 
@@ -3151,45 +3158,41 @@ class Avaliacao_Service_Boletim implements CoreExt_Configurable
     private function allowsApproveWithDependence($newRegistrationStatus)
     {
         $matricula = $this->getOption('matriculaData');
-        $serie = LegacyGrade::find($matricula['ref_ref_cod_serie']);
-        $instituicao = app(LegacyInstitution::class);
+        $serieConcluinte = $this->serieConcluinte($matricula['ref_ref_cod_serie']);
 
-        $concluding = ($serie->concluinte == 2);
-        $reprovesConcluding = $instituicao->reprova_dependencia_ano_concluinte;
+        return (new AllowApprovalWithDependency)(
+            scoreStatus: StudentStatus::tryFrom((int) $newRegistrationStatus),
+            countFailedDisciplines: $this->contaComponentesReprovados(...),
+            maximumDependencies: (int) $this->getRegraAvaliacaoQtdDisciplinasDependencia(),
+            isDependency: (bool) $matricula['dependencia'],
+            isFinalGrade: $serieConcluinte,
+            failsInFinalGrade: (bool) app(LegacyInstitution::class)->reprova_dependencia_ano_concluinte,
+        );
+    }
 
-        if ($concluding && $reprovesConcluding) {
-            return false;
-        }
+    /**
+     * Componentes com média gravada como reprovada. Dos aglutinados, só o
+     * primeiro conta.
+     */
+    private function contaComponentesReprovados(): int
+    {
+        $reprovados = 0;
 
-        if ($matricula['dependencia']) {
-            return false;
-        }
-
-        if ($newRegistrationStatus != App_Model_MatriculaSituacao::REPROVADO) {
-            return false;
-        }
-
-        $disciplineAverages = $this->_loadMedias()->getMediasComponentes();
-        $qtdDisciplinasDependencia = $this->getRegraAvaliacaoQtdDisciplinasDependencia();
-
-        if ($qtdDisciplinasDependencia === 0) {
-            return false;
-        }
-
-        $amountReproved = 0;
-        foreach ($disciplineAverages as $disciplineId => $disciplineAverage) {
-            $disciplineAverage = $disciplineAverage[0];
-
-            if (!$this->exibeSituacao($disciplineId)) {
-                continue;
-            }
-
-            if ($disciplineAverage->situacao == App_Model_MatriculaSituacao::REPROVADO) {
-                $amountReproved++;
+        foreach ($this->_loadMedias()->getMediasComponentes() as $id => $medias) {
+            if ($this->exibeSituacao($id) && $medias[0]->situacao == App_Model_MatriculaSituacao::REPROVADO) {
+                $reprovados++;
             }
         }
 
-        return $amountReproved <= $qtdDisciplinasDependencia;
+        return $reprovados;
+    }
+
+    /**
+     * @param int $serieId
+     */
+    protected function serieConcluinte($serieId): bool
+    {
+        return LegacyGrade::find($serieId)->concluinte == 2;
     }
 
     protected function getCargaHoraria($registration, $ignorarSeriesCiclo)
