@@ -13,6 +13,11 @@ use App\Services\CyclicRegimeService;
 use App\Services\StageScoreCalculationService;
 use App\Services\StudentAbsenceService;
 use iEducar\Modules\Enrollments\Exceptions\StudentNotEnrolledInSchoolClass;
+use iEducar\Modules\EvaluationRules\Actions\ResolveRegistrationStatus;
+use iEducar\Modules\EvaluationRules\Actions\ResolveStudentSituation;
+use iEducar\Modules\EvaluationRules\Data\StudentSituation;
+use iEducar\Modules\EvaluationRules\Enums\ProgressionType;
+use iEducar\Modules\EvaluationRules\Enums\StudentStatus;
 use iEducar\Modules\EvaluationRules\Exceptions\EvaluationRuleNotDefinedInLevel;
 use iEducar\Modules\Stages\Exceptions\MissingStagesException;
 use iEducar\Modules\Stages\Exceptions\StagesNotInformedByCoordinatorException;
@@ -621,182 +626,27 @@ class Avaliacao_Service_Boletim implements CoreExt_Configurable
     }
 
     /**
+     * @see ResolveStudentSituation
+     *
      * @return stdClass
      */
     public function getSituacaoNotaFalta($flagSituacaoNota, $flagSituacaoFalta)
     {
-        $situacao = $this->montaObjetoSituacao();
+        $situacaoAluno = (new ResolveStudentSituation)(
+            // Só inteiros: o legado comparava com ===
+            score: is_int($flagSituacaoNota) ? StudentStatus::tryFrom($flagSituacaoNota) : null,
+            absence: is_int($flagSituacaoFalta) ? StudentStatus::tryFrom($flagSituacaoFalta) : null,
+            hasExamAverage: (bool) $this->hasRegraAvaliacaoMediaRecuperacao(),
+            usesScore: $this->getRegraAvaliacaoTipoNota() != RegraAvaliacao_Model_Nota_TipoValor::NENHUM,
+        );
 
-        $situacao = $this->processaSituacaoDaNota($flagSituacaoNota, $situacao);
-
-        $situacao = $this->processaSituacaoFalta($flagSituacaoFalta, $flagSituacaoNota, $situacao);
-
-        return $this->verificaSituacao($situacao);
-    }
-
-    /**
-     * @return stdClass
-     */
-    private function montaObjetoSituacao()
-    {
         $situacao = new stdClass;
-        $situacao->situacao = App_Model_MatriculaSituacao::EM_ANDAMENTO;
-        $situacao->aprovado = true;
-        $situacao->andamento = false;
-        $situacao->recuperacao = false;
-        $situacao->aprovadoComDependencia = false;
-        $situacao->retidoFalta = false;
-
-        return $situacao;
-    }
-
-    /**
-     * @return stdClass
-     */
-    private function verificaSituacao($situacao)
-    {
-        // seta situacao geral
-        if ($situacao->andamento === true &&
-            $situacao->recuperacao === true
-        ) {
-            $situacao->situacao = App_Model_MatriculaSituacao::EM_EXAME;
-
-            return $situacao;
-        }
-
-        if ($situacao->andamento === false &&
-            $situacao->aprovado === false
-        ) {
-            $situacao->situacao = App_Model_MatriculaSituacao::REPROVADO;
-
-            return $situacao;
-        }
-
-        if ($situacao->andamento === false &&
-            $situacao->retidoFalta === true
-        ) {
-            $situacao->situacao = App_Model_MatriculaSituacao::REPROVADO_POR_FALTAS;
-
-            return $situacao;
-        }
-
-        if ($situacao->andamento === false &&
-            $situacao->aprovado === true &&
-            $situacao->recuperacao === true
-        ) {
-            $situacao->situacao = App_Model_MatriculaSituacao::APROVADO_APOS_EXAME;
-
-            return $situacao;
-        }
-
-        if ($situacao->andamento === false &&
-            $situacao->aprovado === true &&
-            $situacao->aprovadoComDependencia === true
-        ) {
-            $situacao->situacao = App_Model_MatriculaSituacao::APROVADO_COM_DEPENDENCIA;
-
-            return $situacao;
-        }
-
-        if ($situacao->andamento === false &&
-            $situacao->aprovado === true
-        ) {
-            $situacao->situacao = App_Model_MatriculaSituacao::APROVADO;
-
-            return $situacao;
-        }
-
-        return $situacao;
-    }
-
-    /**
-     * @return stdClass
-     */
-    private function processaSituacaoDaNota($flagSituacaoNota, $situacao)
-    {
-        if ($flagSituacaoNota === App_Model_MatriculaSituacao::EM_ANDAMENTO) {
-            $situacao->aprovado = false;
-            $situacao->andamento = true;
-
-            return $situacao;
-        }
-
-        if ($flagSituacaoNota === App_Model_MatriculaSituacao::APROVADO_APOS_EXAME) {
-            $situacao->andamento = false;
-            $situacao->recuperacao = true;
-
-            return $situacao;
-        }
-
-        if ($flagSituacaoNota === App_Model_MatriculaSituacao::APROVADO_COM_DEPENDENCIA) {
-            $situacao->aprovadoComDependencia = true;
-
-            return $situacao;
-        }
-
-        if ($flagSituacaoNota === App_Model_MatriculaSituacao::EM_EXAME) {
-            $situacao->aprovado = false;
-            $situacao->andamento = true;
-            $situacao->recuperacao = true;
-
-            return $situacao;
-        }
-
-        if ($flagSituacaoNota === App_Model_MatriculaSituacao::REPROVADO) {
-            $situacao->aprovado = false;
-
-            return $situacao;
-        }
-
-        return $situacao;
-    }
-
-    /**
-     * @return stdClass
-     */
-    private function processaSituacaoFalta($flagSituacaoFalta, $flagSituacaoNota, $situacao)
-    {
-        if ($flagSituacaoFalta === App_Model_MatriculaSituacao::EM_ANDAMENTO) {
-            $situacao->aprovado = false;
-            $situacao->andamento = true;
-
-            return $situacao;
-        }
-
-        if ($flagSituacaoFalta === App_Model_MatriculaSituacao::REPROVADO) {
-            $situacao->retidoFalta = true;
-            $andamento = false;
-
-            // Permite o lançamento de nota de exame final, mesmo que o aluno
-            // esteja retido por falta, apenas quando a regra de avaliação possuir
-            // uma média para recuperação (exame final).
-
-            if ($this->hasRegraAvaliacaoMediaRecuperacao()) {
-                if ($this->getRegraAvaliacaoTipoNota() != RegraAvaliacao_Model_Nota_TipoValor::NENHUM) {
-
-                    // Mesmo se reprovado por falta, só da a situação final após o lançamento de todas as notas
-                    $situacoesFinais = App_Model_MatriculaSituacao::getSituacoesFinais();
-
-                    $andamento = in_array($flagSituacaoNota, $situacoesFinais, true) === false;
-                }
-
-                if ($flagSituacaoNota === App_Model_MatriculaSituacao::EM_EXAME) {
-                    $andamento = true;
-                }
-            }
-
-            $situacao->andamento = $andamento;
-
-            return $situacao;
-        }
-
-        if ($flagSituacaoFalta === App_Model_MatriculaSituacao::APROVADO) {
-            $situacao->retidoFalta = false;
-
-            return $situacao;
-        }
-
-        $situacao->andamento = true;
+        $situacao->situacao = $situacaoAluno->status()->value;
+        $situacao->aprovado = $situacaoAluno->approved;
+        $situacao->andamento = $situacaoAluno->ongoing;
+        $situacao->recuperacao = $situacaoAluno->inExam;
+        $situacao->aprovadoComDependencia = $situacaoAluno->approvedWithDependency;
+        $situacao->retidoFalta = $situacaoAluno->failedByAbsence;
 
         return $situacao;
     }
@@ -2747,65 +2597,26 @@ class Avaliacao_Service_Boletim implements CoreExt_Configurable
 
         if ($situacaoMatricula == App_Model_MatriculaSituacao::TRANSFERIDO) {
             $novaSituacaoMatricula = App_Model_MatriculaSituacao::TRANSFERIDO;
-        } else {
-            if ($situacaoBoletim->andamento) {
-                $novaSituacaoMatricula = App_Model_MatriculaSituacao::EM_ANDAMENTO;
-            } else {
-                switch ($tipoProgressao) {
-                    case RegraAvaliacao_Model_TipoProgressao::CONTINUADA:
-                        $novaSituacaoMatricula = App_Model_MatriculaSituacao::APROVADO;
-                        break;
-                    case RegraAvaliacao_Model_TipoProgressao::NAO_CONTINUADA_MEDIA_PRESENCA:
-                        if ($situacaoBoletim->aprovado && !$situacaoBoletim->retidoFalta && $situacaoBoletim->aprovadoComDependencia) {
-                            $novaSituacaoMatricula = App_Model_MatriculaSituacao::APROVADO_COM_DEPENDENCIA;
-                        } else {
-                            if ($situacaoBoletim->aprovado && !$situacaoBoletim->retidoFalta) {
-                                $novaSituacaoMatricula = App_Model_MatriculaSituacao::APROVADO;
-                            } else {
-                                if ($situacaoBoletim->retidoFalta) {
-                                    if (!$situacaoBoletim->aprovado) {
-                                        $novaSituacaoMatricula = App_Model_MatriculaSituacao::REPROVADO;
-                                    } else {
-                                        $novaSituacaoMatricula = App_Model_MatriculaSituacao::REPROVADO_POR_FALTAS;
-                                    }
-                                } else {
-                                    $novaSituacaoMatricula = $this->getRegraAvaliacaoAprovarPelaFrequenciaAposExame() ? App_Model_MatriculaSituacao::APROVADO : App_Model_MatriculaSituacao::REPROVADO;
-                                }
-                            }
-                        }
-                        break;
-
-                    case RegraAvaliacao_Model_TipoProgressao::NAO_CONTINUADA_SOMENTE_MEDIA || RegraAvaliacao_Model_TipoProgressao::NAO_CONTINUADA_MANUAL || RegraAvaliacao_Model_TipoProgressao::NAO_CONTINUADA_MANUAL_CICLO:
-                        if ($situacaoBoletim->aprovado && $situacaoBoletim->aprovadoComDependencia && !$situacaoBoletim->retidoFalta) {
-                            $novaSituacaoMatricula = App_Model_MatriculaSituacao::APROVADO_COM_DEPENDENCIA;
-                        } else {
-                            if ($situacaoBoletim->retidoFalta) {
-                                if (!$situacaoBoletim->aprovado) {
-                                    $novaSituacaoMatricula = App_Model_MatriculaSituacao::REPROVADO;
-                                } else {
-                                    $novaSituacaoMatricula = App_Model_MatriculaSituacao::REPROVADO_POR_FALTAS;
-                                }
-                            } else {
-                                if (!$situacaoBoletim->aprovado) {
-                                    $novaSituacaoMatricula = $this->getRegraAvaliacaoAprovarPelaFrequenciaAposExame() ? App_Model_MatriculaSituacao::APROVADO : App_Model_MatriculaSituacao::REPROVADO;
-                                } else {
-                                    $novaSituacaoMatricula = App_Model_MatriculaSituacao::APROVADO;
-                                }
-                            }
-                        }
-
-                        break;
-
-                    case is_null($novaSituacaoMatricula):
-                        $tipoProgressaoInstance = RegraAvaliacao_Model_TipoProgressao::getInstance();
-                        $exceptionMsg = sprintf(
-                            'Para atualizar a matrícula em uma regra %s é '
-                            . 'necessário passar o valor do argumento "$novaSituacaoMatricula".',
-                            $tipoProgressaoInstance->getValue($tipoProgressao)
-                        );
-                        break;
-                }
-            }
+        } elseif ($tipoProgressao || $situacaoBoletim->andamento) {
+            $novaSituacaoMatricula = (new ResolveRegistrationStatus)(
+                // O legado trata qualquer tipo desconhecido como não continuado
+                progression: ProgressionType::tryFrom((int) $tipoProgressao) ?? ProgressionType::AverageOnly,
+                situation: new StudentSituation(
+                    approved: !empty($situacaoBoletim->aprovado),
+                    ongoing: !empty($situacaoBoletim->andamento),
+                    inExam: !empty($situacaoBoletim->recuperacao),
+                    approvedWithDependency: !empty($situacaoBoletim->aprovadoComDependencia),
+                    failedByAbsence: !empty($situacaoBoletim->retidoFalta),
+                ),
+                approveByAttendanceAfterExam: (bool) $this->getRegraAvaliacaoAprovarPelaFrequenciaAposExame(),
+            )->value;
+        } elseif ($novaSituacaoMatricula !== null) {
+            // Regra sem tipo de progressão
+            $exceptionMsg = sprintf(
+                'Para atualizar a matrícula em uma regra %s é '
+                . 'necessário passar o valor do argumento "$novaSituacaoMatricula".',
+                RegraAvaliacao_Model_TipoProgressao::getInstance()->getValue($tipoProgressao)
+            );
         }
 
         if ($novaSituacaoMatricula == $situacaoMatricula) {
