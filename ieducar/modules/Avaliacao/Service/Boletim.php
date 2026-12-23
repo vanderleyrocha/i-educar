@@ -13,6 +13,7 @@ use App\Services\CyclicRegimeService;
 use App\Services\StageScoreCalculationService;
 use App\Services\StudentAbsenceService;
 use iEducar\Modules\Enrollments\Exceptions\StudentNotEnrolledInSchoolClass;
+use iEducar\Modules\EvaluationRules\Actions\PredictExamScore;
 use iEducar\Modules\EvaluationRules\Actions\ResolveAbsenceStatus;
 use iEducar\Modules\EvaluationRules\Actions\ResolveOverallScoreStatus;
 use iEducar\Modules\EvaluationRules\Actions\ResolveRegistrationStatus;
@@ -22,10 +23,12 @@ use iEducar\Modules\EvaluationRules\Data\DisciplineScoreStatus;
 use iEducar\Modules\EvaluationRules\Data\ScoreCoverage;
 use iEducar\Modules\EvaluationRules\Data\ScoreEntry;
 use iEducar\Modules\EvaluationRules\Data\ScoreRule;
+use iEducar\Modules\EvaluationRules\Data\SpecificRecovery;
 use iEducar\Modules\EvaluationRules\Data\StudentSituation;
 use iEducar\Modules\EvaluationRules\Enums\ProgressionType;
 use iEducar\Modules\EvaluationRules\Enums\StudentStatus;
 use iEducar\Modules\EvaluationRules\Exceptions\EvaluationRuleNotDefinedInLevel;
+use iEducar\Modules\EvaluationRules\Support\FormulaValues;
 use iEducar\Modules\Stages\Exceptions\MissingStagesException;
 use iEducar\Modules\Stages\Exceptions\StagesNotInformedByCoordinatorException;
 use iEducar\Modules\Stages\Exceptions\StagesNotInformedByTeacherException;
@@ -712,7 +715,7 @@ class Avaliacao_Service_Boletim implements CoreExt_Configurable
     /**
      * @throws Exception
      */
-    private function deleteNotaComponenteCurricularMediaWithoutNotas($notaAlunoId)
+    protected function deleteNotaComponenteCurricularMediaWithoutNotas($notaAlunoId)
     {
         Portabilis_Utils_Database::fetchPreparedQuery('
             DELETE FROM modules.nota_componente_curricular_media
@@ -2201,55 +2204,23 @@ class Avaliacao_Service_Boletim implements CoreExt_Configurable
         $qtdeEtapas = $this->getOption('etapas');
 
         if ($this->getRegraAvaliacaoDefinirComponentePorEtapa() == '1') {
-            $qtdeEtapaEspecifica = App_Model_IedFinder::getQtdeEtapasComponente($turmaId, $id, $infosMatricula['ref_cod_aluno']);
-
-            $qtdeEtapas = ($qtdeEtapaEspecifica ? $qtdeEtapaEspecifica : $qtdeEtapas);
-        }
-        $verificaDispensa = App_Model_IedFinder::validaDispensaPorMatricula($matriculaId, $serieId, $escolaId, $id);
-        $consideraEtapas = [];
-
-        for ($i = 1; $i <= $qtdeEtapas; $i++) {
-            $consideraEtapas['C' . $i] = in_array($i, $verificaDispensa) ? 0 : 1;
-
-            if (in_array($i, $verificaDispensa)) {
-                $consideraEtapas['E' . $i] = 0;
-            }
+            $qtdeEtapas = $this->quantidadeEtapasDoComponente($turmaId, $id, $infosMatricula['ref_cod_aluno']) ?: $qtdeEtapas;
         }
 
-        $somaEtapas = array_sum($etapaNotas);
+        $valores = FormulaValues::forExamPrediction(
+            scores: $etapaNotas,
+            stages: (int) $qtdeEtapas,
+            calendarStages: $this->getOption('etapas'),
+            exemptedStages: $this->etapasDispensadas($matriculaId, $serieId, $escolaId, $id),
+        );
 
-        $data = [
-            'Se' => $somaEtapas,
-            'Et' => $this->getOption('etapas'),
-            'Rc' => null,
-        ];
-
-        $data = array_merge($data, $consideraEtapas);
-
-        foreach ($etapaNotas as $etapa => $nota) {
-            $data['E' . $etapa] = $nota;
-        }
-
-        $data = $this->_calculateNotasRecuperacoesEspecificas($id, $data);
-
-        $increment = 0.1;
-        $notaMax = $this->getRegraAvaliacaoNotaMaximaExameFinal();
-
-        if ($this->getRegraAvaliacaoQtdCasasDecimais() == 0) {
-            $increment = 1;
-        }
-
-        // Definida varíavel de incremento e nota máxima, vai testando notas de Recuperação até que o resultado
-        // da média seja superior a média de aprovação de recuperação
-        for ($i = $increment; $i <= $notaMax; $i = round($i + $increment, 1)) {
-            $data['Rc'] = $i;
-
-            if ($this->getRegraAvaliacaoFormulaRecuperacao()->execFormulaMedia($data) >= $this->getRegraAvaliacaoMediaRecuperacao()) {
-                return $i;
-            }
-        }
-
-        return "+{$notaMax}";
+        return (new PredictExamScore)(
+            formula: $this->getRegraAvaliacaoFormulaRecuperacao()->toAverageFormula(),
+            values: $this->_calculateNotasRecuperacoesEspecificas($id, $valores),
+            maximumScore: $this->getRegraAvaliacaoNotaMaximaExameFinal(),
+            examAverage: $this->getRegraAvaliacaoMediaRecuperacao(),
+            wholeScores: $this->getRegraAvaliacaoQtdCasasDecimais() == 0,
+        );
     }
 
     /**
@@ -2260,74 +2231,20 @@ class Avaliacao_Service_Boletim implements CoreExt_Configurable
      */
     protected function _calculateNotasRecuperacoesEspecificas($id, $data = [])
     {
-        // Verifica regras de recuperações (Recuperações específicas por etapa)
-        $regrasRecuperacoes = $this->getRegrasRecuperacao();
+        $recuperacoes = [];
 
-        $cont = 0;
+        foreach ($this->getRegrasRecuperacao() as $regraRecuperacao) {
+            // A nota da recuperação fica gravada na última etapa da regra
+            $nota = $this->getNotaComponente($id, $regraRecuperacao->getLastEtapa())?->notaRecuperacaoEspecifica;
 
-        if (count($regrasRecuperacoes)) {
-            $data['Se'] = 0;
+            $recuperacoes[] = new SpecificRecovery(
+                stages: $regraRecuperacao->getEtapas(),
+                score: is_numeric($nota) ? $nota : null,
+                replacesLowerScore: (bool) $regraRecuperacao->substituiMenorNota,
+            );
         }
 
-        foreach ($regrasRecuperacoes as $key => $_regraRecuperacao) {
-            $cont++;
-            $notaRecuperacao = $this->getNotaComponente($id, $_regraRecuperacao->getLastEtapa());
-
-            if ($notaRecuperacao && is_numeric($notaRecuperacao->notaRecuperacaoEspecifica)) {
-                // Caso tenha nota de recuperação para regra atual, atribuí variável RE+N
-                $substituiMenorNota = (bool) $_regraRecuperacao->substituiMenorNota;
-                $data['RSP' . $cont] = $notaRecuperacao->notaRecuperacaoEspecifica;
-
-                $somaEtapasRecuperacao = 0;
-                $countEtapasRecuperacao = 0;
-
-                foreach ($_regraRecuperacao->getEtapas() as $__etapa) {
-                    // Etapa da regra ainda sem nota lançada entra como zero na soma
-                    $somaEtapasRecuperacao += $data['E' . $__etapa] ?? 0;
-                    $countEtapasRecuperacao++;
-                }
-
-                $mediaEtapasRecuperacao = $somaEtapasRecuperacao / $countEtapasRecuperacao;
-                $mediaEtapasRecuperacaoComRecuperacao = ($mediaEtapasRecuperacao + $notaRecuperacao->notaRecuperacaoEspecifica) / 2;
-
-                if (!$substituiMenorNota) {
-                    $data['Se'] += $data['RSP' . $cont] ?? $somaEtapasRecuperacao;
-                } else {
-                    $data['Se'] += $data['RSP' . $cont] > $mediaEtapasRecuperacao ? $data['RSP' . $cont] * $countEtapasRecuperacao : $somaEtapasRecuperacao;
-                }
-
-                // Caso média com recuperação seja maior que média das somas das etapas sem recuperação, atribuí variável MRE+N
-                if (!$substituiMenorNota || $mediaEtapasRecuperacaoComRecuperacao > $mediaEtapasRecuperacao) {
-                    $data['RSPM' . $cont] = $mediaEtapasRecuperacaoComRecuperacao;
-                } else {
-                    $data['RSPM' . $cont] = $mediaEtapasRecuperacao;
-                }
-
-                // Caso nota de recuperação seja maior que soma das etapas, atribuí variável SRE+N
-                if (!$substituiMenorNota || $notaRecuperacao->notaRecuperacaoEspecifica > $somaEtapasRecuperacao) {
-                    $data['RSPS' . $cont] = $notaRecuperacao->notaRecuperacaoEspecifica;
-                } else {
-                    $data['RSPS' . $cont] = $somaEtapasRecuperacao;
-                }
-            } else {
-                // Caso tenha nota de recuperação para regra atual, atribuí variaveis RSPM+N E RSPS+N
-                // considerando apenas soma das etapas
-                $somaEtapasRecuperacao = 0;
-                $countEtapasRecuperacao = 0;
-
-                foreach ($_regraRecuperacao->getEtapas() as $__etapa) {
-                    // Etapa da regra ainda sem nota lançada entra como zero na soma
-                    $somaEtapasRecuperacao += $data['E' . $__etapa] ?? 0;
-                    $countEtapasRecuperacao++;
-                }
-
-                $data['Se'] += $somaEtapasRecuperacao;
-                $data['RSPM' . $cont] = $somaEtapasRecuperacao / $countEtapasRecuperacao;
-                $data['RSPS' . $cont] = $somaEtapasRecuperacao;
-            }
-        }
-
-        return $data;
+        return FormulaValues::withSpecificRecoveries($data, $recuperacoes);
     }
 
     /**
@@ -2695,16 +2612,8 @@ class Avaliacao_Service_Boletim implements CoreExt_Configurable
             foreach ($this->getNotasGerais() as $id => $notaGeral) {
                 $etapasNotas = CoreExt_Entity::entityFilterAttr($notaGeral, 'etapa', 'nota');
 
-                // Cria o array formatado para o cálculo da fórmula da média
-                foreach ($etapasNotas as $etapa => $nota) {
-                    if (is_numeric($etapa)) {
-                        $notasGerais['E' . $etapa] = $nota;
-                        $notasGerais['Se'] += $nota;
-
-                        continue;
-                    }
-                    $notasGerais[$etapa] = $nota;
-                }
+                $notasGerais = FormulaValues::addScores($notasGerais, $etapasNotas);
+                $etapa = array_key_last($etapasNotas) ?? $etapa;
             }
 
             // Calcula a média geral
@@ -2754,7 +2663,7 @@ class Avaliacao_Service_Boletim implements CoreExt_Configurable
                     $etapasComponente = $qtdeEtapas > 0 ? range(1, $qtdeEtapas) : [];
 
                     if ($this->getRegraAvaliacaoDefinirComponentePorEtapa() == '1') {
-                        $etapasEspecificas = App_Model_IedFinder::getEtapasComponente($turmaId, $id);
+                        $etapasEspecificas = $this->etapasDoComponente($turmaId, $id);
 
                         if ($etapasEspecificas) {
                             $etapasComponente = $etapasEspecificas;
@@ -2762,45 +2671,22 @@ class Avaliacao_Service_Boletim implements CoreExt_Configurable
                         }
                     }
 
-                    $verificaDispensa = App_Model_IedFinder::validaDispensaPorMatricula($matriculaId, $serieId, $escolaId, $id);
-                    $consideraEtapas = [];
-
-                    for ($i = 1; $i <= $qtdeEtapas; $i++) {
-                        $consideraEtapas['C' . $i] = in_array($i, $verificaDispensa) ? 0 : 1;
-
-                        if (in_array($i, $verificaDispensa)) {
-                            $consideraEtapas['E' . $i] = 0;
-                        }
-                    }
+                    $verificaDispensa = $this->etapasDispensadas($matriculaId, $serieId, $escolaId, $id);
+                    $etapasCursadas = (int) $qtdeEtapas;
 
                     // A dispensa pode ter etapas que o componente não cursa; só as que ele cursa saem do divisor.
                     $qtdeEtapas -= count(array_intersect($etapasComponente, $verificaDispensa));
 
                     // Componente dispensado em todas as etapas que cursa não tem média; a bloqueada é mantida.
                     if ($qtdeEtapas <= 0) {
-                        LegacyDisciplineScoreAverage::query()
-                            ->where('nota_aluno_id', $notaAlunoId)
-                            ->where('componente_curricular_id', $id)
-                            ->where('bloqueada', false)
-                            ->delete();
+                        $this->removeMediaDoComponente($notaAlunoId, $id);
 
                         continue;
                     }
 
-                    $notas = array_merge(['Se' => 0, 'Et' => $qtdeEtapas], $consideraEtapas);
-
-                    // Cria o array formatado para o cálculo da fórmula da média
-                    foreach ($etapasNotas as $etapa => $nota) {
-                        if (is_numeric($etapa)) {
-                            $notas['E' . $etapa] = $nota;
-                            $notas['Se'] += $nota;
-
-                            continue;
-                        }
-                        $notas[$etapa] = $nota;
-                    }
-
+                    $notas = FormulaValues::forAverage($etapasNotas, $etapasCursadas, (int) $qtdeEtapas, $verificaDispensa);
                     $notas = $this->_calculateNotasRecuperacoesEspecificas($id, $notas);
+                    $etapa = array_key_last($etapasNotas) ?? $etapa;
 
                     // Calcula a média por componente curricular
                     $media = $this->_calculaMedia($notas);
@@ -2868,6 +2754,56 @@ class Avaliacao_Service_Boletim implements CoreExt_Configurable
 
             $this->deleteNotaComponenteCurricularMediaWithoutNotas($notaAlunoId);
         }
+    }
+
+    /**
+     * Remove a média do componente, a não ser que esteja bloqueada.
+     *
+     * @param int $notaAlunoId
+     * @param int $id
+     */
+    protected function removeMediaDoComponente($notaAlunoId, $id)
+    {
+        LegacyDisciplineScoreAverage::query()
+            ->where('nota_aluno_id', $notaAlunoId)
+            ->where('componente_curricular_id', $id)
+            ->where('bloqueada', false)
+            ->delete();
+    }
+
+    /**
+     * Etapas específicas do componente na turma, se houver.
+     *
+     * @param int $turmaId
+     * @param int $id
+     * @return array|null
+     */
+    protected function etapasDoComponente($turmaId, $id)
+    {
+        return App_Model_IedFinder::getEtapasComponente($turmaId, $id);
+    }
+
+    /**
+     * @param int $turmaId
+     * @param int $id
+     * @param int $alunoId
+     * @return mixed
+     */
+    protected function quantidadeEtapasDoComponente($turmaId, $id, $alunoId)
+    {
+        return App_Model_IedFinder::getQtdeEtapasComponente($turmaId, $id, $alunoId);
+    }
+
+    /**
+     * @param int $matriculaId
+     * @param int $serieId
+     * @param int $escolaId
+     * @param int $id
+     * @return array
+     */
+    protected function etapasDispensadas($matriculaId, $serieId, $escolaId, $id)
+    {
+        return App_Model_IedFinder::validaDispensaPorMatricula($matriculaId, $serieId, $escolaId, $id);
     }
 
     /**
