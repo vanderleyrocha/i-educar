@@ -90,7 +90,7 @@ function documentosVazios(): array
     ], '');
 }
 
-test('converte os documentos como a tela antiga', function () {
+test('converte os documentos como a tela antiga, sem duplicar o apóstrofo', function () {
     $sorteio = new Randomizer(new Mt19937(20261226));
     $diferencas = [];
     $textos = ['', '', '0', '12', '0012', ' 7', 'abc', '1e3', '-5', '1.5', "D'Oeste", "''", 'a\\b', 'Ação', null, 34, 0];
@@ -121,7 +121,16 @@ test('converte os documentos como a tela antiga', function () {
 
         $_REQUEST = $form;
         $esperado = $calcular(fn () => (new DocumentoOraculo)->createOrUpdateDocumentos(1));
-        $obtido = $calcular(fn () => DocumentForm::toAttributes($form));
+        // Única diferença proposital: o legado duplicava o apóstrofo
+        $obtido = $calcular(function () use ($form) {
+            $colunas = DocumentForm::toAttributes($form);
+
+            foreach (['cartorio_cert_civil', 'passaporte'] as $coluna) {
+                $colunas[$coluna] = is_string($colunas[$coluna]) ? str_replace("'", "''", $colunas[$coluna]) : $colunas[$coluna];
+            }
+
+            return $colunas;
+        });
         $_REQUEST = [];
 
         $erros += (int) !str_starts_with($esperado, 'array');
@@ -152,16 +161,14 @@ test('troca o tipo de certidão e apaga o número do outro formato', function ()
     expect(LegacyDocument::query()->where('idpes', $pessoa)->count())->toBe(1);
 });
 
-/**
- * Registra um comportamento do legado que parece erro. Se a decisão for
- * corrigir, este teste muda junto.
- */
-test('o apóstrofo do cartório é duplicado a cada gravação', function () {
+test('salvar de novo não duplica o apóstrofo', function (string $campo, string $coluna, string $texto) {
     $pessoa = LegacyIndividualFactory::new()->create()->getKey();
-    $gravar = fn (string $cartorio) => (new SaveIndividualDocument)($pessoa, ['cartorio_emissao_certidao_civil' => $cartorio] + documentosVazios())->refresh()->cartorio_cert_civil;
+    $gravar = fn (string $valor) => (new SaveIndividualDocument)($pessoa, [$campo => $valor] + documentosVazios())->refresh()->{$coluna};
 
-    $primeira = $gravar("Cartório D'Oeste");
-
-    expect($primeira)->toBe("Cartório D''Oeste")
-        ->and($gravar($primeira))->toBe("Cartório D''''Oeste");
-});
+    expect($gravar($texto))->toBe($texto)
+        ->and($gravar($gravar($texto)))->toBe($texto);
+})->with([
+    'cartório' => ['cartorio_emissao_certidao_civil', 'cartorio_cert_civil', "Cartório D'Oeste"],
+    'cartório com aspas e barra' => ['cartorio_emissao_certidao_civil', 'cartorio_cert_civil', "1\" Ofício \\ D'Ávila'); --"],
+    'passaporte' => ['passaporte', 'passaporte', "AB'123"],
+]);
